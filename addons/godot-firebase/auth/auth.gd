@@ -395,17 +395,13 @@ func needs_login() -> bool:
 
 
 func manual_token_refresh(auth_data: Dictionary) -> void:
-
 	auth = get_clean_keys(auth_data)
 
-	var refresh_token := str(
-		auth.get(
-			"refreshtoken",
-			auth.get("refresh_token", "")
-		)
+	var saved_refresh_token: String = str(
+		auth.get("refreshtoken", auth.get("refresh_token", ""))
 	)
 
-	if refresh_token.is_empty():
+	if saved_refresh_token.is_empty():
 		login_failed.emit(
 			"INVALID_REFRESH_TOKEN",
 			"Saved Firebase session has no refresh token."
@@ -419,18 +415,18 @@ func manual_token_refresh(auth_data: Dictionary) -> void:
 	requesting = Requests.RESTORE_SESSION
 	_needs_refresh = true
 
-	_refresh_request_body.refresh_token = refresh_token
+	_refresh_request_body.refresh_token = saved_refresh_token
 
 	print("[Firebase Auth] Restoring saved Firebase session...")
 
-	var err := request(
+	var request_error: int = request(
 		_refresh_request_base_url + _refresh_request_url,
 		_headers,
 		HTTPClient.METHOD_POST,
 		JSON.stringify(_refresh_request_body)
 	)
 
-	if err != OK:
+	if request_error != OK:
 		is_busy = false
 		requesting = Requests.NONE
 		_needs_refresh = false
@@ -442,11 +438,11 @@ func manual_token_refresh(auth_data: Dictionary) -> void:
 
 		push_error(
 			"[Firebase Auth] Could not start session restoration. Error: "
-			+ str(err)
+			+ str(request_error)
 		)
 
 
-# Refresh the Firebase ID token without triggering a new login event.
+	# Refresh the Firebase ID token without triggering a new login event.
 func refresh_auth_token() -> void:
 	print("[Firebase Auth] Starting explicit token refresh.")
 
@@ -462,12 +458,11 @@ func refresh_auth_token() -> void:
 		})
 		return
 
-	var refresh_token := str(auth.get("refreshtoken", ""))
+	var saved_refresh_token: String = str(
+		auth.get("refreshtoken", auth.get("refresh_token", ""))
+	)
 
-	if refresh_token.is_empty():
-		refresh_token = str(auth.get("refresh_token", ""))
-
-	if refresh_token.is_empty():
+	if saved_refresh_token.is_empty():
 		token_refresh_completed.emit(false, {
 			"message": "Firebase refresh token is missing."
 		})
@@ -475,27 +470,25 @@ func refresh_auth_token() -> void:
 
 	is_busy = true
 	requesting = Requests.REFRESH_TOKEN
+	_refresh_request_body.refresh_token = saved_refresh_token
 
-	_refresh_request_body.refresh_token = refresh_token
-
-	var err := request(
+	var request_error: int = request(
 		_refresh_request_base_url + _refresh_request_url,
 		_headers,
 		HTTPClient.METHOD_POST,
 		JSON.stringify(_refresh_request_body)
 	)
 
-	if err != OK:
+	if request_error != OK:
 		is_busy = false
 		requesting = Requests.NONE
 
 		token_refresh_completed.emit(false, {
-			"message": "Could not start token refresh. Error: %s" % err
+			"message": "Could not start token refresh. Error: %s" % request_error
 		})
 		return
 
 	print("[Firebase Auth] Token refresh request started.")
-
 
 # Handles completed Firebase Authentication HTTP requests.
 func _on_FirebaseAuth_request_completed(
@@ -507,28 +500,40 @@ func _on_FirebaseAuth_request_completed(
 
 	var json = Utilities.get_json_data(body.get_string_from_utf8())
 
-	# Capture the request information before resetting shared state.
+	# =========================================================
+	# CAPTURE REQUEST INFORMATION
+	# =========================================================
+	# Capture these before resetting shared request state.
 	var completed_request_type: int = requesting
 	var completed_auth_request_type: int = auth_request_type
 	var completed_oauth_login: bool = is_oauth_login
 
-	# Reset BEFORE emitting signals. Awaiting coroutines may start another request.
+	# Reset shared state BEFORE emitting signals.
+	# Awaiting coroutines may start another request.
 	is_busy = false
 	requesting = Requests.NONE
 	auth_request_type = Auth_Type.NONE
 	is_oauth_login = false
 
+	# =========================================================
+	# DEBUG LOGGING
+	# =========================================================
 	print("[Firebase Auth] ===== HTTP RESPONSE RECEIVED =====")
 	print("[Firebase Auth] Response code: ", response_code)
 	print("[Firebase Auth] Completed request type: ", completed_request_type)
 	print("[Firebase Auth] Password change enum: ", Requests.CHANGE_PASSWORD)
-	print("[Firebase Auth] Completed request name: ",
+
+	print(
+		"[Firebase Auth] Completed request name: ",
 		Requests.keys()[completed_request_type + 1]
 		if completed_request_type >= -1 and completed_request_type < Requests.size()
 		else "INVALID"
 	)
 
-	var res
+	# =========================================================
+	# PREPARE RESPONSE
+	# =========================================================
+	var res: Dictionary
 
 	if response_code == 0:
 		res = {
@@ -540,13 +545,24 @@ func _on_FirebaseAuth_request_completed(
 	else:
 		if json == null:
 			Firebase._printerr("Error while parsing auth body json")
-			auth_request.emit(ERR_PARSE_ERROR, "Error while parsing auth body json")
+			auth_request.emit(
+				ERR_PARSE_ERROR,
+				"Error while parsing auth body json"
+			)
 			return
+
 		res = json
 
+	# =========================================================
+	# HTTP SUCCESS
+	# =========================================================
 	if response_code == HTTPClient.RESPONSE_OK:
 
+		# -----------------------------------------------------
+		# RESTORE SESSION
+		# -----------------------------------------------------
 		if completed_request_type == Requests.RESTORE_SESSION:
+
 			auth = get_clean_keys(res)
 
 			if save_auth(auth):
@@ -560,169 +576,306 @@ func _on_FirebaseAuth_request_completed(
 					"Firebase session restored, but could not save authentication data."
 				)
 
+		# -----------------------------------------------------
+		# REFRESH TOKEN
+		# -----------------------------------------------------
 		elif completed_request_type == Requests.REFRESH_TOKEN:
+
 			auth = get_clean_keys(res)
 
-			# Save the refreshed session.
 			if save_auth(auth):
 				print("[Firebase Auth] Explicit token refresh succeeded.")
 
-				# Update AuthManager and other token-refresh listeners.
 				begin_refresh_countdown()
-
 				token_refresh_completed.emit(true, auth)
 			else:
 				token_refresh_completed.emit(false, {
 					"message": "Token refreshed, but the session could not be saved."
 				})
 
+		# -----------------------------------------------------
+		# GET USER DATA
+		# -----------------------------------------------------
 		elif completed_request_type == Requests.GET_USER_DATA:
+
 			if res.has("kind") and res.kind == RESPONSE_USERDATA:
+
 				var userdata = FirebaseUserData.new(res.users[0])
+
 				userdata_received.emit(userdata)
 				userdata_request_completed.emit(true, {})
+
 			else:
 				userdata_request_completed.emit(false, {
 					"message": "Firebase returned an unexpected account response."
 				})
 
+		# -----------------------------------------------------
+		# VERIFY ACCOUNT EMAIL
+		# -----------------------------------------------------
 		elif completed_request_type == Requests.VERIFY_ACCOUNT_EMAIL:
-			account_verification_completed.emit(true, res)
-		
-		elif completed_request_type == Requests.VERIFY_CHANGE_EMAIL:
-			print("[Firebase Auth] Email-change verification response: ", res)
-			credential_operation_completed.emit("email_change", true, res)
 
+			account_verification_completed.emit(true, res)
+
+		# -----------------------------------------------------
+		# VERIFY CHANGE EMAIL
+		# -----------------------------------------------------
+		elif completed_request_type == Requests.VERIFY_CHANGE_EMAIL:
+
+			print("[Firebase Auth] Email-change verification response: ", res)
+
+			credential_operation_completed.emit(
+				"email_change",
+				true,
+				res
+			)
+
+		# -----------------------------------------------------
+		# CHANGE PASSWORD
+		# -----------------------------------------------------
 		elif completed_request_type == Requests.CHANGE_PASSWORD:
+
 			print("[Firebase Auth] Firebase password update succeeded.")
 
 			auth = get_clean_keys(res)
 
 			if save_auth(auth):
+
 				print("[Firebase Auth] Updated authentication session saved.")
+
 				password_change_completed.emit(true, auth)
 				begin_refresh_countdown()
+
 			else:
+
 				print("[Firebase Auth] Failed to save updated authentication session.")
+
 				password_change_completed.emit(false, {
 					"message": "Password changed, but the authentication session could not be saved."
 				})
 
+		# -----------------------------------------------------
+		# REAUTHENTICATE
+		# -----------------------------------------------------
 		elif completed_request_type == Requests.REAUTHENTICATE:
+
 			auth = get_clean_keys(res)
 
 			if save_auth(auth):
+
 				print("[Firebase Auth] Reauthentication session saved.")
+
 				reauthentication_completed.emit(true, auth)
 				begin_refresh_countdown()
+
 			else:
+
 				reauthentication_completed.emit(false, {
 					"message": "Unable to save the refreshed authentication session."
 				})
 
+		# -----------------------------------------------------
+		# RESPONSE WITHOUT KIND
+		# -----------------------------------------------------
 		elif not res.has("kind"):
+
 			auth = get_clean_keys(res)
 
 			match completed_request_type:
+
 				Requests.EXCHANGE_TOKEN:
 					token_exchanged.emit(true)
 
 			begin_refresh_countdown()
+
 			auth_request.emit(1, auth)
 
 			if _needs_refresh and not completed_oauth_login:
+
 				_needs_refresh = false
 				login_succeeded.emit(auth)
 
+		# -----------------------------------------------------
+		# RESPONSE WITH KIND
+		# -----------------------------------------------------
 		else:
+
 			match res.kind:
+
 				RESPONSE_SIGNUP:
+
 					auth = get_clean_keys(res)
+
 					signup_succeeded.emit(auth)
 					begin_refresh_countdown()
 
 				RESPONSE_SIGNIN, RESPONSE_ASSERTION, RESPONSE_CUSTOM_TOKEN:
+
 					auth = get_clean_keys(res)
+
 					login_succeeded.emit(auth)
 					begin_refresh_countdown()
 
 				RESPONSE_USERDATA:
+
 					var userdata = FirebaseUserData.new(res.users[0])
+
 					userdata_received.emit(userdata)
 
 			auth_request.emit(1, auth)
 
+	# =========================================================
+	# HTTP FAILURE
+	# =========================================================
 	else:
 
+		# -----------------------------------------------------
+		# RESTORE SESSION FAILURE
+		# -----------------------------------------------------
 		if completed_request_type == Requests.RESTORE_SESSION:
-			var error_data: Dictionary = res.get("error", {})
 
-			print("[Firebase Auth] Saved session restoration failed: ", error_data)
+			var restore_error_data: Dictionary = res.get("error", {})
+
+			print(
+				"[Firebase Auth] Saved session restoration failed: ",
+				restore_error_data
+			)
 
 			_needs_refresh = false
 
 			login_failed.emit(
-				error_data.get("code", response_code),
-				error_data.get("message", "Could not restore saved Firebase session.")
+				restore_error_data.get("code", response_code),
+				restore_error_data.get(
+					"message",
+					"Could not restore saved Firebase session."
+				)
 			)
 
+		# -----------------------------------------------------
+		# VERIFY ACCOUNT EMAIL FAILURE
+		# -----------------------------------------------------
 		elif completed_request_type == Requests.VERIFY_ACCOUNT_EMAIL:
-			account_verification_completed.emit(false, res.get("error", {}))
-		
-		if completed_request_type == Requests.REFRESH_TOKEN:
-			var error_data: Dictionary = res.get("error", {})
-			print("[Firebase Auth] Token refresh failed: ", error_data)
-			token_refresh_completed.emit(false, error_data)
 
+			account_verification_completed.emit(
+				false,
+				res.get("error", {})
+			)
+
+		# -----------------------------------------------------
+		# REFRESH TOKEN FAILURE
+		# -----------------------------------------------------
+		elif completed_request_type == Requests.REFRESH_TOKEN:
+
+			var refresh_error_data: Dictionary = res.get("error", {})
+
+			print(
+				"[Firebase Auth] Token refresh failed: ",
+				refresh_error_data
+			)
+
+			token_refresh_completed.emit(
+				false,
+				refresh_error_data
+			)
+
+		# -----------------------------------------------------
+		# GET USER DATA FAILURE
+		# -----------------------------------------------------
 		elif completed_request_type == Requests.GET_USER_DATA:
-			var error_data: Dictionary = res.get("error", {})
-			print("[Firebase Auth] Account information request failed: ", error_data)
-			userdata_request_completed.emit(false, error_data)
-		
+
+			var userdata_error_data: Dictionary = res.get("error", {})
+
+			print(
+				"[Firebase Auth] Account information request failed: ",
+				userdata_error_data
+			)
+
+			userdata_request_completed.emit(
+				false,
+				userdata_error_data
+			)
+
+		# -----------------------------------------------------
+		# VERIFY CHANGE EMAIL FAILURE
+		# -----------------------------------------------------
 		elif completed_request_type == Requests.VERIFY_CHANGE_EMAIL:
+
 			credential_operation_completed.emit(
 				"email_change",
 				false,
 				res.get("error", {})
 			)
 
+		# -----------------------------------------------------
+		# CHANGE PASSWORD FAILURE
+		# -----------------------------------------------------
 		elif completed_request_type == Requests.CHANGE_PASSWORD:
+
 			print("[Firebase Auth] Firebase password update failed.")
 			print("[Firebase Auth] Error response: ", res)
-			password_change_completed.emit(false, res.get("error", {}))
 
+			password_change_completed.emit(
+				false,
+				res.get("error", {})
+			)
+
+		# -----------------------------------------------------
+		# REAUTHENTICATION FAILURE
+		# -----------------------------------------------------
 		elif completed_request_type == Requests.REAUTHENTICATE:
-			reauthentication_completed.emit(false, res.get("error", {}))
 
+			reauthentication_completed.emit(
+				false,
+				res.get("error", {})
+			)
+
+		# -----------------------------------------------------
+		# TOKEN EXCHANGE FAILURE
+		# -----------------------------------------------------
 		elif completed_request_type == Requests.EXCHANGE_TOKEN:
+
 			token_exchanged.emit(false)
 
-			var error_data: Dictionary = res.get("error", {})
+			var exchange_error_data: Dictionary = res.get("error", {})
 
 			login_failed.emit(
-				error_data.get("code", response_code),
-				error_data.get("message", "Token exchange failed.")
+				exchange_error_data.get("code", response_code),
+				exchange_error_data.get("message", "Token exchange failed.")
 			)
 
 			auth_request.emit(
-				error_data.get("code", response_code),
-				error_data.get("message", "Token exchange failed.")
+				exchange_error_data.get("code", response_code),
+				exchange_error_data.get("message", "Token exchange failed.")
 			)
 
+		# -----------------------------------------------------
+		# GENERAL AUTHENTICATION FAILURE
+		# -----------------------------------------------------
 		else:
-			var sig = signup_failed if completed_auth_request_type == Auth_Type.SIGNUP_EP else login_failed
-			var error_data: Dictionary = res.get("error", {})
 
-			sig.emit(
-				error_data.get("code", response_code),
-				error_data.get("message", "Authentication request failed.")
+			var failure_signal = (
+				signup_failed
+				if completed_auth_request_type == Auth_Type.SIGNUP_EP
+				else login_failed
+			)
+
+			var general_error_data: Dictionary = res.get("error", {})
+
+			failure_signal.emit(
+				general_error_data.get("code", response_code),
+				general_error_data.get(
+					"message",
+					"Authentication request failed."
+				)
 			)
 
 			auth_request.emit(
-				error_data.get("code", response_code),
-				error_data.get("message", "Authentication request failed.")
+				general_error_data.get("code", response_code),
+				general_error_data.get(
+					"message",
+					"Authentication request failed."
+				)
 			)
-
 
 func save_auth(auth : Dictionary) -> bool:
 	var encrypted_file = FileAccess.open_encrypted_with_pass("user://user.auth", FileAccess.WRITE, _config.apiKey)
@@ -1004,27 +1157,25 @@ func reauthenticate_user(email: String, password: String) -> void:
 
 
 func send_email_change_verification(new_email: String) -> void:
-	print("[Firebase Auth] Starting email-change verification request.")
+	print("[Firebase Auth] Starting custom email-change verification.")
 
 	if not _is_ready():
-		print("[Firebase Auth] ERROR: Firebase Auth is not ready.")
 		credential_operation_completed.emit(
 			"email_change",
 			false,
-			{"message": "Firebase Auth is not ready."}
+			{"message": "Firebase Auth is currently busy."}
 		)
 		return
 
 	if not is_logged_in():
-		print("[Firebase Auth] ERROR: No active Firebase session.")
 		credential_operation_completed.emit(
 			"email_change",
 			false,
-			{"message": "You must be logged in."}
+			{"message": "No active Firebase session."}
 		)
 		return
 
-	new_email = new_email.strip_edges()
+	new_email = new_email.strip_edges().to_lower()
 
 	if new_email.is_empty():
 		credential_operation_completed.emit(
@@ -1034,41 +1185,93 @@ func send_email_change_verification(new_email: String) -> void:
 		)
 		return
 
-	var request_body := {
-		"requestType": "VERIFY_AND_CHANGE_EMAIL",
-		"idToken": str(auth.get("idtoken", "")),
-		"newEmail": new_email
-	}
+	var id_token := str(auth.get("idtoken", ""))
 
-	print("[Firebase Auth] Request endpoint: ", _base_url + _oobcode_request_url)
-	print("[Firebase Auth] Request type: ", request_body.requestType)
-	print("[Firebase Auth] Target new email: ", request_body.newEmail)
-	print("[Firebase Auth] ID token available: ", not request_body.idToken.is_empty())
+	if id_token.is_empty():
+		credential_operation_completed.emit(
+			"email_change",
+			false,
+			{"message": "Firebase ID token is missing."}
+		)
+		return
 
 	is_busy = true
 	requesting = Requests.VERIFY_CHANGE_EMAIL
 
-	var err := request(
-		_base_url + _oobcode_request_url,
-		_headers,
+	var http := HTTPRequest.new()
+	add_child(http)
+
+	var worker_url := "https://atomix-auth-api.atomix-auth.workers.dev/send-email-change-verification"
+
+	var request_body := {
+		"callerIdToken": id_token,
+		"newEmail": new_email
+	}
+	
+	var request_error := http.request(
+		worker_url,
+		PackedStringArray([
+			"Content-Type: application/json"
+		]),
 		HTTPClient.METHOD_POST,
 		JSON.stringify(request_body)
 	)
 
-	if err != OK:
+	if request_error != OK:
 		is_busy = false
 		requesting = Requests.NONE
+		http.queue_free()
 
 		credential_operation_completed.emit(
 			"email_change",
 			false,
 			{
-				"message": "Could not start email verification request. Error: %s" % err
+				"message": "Could not start email-change verification request. Error: %s" % request_error
 			}
 		)
 		return
 
-	print("[Firebase Auth] Email-change HTTP request started.")
+	var response: Array = await http.request_completed
+
+	is_busy = false
+	requesting = Requests.NONE
+	http.queue_free()
+
+	var response_code: int = response[1]
+	var response_body: PackedByteArray = response[3]
+
+	var json := JSON.new()
+	var parse_error := json.parse(
+		response_body.get_string_from_utf8()
+	)
+
+	if parse_error != OK:
+		credential_operation_completed.emit(
+			"email_change",
+			false,
+			{
+				"message": "Invalid response received from Atomix email server."
+			}
+		)
+		return
+
+	var response_data: Dictionary = json.data
+
+	if response_code < 200 or response_code >= 300:
+		credential_operation_completed.emit(
+			"email_change",
+			false,
+			response_data
+		)
+		return
+
+	print("[Firebase Auth] Custom email-change email sent successfully.")
+
+	credential_operation_completed.emit(
+		"email_change",
+		true,
+		response_data
+	)
 
 
 func delete_user_account() -> void:

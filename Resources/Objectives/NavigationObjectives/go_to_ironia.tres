@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Objective" format=3 uid="uid://bpwp4fa6c7a0d"]
+
+[ext_resource type="Script" uid="uid://crxv4gs8ypfdt" path="res://Resources/Quest/Objective.gd" id="1_1d7sg"]
+
+[resource]
+script = ExtResource("1_1d7sg")
+id = "go_to_ironia"
+description = "Go to Irionia Area"
+type = 9
+target_id = "ironia"
+metadata/_custom_type_script = "uid://crxv4gs8ypfdt"

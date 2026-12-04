@@ -25,9 +25,13 @@ const TOTAL_ATOMONS: int = 118
 	"PageBackground/MarginContainer/VBoxContainer/StudentTable/EmptyState"
 )
 
+
+
 var all_students: Array[Dictionary] = []
 var search_text: String = ""
 var selected_filter: int = 0
+
+var is_loading_students: bool = false
 
 
 func _ready() -> void:
@@ -52,16 +56,16 @@ func _setup_filters() -> void:
 	filter_button.add_item("Low Atomon Progress", 2)
 	filter_button.select(0)
 
-
 func load_students() -> void:
+	is_loading_students = true
 	clear_rows()
-	empty_state.visible = false
+	update_empty_state()
 
 	# Reuse the existing shared data manager.
 	TeacherDataManager.load_students()
 
-
 func _on_students_loaded(students: Array) -> void:
+	is_loading_students = false
 	all_students.clear()
 
 	for student in students:
@@ -72,10 +76,18 @@ func _on_students_loaded(students: Array) -> void:
 
 
 func _on_students_error(error: Variant) -> void:
-	push_error("[NeedsAttention] Failed to load students: " + str(error))
-	clear_rows()
-	empty_state.visible = true
+	is_loading_students = false
 
+	push_error(
+		"[NeedsAttention] Failed to load students: " + str(error)
+	)
+
+	clear_rows()
+
+	var message_label: Label = empty_state.get_node("Label")
+	message_label.text = "Failed to load students. Please try again."
+
+	empty_state.visible = true
 
 func _on_search_changed(new_text: String) -> void:
 	search_text = new_text.strip_edges().to_lower()
@@ -105,10 +117,24 @@ func display_students() -> void:
 		var row: Node = STUDENT_ROW_SCENE.instantiate()
 		rows_container.add_child(row)
 
-		# The existing row script should provide setup(data, number).
+		# Calculate the student's quiz average.
+		var student_row_data: Dictionary = student.duplicate(true)
+
+		var quiz_average: float = get_quiz_average(student)
+
+		student_row_data["average_quiz_score"] = maxf(
+			quiz_average,
+			0.0
+		)
+
+		student_row_data["completed_quizzes"] = (
+			1 if quiz_average >= 0.0 else 0
+		)
+
+		# Pass the updated student data to the row.
 		if row.has_method("setup"):
 			displayed_count += 1
-			row.call("setup", student, displayed_count)
+			row.call("setup", student_row_data, displayed_count)
 
 			if row.has_signal("student_clicked"):
 				var callback := _on_student_clicked
@@ -120,7 +146,10 @@ func display_students() -> void:
 			)
 			row.queue_free()
 
-	empty_state.visible = displayed_count == 0
+	if displayed_count == 0:
+		update_empty_state()
+	else:
+		empty_state.visible = false
 
 
 func needs_attention(student: Dictionary) -> bool:
@@ -251,3 +280,16 @@ func _on_student_clicked(student_data: Dictionary) -> void:
 		"[NeedsAttention] Selected student: ",
 		student_data.get("name", "Unknown")
 	)
+
+
+func update_empty_state() -> void:
+	empty_state.visible = true
+
+	var message_label: Label = empty_state.get_node("Label")
+
+	if is_loading_students:
+		message_label.text = "Loading students..."
+	elif all_students.is_empty():
+		message_label.text = "No students found."
+	else:
+		message_label.text = "No students need attention."

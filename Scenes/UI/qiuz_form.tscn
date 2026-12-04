@@ -84,6 +84,9 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m5m4l"]
+bg_color = Color(0.23921569, 0.46666667, 0.7019608, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v1nvb"]
 content_margin_left = 10.0
 content_margin_top = 10.0
@@ -543,13 +546,14 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="Panel" type="Panel" parent="VBoxContainer/TrueFalsePanel/AnswerPanel/Answers/TruePanel/Margin" unique_id=868357894]
+[node name="TrueButton" type="Button" parent="VBoxContainer/TrueFalsePanel/AnswerPanel/Answers/TruePanel/Margin" unique_id=36141515]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_umauu")
+theme_override_styles/normal = SubResource("StyleBoxFlat_umauu")
 
 [node name="VBox" type="VBoxContainer" parent="VBoxContainer/TrueFalsePanel/AnswerPanel/Answers/TruePanel/Margin" unique_id=272663835]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 10
 alignment = 1
 
@@ -579,13 +583,14 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="Panel" type="Panel" parent="VBoxContainer/TrueFalsePanel/AnswerPanel/Answers/FalsePanel/Margin" unique_id=535475014]
+[node name="FalseButton" type="Button" parent="VBoxContainer/TrueFalsePanel/AnswerPanel/Answers/FalsePanel/Margin" unique_id=1244702868]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_umauu")
+theme_override_styles/normal = SubResource("StyleBoxFlat_m5m4l")
 
 [node name="VBox" type="VBoxContainer" parent="VBoxContainer/TrueFalsePanel/AnswerPanel/Answers/FalsePanel/Margin" unique_id=1872724595]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 10
 alignment = 1
 
@@ -713,3 +718,6 @@ theme_override_fonts/font = ExtResource("1_v1nvb")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_v1nvb")
 text = "Next"
+
+[connection signal="pressed" from="VBoxContainer/TrueFalsePanel/AnswerPanel/Answers/TruePanel/Margin/TrueButton" to="." method="_on_true_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/TrueFalsePanel/AnswerPanel/Answers/FalsePanel/Margin/FalseButton" to="." method="_on_false_button_pressed"]

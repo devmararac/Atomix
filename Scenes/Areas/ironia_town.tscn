@@ -6597,6 +6597,7 @@ position = Vector2(31, 401)
 position = Vector2(-4, 402)
 target_scene = "res://Scenes/Areas/route1.tscn"
 target_spawn = "Spawn2(Route1)"
+target_id = "route1"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Scene_Trigger" unique_id=1435412219]
 position = Vector2(0, -1)

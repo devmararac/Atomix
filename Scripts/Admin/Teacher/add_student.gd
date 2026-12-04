@@ -1578,3 +1578,4 @@ func _on_cancel_button_pressed() -> void:
 		_reset_edit_mode()
 	else:
 		hide()
+	

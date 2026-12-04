@@ -906,6 +906,7 @@ func _archive_school_year(year_id: String) -> void:
 func _on_archive_school_year_completed(
 	result: int,
 	response_code: int,
+	headers: PackedStringArray,
 	response_body: PackedByteArray,
 	archive_request: HTTPRequest,
 	year_id: String

@@ -42,23 +42,27 @@ enum FormMode {
 @onready var password_label: Label = $PageBackground/FormPanel/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/PasswordLabel
 @onready var status_label: Label = get_node_or_null("PageBackground/FormPanel/VBoxContainer/StatusLabel")
 
+@onready var middle_initial_label: Label = $PageBackground/FormPanel/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer2/MiddleInitial/NameLabel
+@onready var suffix_label: Label = $PageBackground/FormPanel/VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer3/Suffix/NameLabel
+
 var is_creating: bool = false
 var form_mode: FormMode = FormMode.ADD
 var editing_teacher: Dictionary = {}
 var create_attempted: bool = false
-var original_input_styles: Dictionary = {}
 
+
+# Validation highlighting
+var validation_fields: Dictionary = {}
+var validation_labels: Dictionary = {}
+var validation_normal_colors: Dictionary = {}
+var validation_errors: Dictionary = {}
+
+# Red border overlay nodes (does not replace Inspector styles)
+var validation_border_nodes: Dictionary = {}
 
 func _ready() -> void:
 	print("[AddTeacher] Teacher form ready.")
-	
-	# Cache original Inspector styles before applying any validation overrides.
-	_cache_input_original_styles(id_input)
-	_cache_input_original_styles(first_name_input)
-	_cache_input_original_styles(last_name_input)
-	_cache_input_original_styles(email_input)
-	_cache_input_original_styles(password_input)
-	
+
 	id_input.max_length = ID_NUMBER_LENGTH
 
 	id_input.text_changed.connect(_on_id_number_changed)
@@ -78,8 +82,12 @@ func _ready() -> void:
 		cancel_button.pressed.connect(_on_cancel_button_pressed)
 
 	hide_show_button.tooltip_text = "Show password"
+
+	# Initialize validation highlighting once
+	_setup_validation_highlighting()
+
 	_update_required_field_labels()
-	
+
 	generate_email_button.pressed.connect(func():
 		print("[AddTeacher] Generate Email button clicked.")
 	)
@@ -87,11 +95,11 @@ func _ready() -> void:
 	generate_password_button.pressed.connect(func():
 		print("[AddTeacher] Generate Password button clicked.")
 	)
-	
+
 	generate_email_button.button_down.connect(
-	func():
-		print("[TEST] Email Generate button DOWN")
-)
+		func():
+			print("[TEST] Email Generate button DOWN")
+	)
 
 	generate_email_button.button_up.connect(
 		func():
@@ -107,7 +115,7 @@ func _ready() -> void:
 		func():
 			print("[TEST] Password Generate button UP")
 	)
-	
+
 	print("[AddTeacher] Email button:")
 	print("  Disabled: ", generate_email_button.disabled)
 	print("  Visible: ", generate_email_button.is_visible_in_tree())
@@ -119,6 +127,106 @@ func _ready() -> void:
 	print("  Visible: ", generate_password_button.is_visible_in_tree())
 	print("  Mouse filter: ", generate_password_button.mouse_filter)
 	print("  Global rect: ", generate_password_button.get_global_rect())
+
+
+
+func _setup_validation_highlighting() -> void:
+	validation_fields = {
+		"id_number": id_input,
+		"first_name": first_name_input,
+		"middle_initial": middle_initial_input,
+		"last_name": last_name_input,
+		"suffix": suffix_input,
+		"email": email_input,
+		"password": password_input
+	}
+
+	validation_labels = {
+		"id_number": id_label,
+		"first_name": first_name_label,
+		"middle_initial": middle_initial_label,
+		"last_name": last_name_label,
+		"suffix": suffix_label,
+		"email": email_label,
+		"password": password_label
+	}
+
+	for field in validation_fields:
+		validation_normal_colors[field] = validation_labels[field].get_theme_color("font_color")
+		_create_validation_border(field)
+
+	id_input.text_changed.connect(func(_text: String): _on_validation_field_changed("id_number"))
+	first_name_input.text_changed.connect(func(_text: String): _on_validation_field_changed("first_name"))
+	middle_initial_input.text_changed.connect(func(_text: String): _on_validation_field_changed("middle_initial"))
+	last_name_input.text_changed.connect(func(_text: String): _on_validation_field_changed("last_name"))
+	suffix_input.text_changed.connect(func(_text: String): _on_validation_field_changed("suffix"))
+	email_input.text_changed.connect(func(_text: String): _on_validation_field_changed("email"))
+	password_input.text_changed.connect(func(_text: String): _on_validation_field_changed("password"))
+
+
+func _create_validation_border(field: String) -> void:
+	var input: LineEdit = validation_fields[field]
+	var edges: Array[ColorRect] = []
+
+	for i in range(4):
+		var edge := ColorRect.new()
+		edge.color = ERROR_LABEL_COLOR
+		edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		edge.z_index = 100
+		edge.visible = false
+		add_child(edge)
+		edges.append(edge)
+
+	validation_border_nodes[field] = edges
+
+
+func _update_validation_border(field: String) -> void:
+	if not validation_border_nodes.has(field):
+		return
+
+	var input: LineEdit = validation_fields[field]
+	var edges: Array = validation_border_nodes[field]
+
+	var border_thickness := 2.0
+	var input_rect := input.get_global_rect()
+	var local_position: Vector2 = get_global_transform().affine_inverse() * input_rect.position
+
+	# Top
+	edges[0].position = local_position
+	edges[0].size = Vector2(input_rect.size.x, border_thickness)
+
+	# Bottom
+	edges[1].position = local_position + Vector2(0, input_rect.size.y - border_thickness)
+	edges[1].size = Vector2(input_rect.size.x, border_thickness)
+
+	# Left
+	edges[2].position = local_position
+	edges[2].size = Vector2(border_thickness, input_rect.size.y)
+
+	# Right
+	edges[3].position = local_position + Vector2(input_rect.size.x - border_thickness, 0)
+	edges[3].size = Vector2(border_thickness, input_rect.size.y)
+
+
+func _set_validation_border_visible(field: String, visible: bool) -> void:
+	if not validation_border_nodes.has(field):
+		return
+
+	_update_validation_border(field)
+
+	for edge in validation_border_nodes[field]:
+		edge.visible = visible
+
+
+func _on_validation_field_changed(field: String) -> void:
+	if not create_attempted:
+		return
+
+	if _is_field_valid_now(field):
+		_clear_validation_error(field)
+	else:
+		_show_validation_error(field)
+
 
 # ------------------------------------------------------------
 # PASSWORD VISIBILITY
@@ -204,11 +312,9 @@ func _get_full_name() -> String:
 	return " ".join(parts)
 
 
-func _cache_input_original_styles(input: LineEdit) -> void:
-	original_input_styles[input] = {
-		"normal": input.get_theme_stylebox("normal").duplicate(),
-		"focus": input.get_theme_stylebox("focus").duplicate()
-	}
+# ------------------------------------------------------------
+# VALIDATION
+# ------------------------------------------------------------
 
 # ------------------------------------------------------------
 # VALIDATION
@@ -226,79 +332,105 @@ func _on_id_number_changed(new_text: String) -> void:
 		id_input.text = digits_only
 		id_input.caret_column = min(cursor_position, digits_only.length())
 
-	_update_required_field_labels()
+	_on_validation_field_changed("id_number")
 
 
 func _on_required_field_changed(_new_text: String) -> void:
+	if not create_attempted:
+		return
+
 	_update_required_field_labels()
+
+
 func _update_required_field_labels() -> void:
-	var show_errors := create_attempted
+	if not create_attempted:
+		return
 
-	var id_number := id_input.text.strip_edges()
-	var first_name := first_name_input.text.strip_edges()
-	var last_name := last_name_input.text.strip_edges()
-	var email := email_input.text.strip_edges()
-	var password := password_input.text
+	_show_all_validation_errors()
 
-	# ID Number
-	_set_label_error(
-		id_label,
-		show_errors and (
-			id_number.length() != ID_NUMBER_LENGTH
-			or not _contains_digits_only(id_number)
-		)
-	)
-	_set_input_error(
-		id_input,
-		show_errors and (
-			id_number.length() != ID_NUMBER_LENGTH
-			or not _contains_digits_only(id_number)
-		)
-	)
 
-	# First Name
-	_set_label_error(
-		first_name_label,
-		show_errors and first_name.is_empty()
-	)
-	_set_input_error(
-		first_name_input,
-		show_errors and first_name.is_empty()
-	)
+func _show_all_validation_errors() -> void:
+	for field in validation_fields.keys():
+		if validation_errors.has(field):
+			_clear_validation_error(field, true)
 
-	# Last Name
-	_set_label_error(
-		last_name_label,
-		show_errors and last_name.is_empty()
-	)
-	_set_input_error(
-		last_name_input,
-		show_errors and last_name.is_empty()
-	)
+	for field in validation_fields.keys():
+		if not _is_field_valid_now(field):
+			_show_validation_error(field)
 
-	# Email
-	_set_label_error(
-		email_label,
-		show_errors and not _is_valid_email(email)
-	)
-	_set_input_error(
-		email_input,
-		show_errors and not _is_valid_email(email)
-	)
 
-	# Password (required only in ADD mode)
-	var password_invalid := (
-		form_mode == FormMode.ADD
-		and show_errors
-		and (
-			password.strip_edges().is_empty()
-			or password.length() < 6
-			or password.length() > 128
-		 )
-	)
+func _show_validation_error(field: String) -> void:
+	if not validation_fields.has(field):
+		return
 
-	_set_label_error(password_label, password_invalid)
-	_set_input_error(password_input, password_invalid)
+	validation_errors[field] = true
+
+	# Change label color to red
+	if validation_labels.has(field):
+		var label: Label = validation_labels[field]
+		label.add_theme_color_override("font_color", ERROR_LABEL_COLOR)
+
+	# Change input text color to red
+	var input: LineEdit = validation_fields[field]
+	input.add_theme_color_override("font_color", ERROR_LABEL_COLOR)
+
+	# Show red border overlay
+	_set_validation_border_visible(field, true)	
+
+func _clear_validation_error(field: String, force: bool = false) -> void:
+	if not validation_fields.has(field):
+		return
+
+	if not force and not _is_field_valid_now(field):
+		return
+
+	validation_errors.erase(field)
+
+	# Restore label to its original theme color
+	if validation_labels.has(field):
+		var label: Label = validation_labels[field]
+		label.remove_theme_color_override("font_color")
+
+	# Restore input text color
+	var input: LineEdit = validation_fields[field]
+	input.remove_theme_color_override("font_color")
+
+	# Hide red border overlay
+	_set_validation_border_visible(field, false)
+
+func _is_field_valid_now(field: String) -> bool:
+	match field:
+		"id_number":
+			var id_number := id_input.text.strip_edges()
+			return id_number.length() == ID_NUMBER_LENGTH and _contains_digits_only(id_number)
+
+		"first_name":
+			return not first_name_input.text.strip_edges().is_empty()
+
+		"middle_initial":
+			return true
+
+		"last_name":
+			return not last_name_input.text.strip_edges().is_empty()
+
+		"suffix":
+			return true
+
+		"email":
+			return _is_valid_email(email_input.text.strip_edges())
+
+		"password":
+			if form_mode == FormMode.EDIT:
+				return true
+
+			var password := password_input.text
+			return (
+				not password.strip_edges().is_empty()
+				and password.length() >= 6
+				and password.length() <= 128
+			)
+
+	return false
 
 
 func _contains_digits_only(value: String) -> bool:
@@ -312,47 +444,10 @@ func _contains_digits_only(value: String) -> bool:
 	return true
 
 
-func _set_label_error(label: Label, has_error: bool) -> void:
-	if has_error:
-		label.add_theme_color_override("font_color", ERROR_LABEL_COLOR)
-	else:
-		label.remove_theme_color_override("font_color")
-
-func _set_input_error(input: LineEdit, has_error: bool) -> void:
-	# Restore the original Inspector styles when there is no error.
-	if not has_error:
-		input.remove_theme_stylebox_override("normal")
-		input.remove_theme_stylebox_override("focus")
-		return
-
-	# Retrieve the original styles cached before any error styling.
-	if not original_input_styles.has(input):
-		return
-
-	var original_styles: Dictionary = original_input_styles[input]
-
-	var normal_style: StyleBox = original_styles["normal"].duplicate()
-	var focus_style: StyleBox = original_styles["focus"].duplicate()
-
-	# Change only the border color and width.
-	if normal_style is StyleBoxFlat:
-		normal_style.border_color = ERROR_LABEL_COLOR
-		normal_style.set_border_width_all(2)
-
-	if focus_style is StyleBoxFlat:
-		focus_style.border_color = ERROR_LABEL_COLOR
-		focus_style.set_border_width_all(2)
-
-	# Apply the modified copies temporarily.
-	input.add_theme_stylebox_override("normal", normal_style)
-	input.add_theme_stylebox_override("focus", focus_style)
-
-
 func _is_valid_email(email: String) -> bool:
 	var regex := RegEx.new()
 	regex.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
 	return regex.search(email) != null
-
 
 
 func _validate_form() -> bool:
@@ -365,49 +460,44 @@ func _validate_form() -> bool:
 	var email := email_input.text.strip_edges()
 	var password := password_input.text
 
-	# ID Number
-	if not _contains_digits_only(id_number) or id_number.length() != ID_NUMBER_LENGTH:
+	if id_number.length() != ID_NUMBER_LENGTH or not _contains_digits_only(id_number):
 		missing_fields.append("ID Number (11 digits)")
 		first_invalid_input = id_input
 
-	# First Name
 	if first_name.is_empty():
 		missing_fields.append("First Name")
 		if first_invalid_input == null:
 			first_invalid_input = first_name_input
 
-	# Last Name
 	if last_name.is_empty():
 		missing_fields.append("Last Name")
 		if first_invalid_input == null:
 			first_invalid_input = last_name_input
 
-	# Email
 	if not _is_valid_email(email):
 		missing_fields.append("Valid Email")
 		if first_invalid_input == null:
 			first_invalid_input = email_input
 
-	# Password
-	if password.strip_edges().is_empty():
-		missing_fields.append("Password")
-		if first_invalid_input == null:
-			first_invalid_input = password_input
-	elif password.length() < 6:
-		missing_fields.append("Password (at least 6 characters)")
-		if first_invalid_input == null:
-			first_invalid_input = password_input
-	elif password.length() > 128:
-		missing_fields.append("Password (maximum 128 characters)")
-		if first_invalid_input == null:
-			first_invalid_input = password_input
+	if form_mode == FormMode.ADD:
+		if password.strip_edges().is_empty():
+			missing_fields.append("Password")
+			if first_invalid_input == null:
+				first_invalid_input = password_input
+		elif password.length() < 6:
+			missing_fields.append("Password (at least 6 characters)")
+			if first_invalid_input == null:
+				first_invalid_input = password_input
+		elif password.length() > 128:
+			missing_fields.append("Password (maximum 128 characters)")
+			if first_invalid_input == null:
+				first_invalid_input = password_input
 
-	# Announce all validation errors.
 	if not missing_fields.is_empty():
-		var message := "Please fill in the required fields: "
-		message += ", ".join(missing_fields) + "."
-
-		_show_status(message)
+		_show_status(
+			"Please fill in the required fields: "
+			+ ", ".join(missing_fields) + "."
+		)
 
 		if first_invalid_input != null:
 			first_invalid_input.grab_focus()
@@ -436,7 +526,8 @@ func _on_generate_email_pressed() -> void:
 		+ last_name.replace(" ", "")
 		+ "@gmail.com"
 	)
-
+	
+	_setup_validation_highlighting()
 	_update_required_field_labels()
 	_show_status("Email generated. Verify that the address is available before creating the account.")
 
@@ -483,7 +574,6 @@ func open_add_mode() -> void:
 	password_input.editable = true
 	email_input.editable = true
 
-	# Make sure all form buttons are enabled.
 	_set_form_enabled(true)
 
 	show()
@@ -560,13 +650,13 @@ func _on_create_button_pressed() -> void:
 	if not _validate_form():
 		_update_required_field_labels()
 		return
-	
+
 	var id_number := id_input.text.strip_edges()
 
 	if await _teacher_id_exists(id_number):
 		_update_required_field_labels()
 		return
-		
+
 	var first_name := first_name_input.text.strip_edges()
 	var middle_initial := middle_initial_input.text.strip_edges()
 	var last_name := last_name_input.text.strip_edges()
@@ -662,7 +752,6 @@ func _on_create_button_pressed() -> void:
 		)
 		return
 
-	# Register the teacher's ID number and Firebase UID in Cloudflare D1.
 	_show_status("Registering teacher account in the login database...")
 
 	var d1_result: Dictionary = await _register_teacher_in_d1(
@@ -681,7 +770,6 @@ func _on_create_button_pressed() -> void:
 		)
 		return
 
-	# Record the successful teacher account creation.
 	ActivityLogManager.log_activity(
 		"Created Teacher Account",
 		"Created teacher account for: " + email,
@@ -814,9 +902,7 @@ func _register_teacher_in_d1(
 
 	var error := http.request(
 		url,
-		PackedStringArray([
-			"Content-Type: application/json"
-		]),
+		PackedStringArray(["Content-Type: application/json"]),
 		HTTPClient.METHOD_POST,
 		request_body
 	)
@@ -911,9 +997,7 @@ func _sync_existing_teacher_in_d1(teacher_uid: String) -> Dictionary:
 
 	var error := http.request(
 		AUTH_API_URL + "/admin-sync-account",
-		PackedStringArray([
-			"Content-Type: application/json"
-		]),
+		PackedStringArray(["Content-Type: application/json"]),
 		HTTPClient.METHOD_POST,
 		request_body
 	)
@@ -922,8 +1006,8 @@ func _sync_existing_teacher_in_d1(teacher_uid: String) -> Dictionary:
 		http.queue_free()
 
 		return {
-			"success": false,
-			"message": "Could not start the Cloudflare Worker request."
+		"success": false,
+		"message": "Could not start the Cloudflare Worker request."
 		}
 
 	var response: Array = await http.request_completed
@@ -1164,7 +1248,7 @@ func _get_firebase_api_key() -> String:
 		if Firebase.Firestore._config is Dictionary:
 			var config: Dictionary = Firebase.Firestore._config
 			if config.has("apiKey"):
-				return str(config["apiKey"]).strip_edges()
+				return str(config["apiKey"].strip_edges())
 
 	return ""
 
@@ -1209,7 +1293,6 @@ func _on_cancel_button_pressed() -> void:
 # EDIT MODE
 # ------------------------------------------------------------
 
-
 func _on_save_teacher_changes_pressed() -> void:
 	if is_creating:
 		return
@@ -1251,8 +1334,6 @@ func _on_save_teacher_changes_pressed() -> void:
 
 	# Use the existing Firestore document ID. Never create a new teacher.
 	var teacher_uid := str(editing_teacher.get("uid", "")).strip_edges()
-	
-
 
 	if teacher_uid.is_empty():
 		var document_path := str(editing_teacher.get("document_path", ""))
@@ -1263,7 +1344,6 @@ func _on_save_teacher_changes_pressed() -> void:
 		_show_status("Cannot edit teacher: the teacher UID is missing.")
 		push_error("[AddTeacher] Editing teacher has no UID or document path.")
 		return
-		
 
 	var full_name := _get_full_name()
 
@@ -1280,7 +1360,6 @@ func _on_save_teacher_changes_pressed() -> void:
 	_set_form_enabled(false)
 	_show_status("Saving teacher changes...")
 
-
 	# Ensure older teacher accounts have the password setup field.
 	var setup_field_ok: bool = await _ensure_missing_user_fields(
 		teacher_uid
@@ -1292,7 +1371,6 @@ func _on_save_teacher_changes_pressed() -> void:
 			"Could not verify or initialize the teacher's password setup field."
 		)
 		return
-
 
 	# Update the existing teachers document.
 	var teacher_result: Dictionary = await _update_teacher_fields(
@@ -1324,7 +1402,7 @@ func _on_save_teacher_changes_pressed() -> void:
 			+ str(user_result.get("error", "Unknown Firestore error."))
 		)
 		return
-		
+
 	# Synchronize the existing teacher's ID number and email in D1.
 	_show_status("Synchronizing teacher login information...")
 
@@ -1364,6 +1442,7 @@ func _on_save_teacher_changes_pressed() -> void:
 		)
 
 	teacher_created.emit()
+
 
 func _ensure_missing_user_fields(user_uid: String) -> bool:
 	var token := _get_current_admin_id_token()
@@ -1405,7 +1484,7 @@ func _ensure_missing_user_fields(user_uid: String) -> bool:
 
 	if response_code != 200:
 		push_error(
-            "[AddTeacher] Could not read user document: "
+			"[AddTeacher] Could not read user document: "
 			+ response_text
 		)
 		return false
@@ -1447,7 +1526,7 @@ func _ensure_missing_user_fields(user_uid: String) -> bool:
 		patch_url,
 		PackedStringArray([
 			"Authorization: Bearer " + token,
-            "Content-Type: application/json"
+			"Content-Type: application/json"
 		]),
 		HTTPClient.METHOD_PATCH,
 		JSON.stringify({
@@ -1469,15 +1548,13 @@ func _ensure_missing_user_fields(user_uid: String) -> bool:
 
 	if patch_code < 200 or patch_code >= 300:
 		push_error(
-            "[AddTeacher] Failed to add missing user fields: "
+			"[AddTeacher] Failed to add missing user fields: "
 			+ patch_text
 		)
 		return false
 
 	print("[AddTeacher] All missing user fields added successfully.")
 	return true
-
-
 
 
 func _update_teacher_fields(
@@ -1572,3 +1649,4 @@ func _update_teacher_fields(
 		}
 
 	return {"ok": true}
+			

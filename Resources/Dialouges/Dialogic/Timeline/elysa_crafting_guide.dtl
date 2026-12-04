@@ -1,0 +1,30 @@
+Elysa: ......
+[signal arg="emote:Elysa:curious"]
+[wait time="2.5"]
+Elysa: Hey, wait!
+Elysa: Come here..
+[signal arg="player_move_to_target"]
+[wait time="1.0"]
+Elysa: What are you doing here?
+- I was just checking.
+	Elysa: What? We don't allow strangers here...
+	Elysa: Tell me, why did you come here, really?
+	- Andrew sent me.
+		Elysa: Ohhh. Why didn't you say so..
+		Elysa: He might have sent you here to craft Atomons, right?
+		- Craft?
+			Elysa: I see. I guess he didn't tell you about crafting stuff..
+			[signal arg="emote:Elysa:angry"]
+			[wait time="2.5"]
+			Elysa: Not even bothered to tell you about crafting. Really, that guy....
+			Elysa: Well since I was here might as well show you around...
+			Player: I appreciate it, thanks..
+			[signal arg="emote:Elysa:thankful"]
+			[wait time="2.5"]
+			Elysa: Come on no need to thank me....
+			Elysa: Anyways see that table right there on the corner??
+			[signal arg="pan_camera_to_table"]
+			[wait time="5.0"]
+			Elysa: That's the crafting table. We'll get started there when you're ready.
+			Elysa: Simply approach it then click the blue button on the bottom right of your screen. Your Interact button.
+			Elysa: Why don't you go ahead and give crafting a try?

@@ -2990,7 +2990,7 @@ data = ExtResource("33_q0fcu")
 spawn_id = "apple"
 
 [node name="ItemPickUp5" parent="." unique_id=1479248982 instance=ExtResource("21_u7ab4")]
-position = Vector2(710, 25)
+position = Vector2(710, 55)
 data = ExtResource("34_lska0")
 spawn_id = "coffee"
 

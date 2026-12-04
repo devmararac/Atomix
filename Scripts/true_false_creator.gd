@@ -28,11 +28,17 @@ var saved_quiz_id: String = ""
 @onready var false_panel: Control = $MarginContainer/VBoxContainer/AnswerPanel/Answers/FalsePanel
 @onready var hide_answer_checkbox: CheckBox = $MarginContainer/VBoxContainer/HideAnswer
 
+@onready var true_button: Button = $MarginContainer/VBoxContainer/AnswerPanel/Answers/TruePanel/Margin/TrueButton
+	
+@onready var false_button: Button = $MarginContainer/VBoxContainer/AnswerPanel/Answers/FalsePanel/Margin/FalseButton
+
+
 func _ready() -> void:
 	firestore_url = "https://firestore.googleapis.com/v1/projects/%s/databases/%s/documents/quizzes" % [
 		PROJECT_ID,
 		DATABASE_ID
 	]
+	
 	
 	# Hide correct answers by default for new quizzes.
 	hide_answer_checkbox.button_pressed = true
@@ -51,7 +57,8 @@ func _ready() -> void:
 
 	if not false_correct.toggled.is_connected(_on_false_toggled):
 		false_correct.toggled.connect(_on_false_toggled)
-
+	
+	
 	_apply_creator_mode()
 	_update_navigation_buttons()
 	_update_answer_choice_colors()
@@ -200,13 +207,17 @@ func _on_texture_button_pressed() -> void:
 
 func _on_true_toggled(pressed: bool) -> void:
 	if pressed:
-		false_correct.button_pressed = false
+		true_correct.set_pressed_no_signal(true)
+		false_correct.set_pressed_no_signal(false)
+
 	_update_answer_choice_colors()
 
 
 func _on_false_toggled(pressed: bool) -> void:
 	if pressed:
-		true_correct.button_pressed = false
+		false_correct.set_pressed_no_signal(true)
+		true_correct.set_pressed_no_signal(false)
+
 	_update_answer_choice_colors()
 
 
@@ -580,3 +591,17 @@ func _refresh_quiz_management() -> void:
 	var management := get_tree().get_first_node_in_group("quiz_management")
 	if is_instance_valid(management) and management.has_method("load_quizzes"):
 		management.load_quizzes()
+
+
+func _on_true_button_pressed() -> void:
+	true_correct.set_pressed_no_signal(true)
+	false_correct.set_pressed_no_signal(false)
+
+	_update_answer_choice_colors()
+
+
+func _on_false_button_pressed() -> void:
+	false_correct.set_pressed_no_signal(true)
+	true_correct.set_pressed_no_signal(false)
+
+	_update_answer_choice_colors()

@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://c2isx77cwbm0s" path="res://Assets/Font/NicoPaint-Regular.woff" id="1_wkfyj"]
 [ext_resource type="Script" uid="uid://bme7a4gkwqft0" path="res://Scripts/Admin/Teacher/student_row_t.gd" id="1_ycqbg"]
-[ext_resource type="Texture2D" uid="uid://bsikvoc0mxsdu" path="res://Assets/UX/Icons/view.png" id="3_wkfyj"]
+[ext_resource type="Texture2D" uid="uid://ncldetg3scsm" path="res://Assets/UX/Icons/pass1.png" id="3_wkfyj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r3lib"]
 bg_color = Color(0.96862745, 0.8862745, 0.77254903, 1)
@@ -122,6 +122,8 @@ alignment = 1
 [node name="TextureButton" type="TextureButton" parent="TableHeader/HBoxContainer/HBoxContainer" unique_id=363926349]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture_normal = ExtResource("3_wkfyj")
 ignore_texture_size = true
 stretch_mode = 0

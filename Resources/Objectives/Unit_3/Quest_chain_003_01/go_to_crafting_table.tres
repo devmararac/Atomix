@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Objective" format=3 uid="uid://b3s4r03jrwcvj"]
+
+[ext_resource type="Script" uid="uid://crxv4gs8ypfdt" path="res://Resources/Quest/Objective.gd" id="1_0tiea"]
+
+[resource]
+script = ExtResource("1_0tiea")
+id = "go_to_crafting_table"
+description = "Interact with the Crafting Table to Open Crafting Menu."
+type = 5
+target_id = "crafting_table"
+metadata/_custom_type_script = "uid://crxv4gs8ypfdt"

@@ -1,52 +1,47 @@
-#OBJECTIVE_ARROW
+
+# OBJECTIVE ARROW
 extends AnimatedSprite2D
 
 const ARROW_DISTANCE := 15.0
 
 @onready var player: Player = get_parent() as Player
 
-func _ready():
+
+func _ready() -> void:
 	visible = false
 
-func _process(_delta):
+
+func _process(_delta: float) -> void:
 	update_objective_arrow()
 
-func update_objective_arrow():
 
-	var target = get_nearest_quest_target()
+func update_objective_arrow() -> void:
+	var target := get_nearest_quest_target()
 
 	if target == null:
 		visible = false
 		return
 
 	visible = true
-	
+
 	if animation != "up":
 		play("up")
 
-	var dir = (target.global_position - player.global_position).normalized()
+	var dir := (target.global_position - player.global_position).normalized()
 
-	var radius := 15.0
-
-	position = dir * radius
+	position = dir * ARROW_DISTANCE
 
 	# Arrow sprite points UP
 	rotation = dir.angle() + deg_to_rad(90)
 
-func get_nearest_quest_target() -> Node:
 
-	var quest = QuestManager.tracked_quest
+func get_nearest_quest_target() -> Node2D:
+	var quest: Quest = QuestManager.tracked_quest
 
 	if quest == null:
 		return null
 
-	# Find the first unfinished objective
-	var objective = null
-
-	for obj in quest.objectives:
-		if obj.is_active and !obj.is_completed:
-			objective = obj
-			break
+	var objective: Objective = quest.get_active_objective()
 
 	if objective == null:
 		return null
@@ -70,17 +65,24 @@ func get_nearest_quest_target() -> Node:
 		ObjectiveType.Type.AREA:
 			group_name = "QuestAreas"
 
+		ObjectiveType.Type.NAVIGATE:
+			group_name = "QuestAreas"
+			
+		ObjectiveType.Type.INTERACT:
+			group_name = "QuestAreas"
+
 		_:
 			return null
 
-	var closest = null
+	var closest: Node2D = null
 	var closest_distance := INF
 
 	for node in get_tree().get_nodes_in_group(group_name):
 
-		# --------------------------------------------------------
+		if not node is Node2D:
+			continue
+
 		# COLLECTION
-		# --------------------------------------------------------
 		if objective.type == ObjectiveType.Type.COLLECTION:
 
 			if not "data" in node:
@@ -95,9 +97,7 @@ func get_nearest_quest_target() -> Node:
 			if node.data.item_id != objective.target_id:
 				continue
 
-		# --------------------------------------------------------
 		# TALK
-		# --------------------------------------------------------
 		elif objective.type == ObjectiveType.Type.TALK:
 
 			if not "data" in node:
@@ -112,20 +112,18 @@ func get_nearest_quest_target() -> Node:
 			if node.data.npc_id != objective.target_id:
 				continue
 
-		# --------------------------------------------------------
-		# OBSERVE / BATTLE / AREA
-		# --------------------------------------------------------
+		# OBSERVE / BATTLE / AREA / NAVIGATE / INTERACT
 		else:
 
-			# Some objects may be inside the group but aren't
-			# actual quest targets.
 			if not "target_id" in node:
 				continue
 
 			if node.target_id != objective.target_id:
 				continue
 
-		var distance = player.global_position.distance_to(node.global_position)
+		var distance := player.global_position.distance_to(
+			node.global_position
+		)
 
 		if distance < closest_distance:
 			closest_distance = distance

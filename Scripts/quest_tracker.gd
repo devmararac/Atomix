@@ -41,7 +41,14 @@ func update_quest_tracker(quest: Quest):
 		if objective == null:
 			print("[Tracker] Skipping NULL objective")
 			continue
-
+		
+		print(
+			"[Tracker DEBUG] ID: ", objective.id,
+			" | Type: ", objective.type,
+			" | Active: ", objective.is_active,
+			" | Completed: ", objective.is_completed
+		)
+		
 		print(
 			"[Tracker] Objective: ",
 			objective.id,
@@ -79,7 +86,11 @@ func update_quest_tracker(quest: Quest):
 
 		if !objective.is_active:
 			continue
-	
+
+		print("[Tracker] RENDERING OBJECTIVE: ", objective.id)
+		print("[Tracker] OBJECTIVE TYPE: ", objective.type)
+		print("[Tracker] DESCRIPTION: ", objective.description)
+
 		var label := Label.new()
 
 		if objective.required_amount > 0:
@@ -108,6 +119,10 @@ func update_quest_tracker(quest: Quest):
 			)
 
 		objectives.add_child(label)
+		
+		print("[Tracker] LABEL ADDED: ", label.text)
+		print("[Tracker] LABEL VISIBLE: ", label.visible)
+		print("[Tracker] LABEL SIZE: ", label.size)
 
 	# 3. Wait one frame so the PanelContainer can calculate its new height
 	await get_tree().process_frame

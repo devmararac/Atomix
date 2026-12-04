@@ -57,9 +57,6 @@ var filtered_quizzes: Array[Dictionary] = []
 @onready var add_quiz_button: Button = \
 	$QuizPanel/MarginContainer/VBoxContainer/ToolbarPanel/MarginContainer/HBoxContainer/AddQuizPanel/AddQuizButton
 
-@onready var back_button: Button = \
-	$QuizPanel/MarginContainer/VBoxContainer/Icon_QuizButton/BackButton
-
 @onready var assign_panel: Control = \
 	$QuizPanel/AssignQuizPanel
 
@@ -96,6 +93,9 @@ var filtered_quizzes: Array[Dictionary] = []
 	
 @onready var results_sort_option: OptionButton = \
 	$QuizPanel/StundetQuizResultPanel/VBoxContainer/VBoxContainer/SectionSorting
+
+
+@onready var status_label: Label = $QuizPanel/StatusLabel
 
 
 # ============================================================
@@ -137,8 +137,7 @@ func _ready() -> void:
 	_setup_filters()
 	_connect_buttons()
 
-	if not back_button.pressed.is_connected(_on_back_button_pressed):
-		back_button.pressed.connect(_on_back_button_pressed)
+
 	
 	results_panel.hide()
 
@@ -149,7 +148,12 @@ func _ready() -> void:
 	if not results_sort_option.item_selected.is_connected(_on_results_section_selected):
 		results_sort_option.item_selected.connect(_on_results_section_selected)
 
+	_set_status("Loading quizzes...")
 	load_quizzes()
+
+func _set_status(message: String) -> void:
+	status_label.text = message
+	status_label.visible = not message.is_empty()
 
 func _connect_buttons() -> void:
 	if not search_bar.text_changed.is_connected(_on_search_text_changed):
@@ -161,9 +165,6 @@ func _connect_buttons() -> void:
 	# Connect this button only once.
 	if not add_quiz_button.pressed.is_connected(_on_add_quiz_button_pressed):
 		add_quiz_button.pressed.connect(_on_add_quiz_button_pressed)
-
-	if not back_button.pressed.is_connected(_on_back_button_pressed):
-		back_button.pressed.connect(_on_back_button_pressed)
 
 	if not assign_cancel_button.pressed.is_connected(_on_assign_cancel_pressed):
 		assign_cancel_button.pressed.connect(_on_assign_cancel_pressed)
@@ -237,10 +238,13 @@ func load_quizzes() -> void:
 	if request_in_progress:
 		return
 
+	_set_status("Loading quizzes...")
+
 	var id_token := _get_id_token()
 
 	if id_token.is_empty():
 		push_error("[QuizManagement] Firebase ID token is empty.")
+		_set_status("Unable to load quizzes. Please sign in again.")
 		return
 
 	request_in_progress = true
@@ -263,6 +267,7 @@ func load_quizzes() -> void:
 			"[QuizManagement] Failed to start quiz request: "
 			+ str(error)
 		)
+		_set_status("Failed to load quizzes. Please try again.")
 		http.queue_free()
 		request_in_progress = false
 		return
@@ -282,6 +287,7 @@ func load_quizzes() -> void:
 			+ ": "
 			+ response_body.get_string_from_utf8()
 		)
+		_set_status("Failed to load quizzes. Please try again.")
 		return
 
 	var parsed: Variant = JSON.parse_string(
@@ -290,6 +296,7 @@ func load_quizzes() -> void:
 
 	if not parsed is Dictionary:
 		push_error("[QuizManagement] Firestore returned invalid JSON.")
+		_set_status("Unable to read quiz data.")
 		return
 
 	quizzes.clear()
@@ -463,7 +470,6 @@ func _firestore_integer(value: Dictionary) -> int:
 # ============================================================
 # DISPLAY QUIZ CARDS
 # ============================================================
-
 func display_quizzes() -> void:
 	for child in quiz_grid.get_children():
 		child.queue_free()
@@ -478,6 +484,16 @@ func display_quizzes() -> void:
 			continue
 
 		filtered_quizzes.append(quiz)
+
+	if filtered_quizzes.is_empty():
+		if quizzes.is_empty():
+			_set_status("No quizzes found. Create your first quiz!")
+		else:
+			_set_status("No quizzes match your search or selected filter.")
+
+		return
+
+	_set_status("")
 
 	for quiz in filtered_quizzes:
 		var card := QUIZ_CARD.instantiate()
@@ -504,12 +520,12 @@ func display_quizzes() -> void:
 			_on_card_delete_requested
 		):
 			card.delete_requested.connect(_on_card_delete_requested)
-		
+
 		if not card.scores_requested.is_connected(
 			_on_card_scores_requested
 		):
 			card.scores_requested.connect(_on_card_scores_requested)
-		
+
 	print(
 		"[QuizManagement] Displayed ",
 		filtered_quizzes.size(),
@@ -1116,22 +1132,7 @@ func _on_add_quiz_button_pressed() -> void:
 # BACK BUTTON
 # ============================================================
 
-func _on_back_button_pressed() -> void:
-	var scene_path := "res://Scenes/Admin/Teacher/quiz_mode.tscn"
 
-	if not ResourceLoader.exists(scene_path):
-		push_error("[QuizManagement] Scene not found: " + scene_path)
-		return
-
-	var quiz_mode_scene := load(scene_path)
-	var dashboard := get_parent().get_parent()
-
-	if dashboard != null and dashboard.has_method("show_page"):
-		dashboard.show_page(quiz_mode_scene)
-	else:
-		push_error(
-			"[QuizManagement] Dashboard does not have show_page()."
-		)
 
 
 # ============================================================
@@ -1229,16 +1230,24 @@ func _on_card_scores_requested(quiz_data: Dictionary) -> void:
 	_clear_result_rows()
 	results_panel.show()
 
+	_set_status("Loading student results...")
+
 	var quiz_id := str(quiz_data.get("quiz_id", "")).strip_edges()
 
 	if quiz_id.is_empty():
 		push_error("[QuizManagement] Selected quiz has no quiz_id.")
+		_set_status("Unable to load results: missing quiz ID.")
 		return
 
-	var assigned_sections: Array = quiz_data.get("assigned_sections", [])
+	var assigned_sections: Array = quiz_data.get(
+		"assigned_sections",
+		[]
+	)
 
 	if assigned_sections.is_empty():
 		push_warning("[QuizManagement] This quiz has no assigned sections.")
+		all_quiz_results.clear()
+		_set_status("This quiz has not been assigned to any sections.")
 		return
 
 	print("[QuizManagement] Fetching results for quiz: ", quiz_id)
@@ -1400,6 +1409,22 @@ func _fetch_student_quiz_results(
 	# Populate the filter and display all students by default.
 	_setup_results_section_filter(assigned_sections)
 
+	if all_quiz_results.is_empty():
+		_set_status("No students found in the assigned sections.")
+	elif not _has_students_taken_quiz():
+		_set_status("No students have taken this quiz yet.")
+	else:
+		_set_status("")
+	
+
+
+func _has_students_taken_quiz() -> bool:
+	for student in all_quiz_results:
+		if bool(student.get("taken", false)):
+			return true
+
+	return false
+
 
 # ============================================================
 # DISPLAY FILTERED QUIZ RESULTS
@@ -1437,7 +1462,14 @@ func _display_filtered_quiz_results() -> void:
 			)
 
 		displayed_count += 1
-
+		
+		if displayed_count == 0:
+			_set_status("No students found for this section.")
+		elif not _has_students_taken_quiz():
+			_set_status("No students have taken this quiz yet.")
+		else:
+			_set_status("")
+		
 	print(
 		"[QuizManagement] Displayed ",
 		displayed_count,

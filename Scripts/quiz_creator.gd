@@ -24,8 +24,8 @@ var current_question_index: int = 0
 var assigned_sections: Array = []
 
 @onready var quiz_title_input: LineEdit = $MarginContainer/VBoxContainer/QuizSettings/QuizTitle
-@onready var question_text: TextEdit = $MarginContainer/VBoxContainer/AnswersScroll/Center/VBoxContainer/QuestionPanel/QuestionMargin/QuestionText
-@onready var answers_container: GridContainer = $MarginContainer/VBoxContainer/AnswersScroll/Center/VBoxContainer/Answers
+@onready var question_text: TextEdit = $MarginContainer/VBoxContainer/VBoxContainer/QuestionPanel/QuestionMargin/QuestionText
+@onready var answers_container: GridContainer = $MarginContainer/VBoxContainer/VBoxContainer/Answers
 @onready var multiple_answers: CheckBox = $MarginContainer/VBoxContainer/BottomBar/MultipleAnswers
 @onready var add_answer_button: Button = $MarginContainer/VBoxContainer/BottomBar/AddAnswerButton
 @onready var save_button: Button = $MarginContainer/VBoxContainer/NavigationBar/SaveButton

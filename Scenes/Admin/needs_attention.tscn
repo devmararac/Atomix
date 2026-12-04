@@ -56,11 +56,7 @@ corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jbo3w"]
-bg_color = Color(1, 0.984, 0.953, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
+bg_color = Color(0.9647059, 0.92941177, 0.8627451, 1)
 border_color = Color(0.87, 0.796, 0.694, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
@@ -204,12 +200,12 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_dbu0q")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PageBackground/MarginContainer/VBoxContainer/StudentTable/TableHeader" unique_id=42976690]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = -1
+anchor_right = 0.998
+anchor_bottom = 0.952
 offset_top = 2.0
-offset_right = -1.0
-offset_bottom = -2.0
+offset_right = 0.81799316
+offset_bottom = 0.01599884
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 50
@@ -223,15 +219,6 @@ theme_override_font_sizes/font_size = 25
 text = "#"
 horizontal_alignment = 1
 
-[node name="FullName" type="Label" parent="PageBackground/MarginContainer/VBoxContainer/StudentTable/TableHeader/HBoxContainer" unique_id=1889610884]
-custom_minimum_size = Vector2(800, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.31, 0.22, 0.14, 1)
-theme_override_fonts/font = ExtResource("1_h1uqn")
-theme_override_font_sizes/font_size = 25
-text = "NAME"
-horizontal_alignment = 1
-
 [node name="LRN" type="Label" parent="PageBackground/MarginContainer/VBoxContainer/StudentTable/TableHeader/HBoxContainer" unique_id=1782877280]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
@@ -239,6 +226,24 @@ theme_override_colors/font_color = Color(0.31, 0.22, 0.14, 1)
 theme_override_fonts/font = ExtResource("1_h1uqn")
 theme_override_font_sizes/font_size = 25
 text = "LRN"
+horizontal_alignment = 1
+
+[node name="FullName" type="Label" parent="PageBackground/MarginContainer/VBoxContainer/StudentTable/TableHeader/HBoxContainer" unique_id=1889610884]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.31, 0.22, 0.14, 1)
+theme_override_fonts/font = ExtResource("1_h1uqn")
+theme_override_font_sizes/font_size = 25
+text = "NAME"
+horizontal_alignment = 1
+
+[node name="QuizAverage" type="Label" parent="PageBackground/MarginContainer/VBoxContainer/StudentTable/TableHeader/HBoxContainer" unique_id=51352921]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31, 0.22, 0.14, 1)
+theme_override_fonts/font = ExtResource("1_h1uqn")
+theme_override_font_sizes/font_size = 25
+text = "SCORE"
 horizontal_alignment = 1
 
 [node name="Section" type="Label" parent="PageBackground/MarginContainer/VBoxContainer/StudentTable/TableHeader/HBoxContainer" unique_id=441733408]
@@ -284,26 +289,33 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="EmptyState" type="Panel" parent="PageBackground/MarginContainer/VBoxContainer/StudentTable" unique_id=1740498542]
-visible = false
-custom_minimum_size = Vector2(0, 130)
-layout_mode = 0
-offset_left = 12.0
-offset_top = 100.0
-offset_right = 12.0
-offset_bottom = 230.0
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.411
+anchor_top = 0.883
+anchor_right = 0.58900005
+anchor_bottom = 0.96500003
+offset_left = -0.052001953
+offset_top = 0.21298218
+offset_right = 0.051879883
+offset_bottom = 0.114990234
+grow_horizontal = 2
+grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_jbo3w")
 
 [node name="Label" type="Label" parent="PageBackground/MarginContainer/VBoxContainer/StudentTable/EmptyState" unique_id=525560861]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -11.0
-offset_top = -18.0
-offset_right = 1143.0
-offset_bottom = 18.0
+offset_left = -84.0
+offset_top = -20.0
+offset_right = 84.0
+offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.48, 0.38, 0.29, 1)

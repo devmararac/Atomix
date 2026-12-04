@@ -62,6 +62,7 @@ ActivityLogManager="*uid://4uxlabwpax37"
 VirtualKeyboardManager="*uid://kw65cg7c4d4c"
 RespawnManager="*uid://b3jl2dppi1qb4"
 SchoolYearAccess="*uid://chawde0q6d3n6"
+SceneManager="*uid://dfrgdoajtevn3"
 
 [dialogic]
 
@@ -97,6 +98,7 @@ directories/dtl_directory={
 "dianne_line": "res://Resources/Dialouges/Dialogic/Timeline/Tutorial Scene/dianne_line.dtl",
 "dianne_line2": "res://Resources/Dialouges/Dialogic/Timeline/Tutorial Scene/dianne_line2.dtl",
 "dianne_test": "res://Resources/Dialouges/Dialogic/Timeline/dianne_test.dtl",
+"elysa_crafting_guide": "res://Resources/Dialouges/Dialogic/Timeline/elysa_crafting_guide.dtl",
 "intro": "res://Resources/Dialouges/Dialogic/Timeline/intro.dtl",
 "linos_hydrogen_in_progress": "res://Resources/Dialouges/Dialogic/Timeline/linos_hydrogen_in_progress.dtl",
 "linos_report_hydrogen": "res://Resources/Dialouges/Dialogic/Timeline/linos_report_hydrogen.dtl",

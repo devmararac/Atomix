@@ -49,6 +49,12 @@ var lesson_records: Array[Dictionary] = []
 
 var student_section : String= ""
 
+# PDF download/save state
+var save_dialog: FileDialog
+var pending_pdf_data: PackedByteArray = PackedByteArray()
+var pending_pdf_filename: String = "lesson.pdf"
+
+
 
 # ============================================================
 # READY
@@ -67,6 +73,7 @@ func _ready() -> void:
 	)
 
 	_setup_filters()
+	_setup_pdf_save_dialog()
 
 	search_bar.text_changed.connect(
 		_on_search_text_changed
@@ -732,154 +739,100 @@ func _on_preview_pressed(lesson_data: Dictionary) -> void:
 # DOWNLOAD LESSON PDF
 # ============================================================
 
+func _setup_pdf_save_dialog() -> void:
+	save_dialog = FileDialog.new()
+	save_dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
+	save_dialog.access = FileDialog.ACCESS_FILESYSTEM
+	save_dialog.use_native_dialog = true
+	save_dialog.add_filter("*.pdf", "PDF Documents", "application/pdf")
+	save_dialog.file_selected.connect(_on_pdf_save_location_selected)
+	save_dialog.canceled.connect(_on_pdf_save_dialog_cancelled)
+	add_child(save_dialog)
+
+
 func _on_download_pressed(lesson_data: Dictionary) -> void:
-
-	var lesson_title := str(
-		lesson_data.get("title", "Untitled Lesson")
-	)
-
-	var file_url := str(
-		lesson_data.get("file_url", "")
-	).strip_edges()
-
+	var lesson_title := str(lesson_data.get("title", "Untitled Lesson"))
+	var file_url := str(lesson_data.get("file_url", "")).strip_edges()
 	print("[LessonPage] Download pressed: ", lesson_title)
 
 	if file_url.is_empty():
 		status_label.text = "This lesson has no uploaded file."
 		return
-
 	if not file_url.begins_with("https://"):
 		status_label.text = "Invalid learning material URL."
 		return
 
-	# --------------------------------------------------------
-	# Get the device's Downloads directory
-	# --------------------------------------------------------
-
-	var download_directory := OS.get_system_dir(
-		OS.SYSTEM_DIR_DOWNLOADS
-	)
-
-	if download_directory.is_empty():
-		download_directory = "user://downloads"
-
-	# --------------------------------------------------------
-	# Prepare filename
-	# The stored file is now a converted PDF.
-	# --------------------------------------------------------
-
-	var original_name := str(
-		lesson_data.get("file_name", lesson_title)
-	)
-
+	var original_name := str(lesson_data.get("file_name", lesson_title))
 	var file_name := original_name.get_basename()
-
 	if file_name.is_empty():
 		file_name = lesson_title
 
-	# Make the filename safe.
-	file_name = file_name.replace("/", "_")
-	file_name = file_name.replace("\\", "_")
-	file_name = file_name.replace(":", "_")
-	file_name = file_name.replace("*", "_")
-	file_name = file_name.replace("?", "_")
-	file_name = file_name.replace("\"", "_")
-	file_name = file_name.replace("<", "_")
-	file_name = file_name.replace(">", "_")
-	file_name = file_name.replace("|", "_")
-
-	var download_path := (
-		download_directory.path_join(file_name + ".pdf")
-	)
-
-	print("[LessonPage] Download destination: ", download_path)
-
-	# --------------------------------------------------------
-	# Create HTTPRequest
-	# --------------------------------------------------------
+	# Remove characters that are invalid in filenames.
+	for invalid_char in ["/", "\\", ":", "*", "?", "\"", "<", ">", "|"]:
+		file_name = file_name.replace(invalid_char, "_")
+	pending_pdf_filename = file_name + ".pdf"
+	status_label.text = "Downloading lesson PDF..."
+	print("[LessonPage] Downloading into memory; suggested filename: ", pending_pdf_filename)
 
 	var http := HTTPRequest.new()
-
 	http.timeout = 120.0
-	http.download_file = download_path
-
 	add_child(http)
-
-	http.request_completed.connect(
-		_on_pdf_download_completed.bind(
-			http,
-			download_path
-		)
-	)
-
-	status_label.text = "Downloading lesson PDF..."
-
+	http.request_completed.connect(_on_pdf_download_completed.bind(http))
 	var error := http.request(file_url)
-
 	if error != OK:
-
 		http.queue_free()
-
 		status_label.text = "Unable to start PDF download."
+		push_error("[LessonPage] Download request error: " + str(error))
 
-		push_error(
-			"[LessonPage] Download request error: "
-			+ str(error)
-		)
-
-
-# ============================================================
-# PDF DOWNLOAD COMPLETED
-# ============================================================
 
 func _on_pdf_download_completed(
 	result: int,
 	response_code: int,
 	_headers: PackedStringArray,
-	_body: PackedByteArray,
-	http: HTTPRequest,
-	download_path: String
+	body: PackedByteArray,
+	http: HTTPRequest
 ) -> void:
-
 	if is_instance_valid(http):
 		http.queue_free()
 
-	# --------------------------------------------------------
-	# Check download result
-	# --------------------------------------------------------
-
-	if result != HTTPRequest.RESULT_SUCCESS \
-	or response_code != 200:
-
+	if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
 		status_label.text = "PDF download failed."
-
-		push_error(
-			"[LessonPage] Download failed. Result: "
-			+ str(result)
-			+ " | HTTP: "
-			+ str(response_code)
-		)
-
+		push_error("[LessonPage] Download failed. Result: " + str(result) + " | HTTP: " + str(response_code))
+		return
+	if body.is_empty():
+		status_label.text = "Downloaded file is empty."
+		push_error("[LessonPage] PDF response body was empty.")
 		return
 
-	# --------------------------------------------------------
-	# Confirm file exists
-	# --------------------------------------------------------
+	pending_pdf_data = body
+	save_dialog.current_file = pending_pdf_filename
+	status_label.text = "Choose where to save the PDF..."
+	save_dialog.popup_centered()
 
-	if not FileAccess.file_exists(download_path):
 
-		status_label.text = "Download finished, but file was not found."
-
-		push_error(
-			"[LessonPage] Downloaded file missing: "
-			+ download_path
-		)
-
+func _on_pdf_save_location_selected(selected_path: String) -> void:
+	if pending_pdf_data.is_empty():
+		status_label.text = "No downloaded PDF data to save."
 		return
 
-	status_label.text = "PDF downloaded successfully!"
+	print("[LessonPage] Selected save path/URI: ", selected_path)
+	var file := FileAccess.open(selected_path, FileAccess.WRITE)
+	if file == null:
+		status_label.text = "Could not open the selected save location."
+		push_error("[LessonPage] FileAccess open failed: " + str(FileAccess.get_open_error()))
+		return
 
-	print("[LessonPage] PDF saved: ", download_path)
+	file.store_buffer(pending_pdf_data)
+	file.close()
+	pending_pdf_data.clear()
+	status_label.text = "PDF saved successfully!"
+	print("[LessonPage] PDF saved to: ", selected_path)
+
+
+func _on_pdf_save_dialog_cancelled() -> void:
+	pending_pdf_data.clear()
+	status_label.text = "Download cancelled. No file was saved."
+	print("[LessonPage] Save picker cancelled by user.")
 
 
 # ============================================================

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Objective" format=3 uid="uid://c3swaw4ldo6g6"]
+
+[ext_resource type="Script" uid="uid://crxv4gs8ypfdt" path="res://Resources/Quest/Objective.gd" id="1_tvwhj"]
+
+[resource]
+script = ExtResource("1_tvwhj")
+id = "go_to_cave"
+description = "Go to Cave"
+type = 9
+target_id = "cave"
+metadata/_custom_type_script = "uid://crxv4gs8ypfdt"

@@ -386,45 +386,40 @@ func _display_true_false(question: Dictionary) -> void:
 		false_checkbox.toggled.connect(_on_false_selected)
 
 func _on_true_selected(pressed: bool) -> void:
-	if review_mode or quiz_submitted:
+	if not pressed:
 		return
 
-	var true_panel: Control = $VBoxContainer/TrueFalsePanel/AnswerPanel/Answers/TruePanel
-	var false_panel: Control = $VBoxContainer/TrueFalsePanel/AnswerPanel/Answers/FalsePanel
+	_select_true_false_answer("True")
 
-	var true_checkbox := true_panel.get_node("Margin/VBox/Correct") as CheckBox
-	var false_checkbox := false_panel.get_node("Margin/VBox/Correct") as CheckBox
-
-	if pressed:
-		false_checkbox.set_pressed_no_signal(false)
-		student_answers[current_question_index] = "True"
-
-		true_panel.modulate = Color(0.55, 0.9, 0.45, 1)
-		false_panel.modulate = Color.WHITE
-	else:
-		student_answers.erase(current_question_index)
-		true_panel.modulate = Color.WHITE
 
 func _on_false_selected(pressed: bool) -> void:
+	if not pressed:
+		return
+
+	_select_true_false_answer("False")
+
+
+func _select_true_false_answer(answer: String) -> void:
 	if review_mode or quiz_submitted:
 		return
+
+	var true_checkbox: CheckBox = $VBoxContainer/TrueFalsePanel/AnswerPanel/Answers/TruePanel/Margin/VBox/Correct
+	var false_checkbox: CheckBox = $VBoxContainer/TrueFalsePanel/AnswerPanel/Answers/FalsePanel/Margin/VBox/Correct
 
 	var true_panel: Control = $VBoxContainer/TrueFalsePanel/AnswerPanel/Answers/TruePanel
 	var false_panel: Control = $VBoxContainer/TrueFalsePanel/AnswerPanel/Answers/FalsePanel
 
-	var true_checkbox := true_panel.get_node("Margin/VBox/Correct") as CheckBox
-	var false_checkbox := false_panel.get_node("Margin/VBox/Correct") as CheckBox
+	var is_true := answer == "True"
 
-	if pressed:
-		true_checkbox.set_pressed_no_signal(false)
-		student_answers[current_question_index] = "False"
+	true_checkbox.set_pressed_no_signal(is_true)
+	false_checkbox.set_pressed_no_signal(not is_true)
 
-		false_panel.modulate = Color(0.55, 0.9, 0.45, 1)
-		true_panel.modulate = Color.WHITE
-	else:
-		student_answers.erase(current_question_index)
-		false_panel.modulate = Color.WHITE
+	student_answers[current_question_index] = answer
 
+	true_panel.modulate = Color(0.55, 0.9, 0.45, 1) if is_true else Color.WHITE
+	false_panel.modulate = Color(0.55, 0.9, 0.45, 1) if not is_true else Color.WHITE
+
+	print("[QuizForm] Selected answer: ", answer)
 
 # ============================================================
 # IDENTIFICATION
@@ -1122,3 +1117,11 @@ func _exit_form() -> void:
 
 func _on_back_pressed_exit() -> void:
 	_exit_form()
+
+
+func _on_true_button_pressed() -> void:
+	_select_true_false_answer("True")
+
+
+func _on_false_button_pressed() -> void:
+	_select_true_false_answer("False")

@@ -87,13 +87,23 @@ text = "LRN"
 horizontal_alignment = 1
 
 [node name="FullName" type="Label" parent="TableHeader/HBoxContainer" unique_id=1706244444]
-custom_minimum_size = Vector2(800, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 1
 theme_override_colors/font_color = Color(0.31, 0.22, 0.14, 1)
 theme_override_fonts/font = ExtResource("2_joabx")
 theme_override_font_sizes/font_size = 25
 text = "Student Name"
+horizontal_alignment = 1
+
+[node name="QuizAverage" type="Label" parent="TableHeader/HBoxContainer" unique_id=28418937]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.31, 0.22, 0.14, 1)
+theme_override_fonts/font = ExtResource("2_joabx")
+theme_override_font_sizes/font_size = 25
+text = "Score"
 horizontal_alignment = 1
 
 [node name="Section" type="Label" parent="TableHeader/HBoxContainer" unique_id=1200960962]

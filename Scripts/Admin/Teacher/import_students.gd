@@ -3115,7 +3115,7 @@ func _on_download_template_pressed() -> void:
 	dialog.use_native_dialog = true
 	dialog.current_file = "StudentImportTemplate.csv"
 
-	dialog.add_filter("*.csv", "CSV Files")
+	dialog.add_filter("*.csv", "CSV Files", "text/csv")
 
 	add_child(dialog)
 
@@ -3144,4 +3144,4 @@ func _on_download_template_pressed() -> void:
 			dialog.queue_free()
 	)
 
-	dialog.popup_file_dialog()
+	dialog.popup_centered()

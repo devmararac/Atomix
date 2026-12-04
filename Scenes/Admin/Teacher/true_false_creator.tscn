@@ -52,6 +52,9 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g5bmj"]
+bg_color = Color(0.23921569, 0.46666667, 0.7019608, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ear2w"]
 bg_color = Color(0.98039216, 0.92941177, 0.8392157, 1)
 border_width_left = 2
@@ -170,13 +173,14 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="Panel" type="Panel" parent="QuizCreator/MarginContainer/VBoxContainer/AnswerPanel/Answers/TruePanel/Margin" unique_id=1627613521]
+[node name="TrueButton" type="Button" parent="QuizCreator/MarginContainer/VBoxContainer/AnswerPanel/Answers/TruePanel/Margin" unique_id=717769790]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_ewbwb")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ewbwb")
 
 [node name="VBox" type="VBoxContainer" parent="QuizCreator/MarginContainer/VBoxContainer/AnswerPanel/Answers/TruePanel/Margin" unique_id=1277482717]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 10
 alignment = 1
 
@@ -204,13 +208,14 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="Panel" type="Panel" parent="QuizCreator/MarginContainer/VBoxContainer/AnswerPanel/Answers/FalsePanel/Margin" unique_id=560527150]
+[node name="FalseButton" type="Button" parent="QuizCreator/MarginContainer/VBoxContainer/AnswerPanel/Answers/FalsePanel/Margin" unique_id=1610284299]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_ewbwb")
+theme_override_styles/normal = SubResource("StyleBoxFlat_g5bmj")
 
 [node name="VBox" type="VBoxContainer" parent="QuizCreator/MarginContainer/VBoxContainer/AnswerPanel/Answers/FalsePanel/Margin" unique_id=954752566]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 10
 alignment = 1
 
@@ -229,9 +234,14 @@ text = "Correct Answer"
 [node name="HideAnswer" type="CheckBox" parent="QuizCreator/MarginContainer/VBoxContainer" unique_id=833230765]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
+theme_override_colors/font_pressed_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
+theme_override_colors/font_hover_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
 theme_override_constants/h_separation = 20
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 25
+theme_override_colors/checkbox_checked_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
+theme_override_colors/checkbox_unchecked_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
 text = "Hide Answers"
 
 [node name="NavigationBar" type="HBoxContainer" parent="QuizCreator/MarginContainer/VBoxContainer" unique_id=719087572]
@@ -264,6 +274,8 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_ear2w")
 text = "Next >"
 
 [connection signal="pressed" from="QuizCreator/MarginContainer/VBoxContainer/Header/CloseButton" to="QuizCreator" method="_on_texture_button_pressed"]
+[connection signal="pressed" from="QuizCreator/MarginContainer/VBoxContainer/AnswerPanel/Answers/TruePanel/Margin/TrueButton" to="QuizCreator" method="_on_true_button_pressed"]
+[connection signal="pressed" from="QuizCreator/MarginContainer/VBoxContainer/AnswerPanel/Answers/FalsePanel/Margin/FalseButton" to="QuizCreator" method="_on_false_button_pressed"]
 [connection signal="pressed" from="QuizCreator/MarginContainer/VBoxContainer/NavigationBar/PreviousButton" to="QuizCreator" method="_on_previous_button_pressed"]
 [connection signal="pressed" from="QuizCreator/MarginContainer/VBoxContainer/NavigationBar/SaveButton" to="QuizCreator" method="_on_save_button_pressed"]
 [connection signal="pressed" from="QuizCreator/MarginContainer/VBoxContainer/NavigationBar/NextButton" to="QuizCreator" method="_on_next_button_pressed"]

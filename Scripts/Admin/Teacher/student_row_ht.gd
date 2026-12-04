@@ -12,6 +12,7 @@ var row_number: int = 0
 @onready var lrn_label: Label = $TableHeader/HBoxContainer/LRN
 @onready var section_label: Label = $TableHeader/HBoxContainer/Section
 @onready var status_label: Label = $TableHeader/HBoxContainer/Status
+@onready var quiz_average: Label = $TableHeader/HBoxContainer/QuizAverage
 
 
 func _ready() -> void:
@@ -83,6 +84,20 @@ func display_student() -> void:
 
 	status_label.text = status.capitalize()
 	_update_status_style(status)
+	
+	# Quiz average
+	var average_quiz_score: float = float(
+		student_data.get("average_quiz_score", 0.0)
+	)
+
+	var completed_quizzes: int = int(
+		student_data.get("completed_quizzes", 0)
+	)
+
+	if completed_quizzes > 0:
+		quiz_average.text = "%.1f%%" % average_quiz_score
+	else:
+		quiz_average.text = "—"
 
 
 func _get_section_text(value: Variant) -> String:

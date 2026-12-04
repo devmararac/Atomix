@@ -527,6 +527,23 @@ func set_tracked_quest(quest: Quest) -> void:
 	tracked_quest_changed.emit(quest)
 
 
+# ============================================================
+# NAVIGATION NOTIFICATION
+# ============================================================
+
+func notify_navigation(scene_id: String) -> void:
+
+	if scene_id.is_empty():
+		return
+
+	print("[QuestManager] Player entered scene: ", scene_id)
+
+	await notify(
+		ObjectiveType.Type.NAVIGATE,
+		scene_id
+	)
+
+
 # -------------------------------------------------------------------
 # Notify Quest
 # -------------------------------------------------------------------

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Objective" format=3 uid="uid://p11l3nx6sm47"]
+
+[ext_resource type="Script" uid="uid://crxv4gs8ypfdt" path="res://Resources/Quest/Objective.gd" id="1_r6srg"]
+
+[resource]
+script = ExtResource("1_r6srg")
+id = "go_to_alchemy_house"
+description = "Go to Alchemy House"
+type = 9
+target_id = "alchemy_house"
+metadata/_custom_type_script = "uid://crxv4gs8ypfdt"

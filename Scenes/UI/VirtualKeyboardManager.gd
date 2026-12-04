@@ -52,6 +52,8 @@ const EXTRA_SPACE_BUFFER: float = 40.0
 var dim_layer: CanvasLayer = null
 var dim_rect: ColorRect = null
 
+var dim_exclusion: Control = null
+
 const DIM_LAYER_INDEX: int = 100
 const DIM_COLOR: Color = Color(0.0, 0.0, 0.0, 0.35)
 

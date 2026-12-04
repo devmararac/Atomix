@@ -61,7 +61,7 @@ border_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
 border_blend = true
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
-bg_color = Color(0.96862745, 0.8862745, 0.77254903, 1)
+bg_color = Color(0.92941177, 0.827451, 0.6901961, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -200,7 +200,7 @@ placeholder_text = "🔎 Search Lesson..."
 clear_button_enabled = true
 
 [node name="FilterPanel" type="Panel" parent="MarginContainer/VBoxContainer/ToolbarPanel/HBoxContainer" unique_id=1580431968]
-custom_minimum_size = Vector2(140, 0)
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6430f")
 
@@ -210,15 +210,16 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 6.0
-offset_top = 4.0
-offset_right = -6.0
-offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.57, 0.4617, 0.3534, 1)
 theme_override_fonts/font = ExtResource("2_1exa6")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_cb0kr")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_cb0kr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cb0kr")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_cb0kr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cb0kr")
 alignment = 1
 selected = 0
 item_count = 3
@@ -230,16 +231,18 @@ popup/item_2/text = "Not Assigned"
 popup/item_2/id = 2
 
 [node name="AddButton" type="Panel" parent="MarginContainer/VBoxContainer/ToolbarPanel/HBoxContainer" unique_id=196954349]
-custom_minimum_size = Vector2(140, 0)
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6430f")
 
 [node name="AddLessonButton" type="Button" parent="MarginContainer/VBoxContainer/ToolbarPanel/HBoxContainer/AddButton" unique_id=1510325853]
 custom_minimum_size = Vector2(140, 44)
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(0.57, 0.4617, 0.3534, 1)
 theme_override_fonts/font = ExtResource("2_1exa6")
 theme_override_font_sizes/font_size = 20

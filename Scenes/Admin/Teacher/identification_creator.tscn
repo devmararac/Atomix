@@ -188,9 +188,15 @@ layout_mode = 2
 [node name="CaseSensitive" type="CheckBox" parent="QuizCreator/MarginContainer/VBoxContainer/HBoxContainer" unique_id=21554905]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
+theme_override_colors/font_focus_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
+theme_override_colors/font_pressed_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
+theme_override_colors/font_hover_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
 theme_override_constants/h_separation = 20
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 25
+theme_override_colors/checkbox_checked_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
+theme_override_colors/checkbox_unchecked_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
 text = " Case-sensitive answers"
 
 [node name="Control" type="Control" parent="QuizCreator/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2096332064]
@@ -200,9 +206,15 @@ size_flags_horizontal = 3
 [node name="HideAnswer" type="CheckBox" parent="QuizCreator/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1173080568]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
+theme_override_colors/font_focus_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
+theme_override_colors/font_pressed_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
+theme_override_colors/font_hover_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
 theme_override_constants/h_separation = 20
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 25
+theme_override_colors/checkbox_checked_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
+theme_override_colors/checkbox_unchecked_color = Color(0.47058824, 0.3529412, 0.23529412, 1)
 text = "Hide Answers"
 
 [node name="NavigationBar" type="HBoxContainer" parent="QuizCreator/MarginContainer/VBoxContainer" unique_id=296851670]

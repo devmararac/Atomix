@@ -197,7 +197,7 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0.470588, 0.352941, 0.235294, 1)
 theme_override_fonts/font = ExtResource("2_hijon")
 theme_override_font_sizes/font_size = 25
-text = "Subject"
+text = "Topic"
 
 [node name="SubjectInput" type="LineEdit" parent="FormPanel/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer2" unique_id=28340583]
 custom_minimum_size = Vector2(0, 45)

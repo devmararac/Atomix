@@ -5,6 +5,7 @@ const CRAFTING_UI = preload("res://Scenes/UI/crafting_ui.tscn")
 
 var current_menu: CanvasLayer = null
 var current_crafting_ui: CanvasLayer = null
+@export var target_id: String = "crafting_table"
 
 
 func _ready() -> void:
@@ -18,6 +19,11 @@ func interact() -> void:
 
 	print("CRAFTING TABLE INTERACTED")
 
+	# Notify the active quest objective
+	if target_id != "":
+		print("[CraftingTable] Notifying INTERACT objective: ", target_id)
+		QuestManager.notify(ObjectiveType.Type.INTERACT, target_id)
+
 	# Stop player movement
 	if global.player:
 		global.player.can_move = false
@@ -30,7 +36,6 @@ func interact() -> void:
 	current_menu.heal_selected.connect(_on_heal_selected)
 	current_menu.craft_selected.connect(_on_craft_selected)
 	current_menu.menu_closed.connect(_on_menu_closed)
-
 
 func _on_heal_selected() -> void:
 	print("HEAL PARTY")

@@ -24,10 +24,9 @@ var current_question_index: int = 0
 var answer_counter: int = MIN_ANSWER_COUNT
 
 @onready var quiz_title_input: LineEdit = $MarginContainer/VBoxContainer/QuizSettings/QuizTitle
-@onready var question_text: TextEdit = $MarginContainer/VBoxContainer/AnswerScroll/CenterContainer/VBoxContainer/QuestionPanel/QuestionMargin/QuestionText
-@onready var answers_container: GridContainer = $MarginContainer/VBoxContainer/AnswerScroll/CenterContainer/VBoxContainer/EnumerationPanel/Margin/VBox/Answers
-@onready var answer_scroll: ScrollContainer = $MarginContainer/VBoxContainer/AnswerScroll
-@onready var add_answer_button: Button = $MarginContainer/VBoxContainer/AnswerScroll/CenterContainer/VBoxContainer/EnumerationPanel/Margin/VBox/AddAnswerButton
+@onready var question_text: TextEdit = $MarginContainer/VBoxContainer/VBoxContainer/QuestionPanel/QuestionMargin/QuestionText
+@onready var answers_container: GridContainer = $MarginContainer/VBoxContainer/VBoxContainer/EnumerationPanel/Margin/VBox/Answers
+@onready var add_answer_button: Button = $MarginContainer/VBoxContainer/VBoxContainer/EnumerationPanel/Margin/VBox/AddAnswerButton
 @onready var previous_button: Button = $MarginContainer/VBoxContainer/NavigationBar/PreviousButton
 @onready var save_button: Button = $MarginContainer/VBoxContainer/NavigationBar/SaveButton
 @onready var next_button: Button = $MarginContainer/VBoxContainer/NavigationBar/NextButton
@@ -45,8 +44,7 @@ func _ready() -> void:
 	
 	# Hide correct answers by default for new quizzes.
 	hide_answer_checkbox.button_pressed = true
-	
-	_configure_answer_scroll()
+
 	_update_answer_counter()
 
 	if not add_answer_button.pressed.is_connected(_on_add_answer_button_pressed):
@@ -163,20 +161,6 @@ func _apply_creator_mode() -> void:
 # ANSWER SCROLL AND ANSWER BOXES
 # ============================================================
 
-func _configure_answer_scroll() -> void:
-	if answer_scroll == null:
-		push_error("[EnumerationCreator] AnswerScroll node not found.")
-		return
-
-	answer_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	answer_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	answer_scroll.custom_minimum_size = Vector2(0, 110)
-	answer_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	answer_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-
-	if answers_container != null:
-		answers_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-
 
 func _on_add_answer_button_pressed() -> void:
 	if creator_mode == CreatorMode.VIEW:
@@ -184,6 +168,10 @@ func _on_add_answer_button_pressed() -> void:
 
 	if answers_container == null:
 		push_error("[EnumerationCreator] Answers container not found.")
+		return
+
+	# Limit to 6 answers maximum
+	if answers_container.get_child_count() >= 6:
 		return
 
 	var reference_answer := answers_container.get_node_or_null("Answer1") as LineEdit
@@ -305,8 +293,7 @@ func _load_question(index: int) -> void:
 
 	_update_answer_counter()
 
-	if answer_scroll != null:
-		answer_scroll.scroll_vertical = 0
+
 
 	_update_navigation_buttons()
 
@@ -327,8 +314,6 @@ func _clear_question_ui() -> void:
 
 	answer_counter = MIN_ANSWER_COUNT
 
-	if answer_scroll != null:
-		answer_scroll.scroll_vertical = 0
 
 	_update_navigation_buttons()
 
@@ -346,9 +331,6 @@ func _clear_answer_boxes() -> void:
 			child.text = ""
 
 	answer_counter = MIN_ANSWER_COUNT
-
-	if answer_scroll != null:
-		answer_scroll.scroll_vertical = 0
 
 
 # ============================================================

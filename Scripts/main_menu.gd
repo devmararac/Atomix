@@ -219,6 +219,7 @@ func _open_offline_student_menu() -> void:
 		_transition_to_game_menu(false)
 
 
+
 func _open_staff_dashboard(scene_path: String) -> void:
 
 	print("[MainMenu] Checking staff account setup requirements...")
@@ -241,12 +242,26 @@ func _open_staff_dashboard(scene_path: String) -> void:
 		AuthManager.account_setup_required
 	)
 
+	# Refresh the latest staff profile from Firestore.
+	print("[MainMenu] Refreshing staff account profile...")
+
+	var profile: Dictionary = await AuthManager.refresh_account_profile()
+
+	if profile.is_empty():
+		push_warning(
+			"[MainMenu] Could not refresh staff profile. "
+			+ "Continuing to dashboard."
+		)
+	else:
+		print("[MainMenu] Staff profile successfully refreshed.")
+
 	role_check_in_progress = false
 
 	loading_screen.show_loading("OPENING DASHBOARD...")
 	await get_tree().create_timer(1.0).timeout
 
 	get_tree().change_scene_to_file(scene_path)
+
 
 
 

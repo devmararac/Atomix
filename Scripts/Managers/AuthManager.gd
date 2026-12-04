@@ -13,16 +13,27 @@ signal session_restored(user_data)
 signal email_verification_status_received(is_verified: bool)
 signal account_data_received(email: String, is_verified: bool)
 signal email_verification_send_completed(success: bool, result: Dictionary)
+signal worker_email_request_completed(success: bool, result: Dictionary)
 
 var current_user: Dictionary = {}
 var user_uid: String = ""
 var current_role: String = ""
+
+# Latest account information retrieved from Firestore.
+var current_account_profile: Dictionary = {}
+
+# Latest email information retrieved from Firebase Authentication.
+var current_firebase_email: String = ""
+var current_email_verified: bool = false
+
+signal account_profile_refreshed(profile: Dictionary)
 
 var account_setup_required: bool = false
 
 const AUTH_API_URL := "https://atomix-auth-api.atomix-auth.workers.dev"
 
 var auth_api_request: HTTPRequest
+var verification_email_request: HTTPRequest
 var pending_login := false
 
 
@@ -33,6 +44,16 @@ func _ready() -> void:
 	add_child(auth_api_request)
 
 	auth_api_request.request_completed.connect(_on_auth_api_request_completed)
+	
+	
+	# Dedicated request for custom verification emails
+	verification_email_request = HTTPRequest.new()
+	verification_email_request.name = "VerificationEmailRequest"
+	add_child(verification_email_request)
+	verification_email_request.request_completed.connect(
+		_on_verification_email_request_completed
+	)
+	
 	
 	if Firebase.Auth == null:
 		push_error("Firebase.Auth is null!")
@@ -107,6 +128,9 @@ func signup(email: String, password: String) -> void:
 
 
 func _on_login_success(auth_result: Dictionary) -> void:
+	current_account_profile.clear()
+	current_firebase_email = ""
+	current_email_verified = false
 	_set_auth_state(auth_result)
 	Firebase.Auth.save_auth(auth_result)
 
@@ -179,6 +203,10 @@ func _on_logged_out() -> void:
 	current_user.clear()
 	user_uid = ""
 	current_role = ""
+
+	current_account_profile.clear()
+	current_firebase_email = ""
+	current_email_verified = false
 
 	ActivityLogManager.initialize("", "", "")
 
@@ -257,6 +285,53 @@ func get_user_role() -> String:
 		)
 
 	return current_role
+
+
+func refresh_account_profile() -> Dictionary:
+	var uid := get_uid()
+
+	if uid.is_empty():
+		push_warning("[AuthManager] Cannot refresh profile. UID is empty.")
+		return {}
+
+	print("[AuthManager] Refreshing account profile...")
+
+	var users = Firebase.Firestore.collection("users")
+	var user_doc: FirestoreDocument = await users.get_doc(uid)
+
+	if user_doc == null:
+		push_warning("[AuthManager] User profile not found: " + uid)
+		return {}
+
+	# Retrieve the latest user profile.
+	var profile := {
+		"uid": uid,
+		"first_name": str(user_doc.get_value("first_name")),
+		"middle_initial": str(user_doc.get_value("middle_initial")),
+		"last_name": str(user_doc.get_value("last_name")),
+		"suffix": str(user_doc.get_value("suffix")),
+		"id_number": str(user_doc.get_value("id_number")),
+		"role": str(user_doc.get_value("role")),
+		"email": current_firebase_email,
+		"email_verified": current_email_verified
+	}
+
+	# Update the shared profile cache.
+	current_account_profile = profile.duplicate(true)
+
+	# Refresh the cached role.
+	var latest_role := str(user_doc.get_value("role"))
+
+	if not latest_role.is_empty():
+		current_role = latest_role
+
+	print("[AuthManager] Account profile refreshed.")
+	print("[AuthManager] Name: ", profile["first_name"], " ", profile["last_name"])
+	print("[AuthManager] Role: ", current_role)
+
+	account_profile_refreshed.emit(current_account_profile)
+
+	return current_account_profile
 
 
 func get_account_status() -> String:
@@ -377,6 +452,8 @@ func _on_userdata_received(userdata: FirebaseUserData) -> void:
 	print("[AuthManager] Email verified: ", is_verified)
 
 	email_verification_status_received.emit(is_verified)
+	current_firebase_email = str(userdata.email)
+	current_email_verified = userdata.email_verified
 	account_data_received.emit(email, is_verified)
 
 
@@ -424,30 +501,63 @@ func send_email_verification() -> Dictionary:
 			"error": "Firebase is currently processing another request. Please wait."
 		}
 
-	print("[AuthManager] Requesting account verification email.")
+	var id_token := str(
+		current_user.get(
+			"idtoken",
+			current_user.get("idToken", "")
+		)
+	)
 
-	Firebase.Auth.send_account_verification_email()
+	if id_token.is_empty():
+		return {
+			"success": false,
+			"error": "Your Firebase session token is missing. Please log in again."
+		}
 
-	var response: Array = await email_verification_send_completed
+	print("[AuthManager] Sending custom verification email through Atomix Worker.")
+
+	var body := JSON.stringify({
+		"callerIdToken": id_token
+	})
+
+	var headers := [
+		"Content-Type: application/json"
+	]
+
+	var request_error := verification_email_request.request(
+		AUTH_API_URL + "/send-own-verification-email",
+		headers,
+		HTTPClient.METHOD_POST,
+		body
+	)
+
+	if request_error != OK:
+		return {
+			"success": false,
+			"error": "Unable to send verification request."
+		}
+
+	var response: Array = await worker_email_request_completed
 
 	var success: bool = response[0]
 	var result: Dictionary = response[1]
 
 	if success:
-		print("[AuthManager] Firebase accepted the verification email request.")
+		print("[AuthManager] Custom verification email sent successfully.")
+
 		return {
 			"success": true,
-			"result": result
+			"result": result,
+			"message": str(
+				result.get("message", "Verification email sent successfully.")
+			)
 		}
 
 	var error_message := str(
-		result.get(
-			"message",
-			result.get("code", "Unknown Firebase error.")
-		)
+		result.get("message", "Failed to send verification email.")
 	)
 
-	print("[AuthManager] Verification email request failed: ", error_message)
+	print("[AuthManager] Verification email failed: ", error_message)
 
 	return {
 		"success": false,
@@ -569,4 +679,31 @@ func get_firebase_api_key() -> String:
 		return ""
 
 	return api_key
-	
+
+func _on_verification_email_request_completed(
+	result: int,
+	response_code: int,
+	_headers: PackedStringArray,
+	body: PackedByteArray
+) -> void:
+
+	var success := false
+	var response_data: Dictionary = {}
+
+	if result == HTTPRequest.RESULT_SUCCESS:
+		var response_text := body.get_string_from_utf8()
+		var parsed = JSON.parse_string(response_text)
+
+		if parsed is Dictionary:
+			response_data = parsed
+			success = response_code == 200 and response_data.get("success", false)
+
+	if not success and response_data.is_empty():
+		response_data = {
+			"message": "Unable to connect to the verification email server."
+		}
+
+	print("[AuthManager] Custom verification email HTTP response: ", response_code)
+	print("[AuthManager] Result: ", response_data)
+
+	worker_email_request_completed.emit(success, response_data)
