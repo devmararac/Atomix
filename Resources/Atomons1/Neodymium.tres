@@ -1,21 +1,55 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://b07vgb8grlhbr"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0601" path="res://Resources/Moves1/Nd_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0602" path="res://Resources/Moves1/Nd_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0603" path="res://Resources/Moves1/Nd_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0604" path="res://Resources/Moves1/Nd_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://cmwultsl60gek" path="res://Assets/Pets/all/Neodymium (1).png" id="7_rkwch"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ac4e"]
+atlas = ExtResource("7_rkwch")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Nd_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Nd_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Nd_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Nd_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjy46"]
+atlas = ExtResource("7_rkwch")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n30j8"]
+atlas = ExtResource("7_rkwch")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8x7f"]
+atlas = ExtResource("7_rkwch")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oj0pd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ac4e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gjy46")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n30j8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8x7f")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Neodymium"
 chemical_symbol = "Nd"
 atomic_number = 60
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_oj0pd")
 atomic_mass = 144.242
 density = 7.007
 ionization_energy = 5.525
@@ -26,10 +60,5 @@ mass_number = 144
 element_type = "Lanthanide"
 state = "Solid"
 block = "f"
-radioactive = false
 period = 6
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

@@ -1,21 +1,97 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://c1xhjgtlpvbvh"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0561" path="res://Resources/Moves1/Ba_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0562" path="res://Resources/Moves1/Ba_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0563" path="res://Resources/Moves1/Ba_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0564" path="res://Resources/Moves1/Ba_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://bngh73v7vdyos" path="res://Assets/Pets/all/Barium (1).png" id="7_df2t6"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_efb1a"]
+atlas = ExtResource("7_df2t6")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Ba_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Ba_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Ba_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Ba_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xh62"]
+atlas = ExtResource("7_df2t6")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25bnf"]
+atlas = ExtResource("7_df2t6")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bf0cc"]
+atlas = ExtResource("7_df2t6")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7vyp"]
+atlas = ExtResource("7_df2t6")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ikke"]
+atlas = ExtResource("7_df2t6")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5kot"]
+atlas = ExtResource("7_df2t6")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e70xq"]
+atlas = ExtResource("7_df2t6")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywegm"]
+atlas = ExtResource("7_df2t6")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57nfx"]
+atlas = ExtResource("7_df2t6")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3vfcw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efb1a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xh62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25bnf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bf0cc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7vyp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ikke")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5kot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e70xq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywegm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_57nfx")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Barium"
 chemical_symbol = "Ba"
 atomic_number = 56
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_3vfcw")
 atomic_mass = 137.327
 density = 3.594
 ionization_energy = 5.2117
@@ -25,11 +101,5 @@ valence_electrons = 2
 mass_number = 137
 element_type = "Alkaline Earth Metal"
 state = "Solid"
-block = "s"
-radioactive = false
 period = 6
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

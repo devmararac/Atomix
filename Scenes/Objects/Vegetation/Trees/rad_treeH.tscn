@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dt3acsgesgof0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a4sro"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_myqdo"]
+size = Vector2(14, 12)
+
+[node name="RadTree1" type="Node2D" unique_id=1230562233]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=895907375]
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="StaticBody2D" unique_id=558168750]
+position = Vector2(0, -9)
+sprite_frames = SubResource("SpriteFrames_a4sro")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=341884582]
+shape = SubResource("RectangleShape2D_myqdo")

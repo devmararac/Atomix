@@ -1,21 +1,90 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://ofkbb7sy13ba"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0541" path="res://Resources/Moves1/Xe_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0542" path="res://Resources/Moves1/Xe_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0543" path="res://Resources/Moves1/Xe_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0544" path="res://Resources/Moves1/Xe_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://clxn5mk60ha5j" path="res://Assets/Pets/all/Xenon (1).png" id="7_kdf7p"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wm1n4"]
+atlas = ExtResource("7_kdf7p")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Xe_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Xe_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Xe_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Xe_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_5anef"]
+atlas = ExtResource("7_kdf7p")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8oaru"]
+atlas = ExtResource("7_kdf7p")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgklb"]
+atlas = ExtResource("7_kdf7p")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efoj6"]
+atlas = ExtResource("7_kdf7p")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oumbv"]
+atlas = ExtResource("7_kdf7p")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jp2e1"]
+atlas = ExtResource("7_kdf7p")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dcaom"]
+atlas = ExtResource("7_kdf7p")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_de3oq"]
+atlas = ExtResource("7_kdf7p")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8ufh4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wm1n4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5anef")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8oaru")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgklb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efoj6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oumbv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jp2e1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dcaom")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_de3oq")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Xenon"
 chemical_symbol = "Xe"
 atomic_number = 54
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_8ufh4")
 atomic_mass = 131.293
 density = 0.005887
 ionization_energy = 12.1298
@@ -24,12 +93,6 @@ electron_affinity = -77.0
 valence_electrons = 8
 mass_number = 131
 element_type = "Noble Gas"
-state = "Gas"
 block = "p"
-radioactive = false
 period = 5
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

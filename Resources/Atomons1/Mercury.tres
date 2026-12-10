@@ -1,21 +1,158 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://ckykp11dymik5"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0801" path="res://Resources/Moves1/Hg_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0802" path="res://Resources/Moves1/Hg_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0803" path="res://Resources/Moves1/Hg_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0804" path="res://Resources/Moves1/Hg_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://bkdr2u2i6e4an" path="res://Assets/Pets/all/Mercury_Idle_full.png" id="7_pu72d"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6oh2u"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(0, 0, 64, 64)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Hg_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Hg_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Hg_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Hg_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_oqjr6"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jsehm"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k43qj"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpvng"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgoc0"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_re1jj"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21rt1"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b30n6"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5mser"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(192, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gee3v"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(256, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wmkns"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(320, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fff2u"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sepgp"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(64, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02qyv"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(128, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwg76"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(192, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3l5w6"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(256, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7w1wc"]
+atlas = ExtResource("7_pu72d")
+region = Rect2(320, 192, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ihw6p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6oh2u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oqjr6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jsehm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k43qj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bpvng")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgoc0")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_re1jj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21rt1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b30n6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5mser")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gee3v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wmkns")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fff2u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sepgp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_02qyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwg76")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3l5w6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7w1wc")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Mercury"
 chemical_symbol = "Hg"
 atomic_number = 80
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_ihw6p")
 atomic_mass = 200.592
 density = 13.5336
 ionization_energy = 10.4375
@@ -26,10 +163,5 @@ mass_number = 201
 element_type = "Transition Metal"
 state = "Liquid"
 block = "d"
-radioactive = false
 period = 6
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

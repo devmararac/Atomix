@@ -24,6 +24,8 @@
 [ext_resource type="Resource" uid="uid://yqkhj7pwbfly" path="res://Resources/Objectives/Unit_1/Quest_chain_001_01/observe_hydrogen.tres" id="13_ral6i"]
 [ext_resource type="Resource" uid="uid://bb24k64pvmru6" path="res://Resources/Objectives/Unit_1/Quest_chain_001_02/make_hypothesis.tres" id="14_c5wpc"]
 [ext_resource type="Resource" uid="uid://dscdu25vmt4xm" path="res://Resources/Objectives/Unit_1/Quest_chain_001_01/return_to_andrew.tres" id="14_gytwg"]
+[ext_resource type="Resource" uid="uid://dgu4inc16eg8n" path="res://Resources/Quest/Unit_3/quest_chain_003_02.tres" id="14_qahe8"]
+[ext_resource type="Resource" uid="uid://wmjv13gmojct" path="res://Resources/Dialouges/Dialogic/Timeline/Quest/Quest_chain_003_02/talk_andrew_unstable.dtl" id="15_bifir"]
 [ext_resource type="Resource" uid="uid://bxerlwvgouxdd" path="res://Resources/Objectives/Unit_1/Quest_chain_001_02/go_to_cave.tres" id="15_degdh"]
 [ext_resource type="Resource" uid="uid://bkly2l787aatn" path="res://Resources/Objectives/Unit_1/Quest_chain_001_02/observe_argon.tres" id="16_xu2jv"]
 [ext_resource type="Resource" uid="uid://dafomc2r4xkmc" path="res://Resources/Objectives/Unit_1/Quest_chain_001_02/talk_andrew_experiment.tres" id="16_yklo7"]
@@ -93,10 +95,19 @@ quest = ExtResource("10_quest_crafting")
 timeline = ExtResource("12_crafting_return")
 metadata/_custom_type_script = "uid://bhmqnddyb783i"
 
+[sub_resource type="Resource" id="Resource_00ixj"]
+script = ExtResource("2_5062h")
+objective_id = "talk_andrew_unstable"
+conversation_name = "An Unstable Situation"
+conversation_type = 5
+quest = ExtResource("14_qahe8")
+timeline = ExtResource("15_bifir")
+metadata/_custom_type_script = "uid://bhmqnddyb783i"
+
 [sub_resource type="Resource" id="Resource_b8tho"]
 script = ExtResource("4_nkfes")
 default_timeline = ExtResource("4_degdh")
-conversations = Array[ExtResource("2_5062h")]([SubResource("Resource_mprig"), SubResource("Resource_xokm8"), SubResource("Resource_lo4ed"), SubResource("Resource_return_scientist"), SubResource("Resource_gytwg"), SubResource("Resource_crafting_intro"), SubResource("Resource_crafting_return")])
+conversations = Array[ExtResource("2_5062h")]([SubResource("Resource_mprig"), SubResource("Resource_xokm8"), SubResource("Resource_lo4ed"), SubResource("Resource_return_scientist"), SubResource("Resource_gytwg"), SubResource("Resource_crafting_intro"), SubResource("Resource_crafting_return"), SubResource("Resource_00ixj")])
 metadata/_custom_type_script = "uid://ckoa2l31dwe64"
 
 [sub_resource type="Resource" id="Resource_qahe8"]
@@ -241,6 +252,6 @@ display_name = "Andrew"
 sprite_frames = SubResource("SpriteFrames_degdh")
 dialogic_character = ExtResource("1_8cbfp")
 dialogue_data = SubResource("Resource_b8tho")
-quests = Array[ExtResource("1_np64e")]([SubResource("Resource_qahe8"), SubResource("Resource_tljd8"), ExtResource("9_ral6i"), ExtResource("10_quest_crafting")])
+quests = Array[ExtResource("1_np64e")]([SubResource("Resource_qahe8"), SubResource("Resource_tljd8"), ExtResource("9_ral6i"), ExtResource("10_quest_crafting"), ExtResource("14_qahe8")])
 can_wander = true
 metadata/_custom_type_script = "uid://cn6cd03e4ht1w"

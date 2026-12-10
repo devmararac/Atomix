@@ -3,6 +3,8 @@ extends Panel
 
 signal student_clicked(student_data: Dictionary)
 
+var show_quiz_average: bool = false
+
 var student_data: Dictionary = {}
 var row_number: int = 0
 
@@ -24,9 +26,15 @@ func _ready() -> void:
 
 
 # Call this from the student management script when creating each row.
-func setup(data: Dictionary, number: int) -> void:
+func setup(
+	data: Dictionary,
+	number: int,
+	show_score: bool = false
+) -> void:
+
 	student_data = data.duplicate(true)
 	row_number = number
+	show_quiz_average = show_score
 
 	if is_node_ready():
 		display_student()
@@ -86,18 +94,22 @@ func display_student() -> void:
 	_update_status_style(status)
 	
 	# Quiz average
-	var average_quiz_score: float = float(
-		student_data.get("average_quiz_score", 0.0)
-	)
+	quiz_average.visible = show_quiz_average
 
-	var completed_quizzes: int = int(
-		student_data.get("completed_quizzes", 0)
-	)
+	if show_quiz_average:
 
-	if completed_quizzes > 0:
-		quiz_average.text = "%.1f%%" % average_quiz_score
-	else:
-		quiz_average.text = "—"
+		var average_quiz_score: float = float(
+			student_data.get("average_quiz_score", 0.0)
+		)
+
+		var completed_quizzes: int = int(
+			student_data.get("completed_quizzes", 0)
+		)
+
+		if completed_quizzes > 0:
+			quiz_average.text = "%.1f%%" % average_quiz_score
+		else:
+			quiz_average.text = "—"
 
 
 func _get_section_text(value: Variant) -> String:

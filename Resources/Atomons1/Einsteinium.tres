@@ -1,21 +1,55 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://d1ymm8drg6cg6"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx1ba1" path="res://Resources/Moves1/Es_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx1ba2" path="res://Resources/Moves1/Es_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx1ba3" path="res://Resources/Moves1/Es_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx1ba4" path="res://Resources/Moves1/Es_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://csqdh037y1wrw" path="res://Assets/Pets/all/Einsteinium/Idle.png" id="7_lrdnm"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ilfjn"]
+atlas = ExtResource("7_lrdnm")
+region = Rect2(0, 0, 96, 96)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Es_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Es_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Es_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Es_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1fva"]
+atlas = ExtResource("7_lrdnm")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25pwk"]
+atlas = ExtResource("7_lrdnm")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ccibv"]
+atlas = ExtResource("7_lrdnm")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fwwb7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ilfjn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c1fva")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25pwk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ccibv")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Einsteinium"
 chemical_symbol = "Es"
 atomic_number = 99
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_fwwb7")
 atomic_mass = 252.0
 density = 8.84
 ionization_energy = 6.42
@@ -28,8 +62,4 @@ state = "Solid"
 block = "f"
 radioactive = true
 period = 7
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

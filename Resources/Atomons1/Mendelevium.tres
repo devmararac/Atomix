@@ -1,21 +1,55 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://c87d3cyht70l2"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx1011" path="res://Resources/Moves1/Md_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx1012" path="res://Resources/Moves1/Md_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx1013" path="res://Resources/Moves1/Md_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx1014" path="res://Resources/Moves1/Md_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://cgfgv5s0pyngq" path="res://Assets/Pets/all/Mendelevium.png" id="7_l5sk5"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_5t1f2"]
+atlas = ExtResource("7_l5sk5")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Md_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Md_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Md_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Md_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_c481q"]
+atlas = ExtResource("7_l5sk5")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khqlf"]
+atlas = ExtResource("7_l5sk5")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmv6g"]
+atlas = ExtResource("7_l5sk5")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ay3rs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5t1f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c481q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khqlf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jmv6g")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Mendelevium"
 chemical_symbol = "Md"
 atomic_number = 101
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_ay3rs")
 atomic_mass = 258.0
 density = 10.3
 ionization_energy = 6.58
@@ -28,8 +62,4 @@ state = "Solid"
 block = "f"
 radioactive = true
 period = 7
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

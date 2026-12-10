@@ -1,21 +1,118 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://cawp706rdg3me"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx06a1" path="res://Resources/Moves1/Pr_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx06a2" path="res://Resources/Moves1/Pr_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx06a3" path="res://Resources/Moves1/Pr_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx06a4" path="res://Resources/Moves1/Pr_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://uomlu6q7m2ml" path="res://Assets/Pets/all/Praseodymium (1).png" id="7_a0psv"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_o0qi8"]
+atlas = ExtResource("7_a0psv")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Pr_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Pr_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Pr_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Pr_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_1xbsb"]
+atlas = ExtResource("7_a0psv")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13dom"]
+atlas = ExtResource("7_a0psv")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ircq3"]
+atlas = ExtResource("7_a0psv")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2bf6"]
+atlas = ExtResource("7_a0psv")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f433p"]
+atlas = ExtResource("7_a0psv")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x0pul"]
+atlas = ExtResource("7_a0psv")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6yrbk"]
+atlas = ExtResource("7_a0psv")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0buc7"]
+atlas = ExtResource("7_a0psv")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgpwb"]
+atlas = ExtResource("7_a0psv")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cq6gs"]
+atlas = ExtResource("7_a0psv")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhvjx"]
+atlas = ExtResource("7_a0psv")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sfcxw"]
+atlas = ExtResource("7_a0psv")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6eyll"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o0qi8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1xbsb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13dom")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ircq3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2bf6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f433p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x0pul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6yrbk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0buc7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgpwb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cq6gs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhvjx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sfcxw")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Praseodymium"
 chemical_symbol = "Pr"
 atomic_number = 59
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_6eyll")
 atomic_mass = 140.90766
 density = 6.773
 ionization_energy = 5.473
@@ -26,10 +123,5 @@ mass_number = 141
 element_type = "Lanthanide"
 state = "Solid"
 block = "f"
-radioactive = false
 period = 6
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

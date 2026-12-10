@@ -6,8 +6,50 @@
 [ext_resource type="Resource" uid="uid://tmx0422" path="res://Resources/Moves1/Mo_02.tres" id="4"]
 [ext_resource type="Resource" uid="uid://tmx0423" path="res://Resources/Moves1/Mo_03.tres" id="5"]
 [ext_resource type="Resource" uid="uid://tmx0424" path="res://Resources/Moves1/Mo_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://1sjfx1fu2pul" path="res://Assets/Pets/all/Molybdenum.png" id="7_foifv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7s4v"]
+atlas = ExtResource("7_foifv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlh1o"]
+atlas = ExtResource("7_foifv")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23v2f"]
+atlas = ExtResource("7_foifv")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2xkg"]
+atlas = ExtResource("7_foifv")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2ucs"]
+atlas = ExtResource("7_foifv")
+region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_km522"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u7s4v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mlh1o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23v2f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2xkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2ucs")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")

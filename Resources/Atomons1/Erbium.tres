@@ -1,21 +1,139 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://hnoh6h4d07mq"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0681" path="res://Resources/Moves1/Er_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0682" path="res://Resources/Moves1/Er_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0683" path="res://Resources/Moves1/Er_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0684" path="res://Resources/Moves1/Er_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://ct3loi4eu24iq" path="res://Assets/Pets/all/Erbium (1).png" id="7_kgedx"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_tti0i"]
+atlas = ExtResource("7_kgedx")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Er_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Er_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Er_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Er_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_8estj"]
+atlas = ExtResource("7_kgedx")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tk4sr"]
+atlas = ExtResource("7_kgedx")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_420d2"]
+atlas = ExtResource("7_kgedx")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o00i1"]
+atlas = ExtResource("7_kgedx")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qem77"]
+atlas = ExtResource("7_kgedx")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rntkv"]
+atlas = ExtResource("7_kgedx")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cye1y"]
+atlas = ExtResource("7_kgedx")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujuir"]
+atlas = ExtResource("7_kgedx")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xe4xq"]
+atlas = ExtResource("7_kgedx")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7tgmh"]
+atlas = ExtResource("7_kgedx")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21lym"]
+atlas = ExtResource("7_kgedx")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6t8uu"]
+atlas = ExtResource("7_kgedx")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8uyr"]
+atlas = ExtResource("7_kgedx")
+region = Rect2(208, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6r5ud"]
+atlas = ExtResource("7_kgedx")
+region = Rect2(224, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwv06"]
+atlas = ExtResource("7_kgedx")
+region = Rect2(240, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y1t4g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tti0i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8estj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tk4sr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_420d2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o00i1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qem77")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rntkv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cye1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujuir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xe4xq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7tgmh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21lym")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6t8uu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8uyr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6r5ud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vwv06")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Erbium"
 chemical_symbol = "Er"
 atomic_number = 68
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_y1t4g")
 atomic_mass = 167.259
 density = 9.066
 ionization_energy = 6.1077
@@ -26,10 +144,5 @@ mass_number = 167
 element_type = "Lanthanide"
 state = "Solid"
 block = "f"
-radioactive = false
 period = 6
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

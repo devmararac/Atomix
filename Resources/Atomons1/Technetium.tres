@@ -6,8 +6,50 @@
 [ext_resource type="Resource" uid="uid://tmx0432" path="res://Resources/Moves1/Tc_02.tres" id="4"]
 [ext_resource type="Resource" uid="uid://tmx0433" path="res://Resources/Moves1/Tc_03.tres" id="5"]
 [ext_resource type="Resource" uid="uid://tmx0434" path="res://Resources/Moves1/Tc_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://ds4aifg40m45t" path="res://Assets/Pets/all/Technetium.png" id="7_uyn7c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m86xe"]
+atlas = ExtResource("7_uyn7c")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdhhl"]
+atlas = ExtResource("7_uyn7c")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2e6vb"]
+atlas = ExtResource("7_uyn7c")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fnm2g"]
+atlas = ExtResource("7_uyn7c")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gsht"]
+atlas = ExtResource("7_uyn7c")
+region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7ku7h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m86xe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdhhl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2e6vb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fnm2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gsht")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")

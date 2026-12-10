@@ -1,21 +1,55 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://ljx3yfj0swi"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx1081" path="res://Resources/Moves1/Hs_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx1082" path="res://Resources/Moves1/Hs_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx1083" path="res://Resources/Moves1/Hs_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx1084" path="res://Resources/Moves1/Hs_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://cg6cmjvoilb81" path="res://Assets/Pets/all/Hassium/Idle.png" id="7_lymb7"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_qv2wr"]
+atlas = ExtResource("7_lymb7")
+region = Rect2(0, 0, 96, 96)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Hs_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Hs_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Hs_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Hs_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_j64tj"]
+atlas = ExtResource("7_lymb7")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3eevi"]
+atlas = ExtResource("7_lymb7")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lhlwg"]
+atlas = ExtResource("7_lymb7")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4mtvh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qv2wr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j64tj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3eevi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lhlwg")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Hassium"
 chemical_symbol = "Hs"
 atomic_number = 108
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_4mtvh")
 atomic_mass = 270.0
 density = 40.7
 ionization_energy = 7.6
@@ -28,8 +62,4 @@ state = "Solid"
 block = "d"
 radioactive = true
 period = 7
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

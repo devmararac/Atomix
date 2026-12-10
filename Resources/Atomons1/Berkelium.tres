@@ -1,21 +1,125 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://cinyjftihmqaa"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx1a71" path="res://Resources/Moves1/Bk_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx1a72" path="res://Resources/Moves1/Bk_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx1a73" path="res://Resources/Moves1/Bk_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx1a74" path="res://Resources/Moves1/Bk_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://c4f34qom2hsy" path="res://Assets/Pets/all/Berkelium.png" id="7_erjy3"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_lshgu"]
+atlas = ExtResource("7_erjy3")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Bk_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Bk_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Bk_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Bk_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxhri"]
+atlas = ExtResource("7_erjy3")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2w7vq"]
+atlas = ExtResource("7_erjy3")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwy7h"]
+atlas = ExtResource("7_erjy3")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40cd8"]
+atlas = ExtResource("7_erjy3")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6t7rg"]
+atlas = ExtResource("7_erjy3")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qej6s"]
+atlas = ExtResource("7_erjy3")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5telr"]
+atlas = ExtResource("7_erjy3")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u4apv"]
+atlas = ExtResource("7_erjy3")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ckt3s"]
+atlas = ExtResource("7_erjy3")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0184"]
+atlas = ExtResource("7_erjy3")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqpju"]
+atlas = ExtResource("7_erjy3")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0622h"]
+atlas = ExtResource("7_erjy3")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2861q"]
+atlas = ExtResource("7_erjy3")
+region = Rect2(208, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a03bp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lshgu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxhri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2w7vq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwy7h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40cd8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6t7rg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qej6s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5telr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u4apv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ckt3s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0184")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bqpju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0622h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2861q")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Berkelium"
 chemical_symbol = "Bk"
 atomic_number = 97
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_a03bp")
 atomic_mass = 247.0
 density = 14.79
 ionization_energy = 6.1979
@@ -28,8 +132,4 @@ state = "Solid"
 block = "f"
 radioactive = true
 period = 7
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

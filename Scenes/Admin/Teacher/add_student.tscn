@@ -316,16 +316,16 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_Input")
 placeholder_text = "student@example.com"
 
 [node name="Button" type="Button" parent="PageBackground/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/VBoxContainer5/EmailInput" unique_id=1102097507]
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(110, 40)
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.808
+anchor_left = 0.873
 anchor_top = 0.065000005
-anchor_right = 0.92800003
+anchor_right = 0.97300005
 anchor_bottom = 0.93500006
-offset_left = -1.81604
+offset_left = -20.446045
 offset_top = 0.009999752
-offset_right = 0.9439697
+offset_right = 0.35394287
 offset_bottom = -0.010002136
 theme_override_styles/normal = SubResource("StyleBoxFlat_vvbxr")
 text = "Generate"
@@ -359,13 +359,13 @@ secret = true
 [node name="HBoxContainer" type="HBoxContainer" parent="PageBackground/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/VBoxContainer6/PasswordInput" unique_id=1609453688]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.74200004
+anchor_left = 0.76900005
 anchor_top = 0.065000005
-anchor_right = 0.92800003
+anchor_right = 0.95800006
 anchor_bottom = 0.93500006
-offset_left = -0.28405762
+offset_left = 0.36193848
 offset_top = 0.009999752
-offset_right = -0.056030273
+offset_right = -0.11602783
 offset_bottom = -0.010002136
 theme_override_constants/separation = 10
 alignment = 1
@@ -379,7 +379,7 @@ ignore_texture_size = true
 stretch_mode = 0
 
 [node name="Button" type="Button" parent="PageBackground/Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/VBoxContainer6/PasswordInput/HBoxContainer" unique_id=2043574731]
-custom_minimum_size = Vector2(108, 31)
+custom_minimum_size = Vector2(110, 31)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_jlcat")
 text = "Generate"

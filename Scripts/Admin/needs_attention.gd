@@ -134,7 +134,14 @@ func display_students() -> void:
 		# Pass the updated student data to the row.
 		if row.has_method("setup"):
 			displayed_count += 1
-			row.call("setup", student_row_data, displayed_count)
+
+			# Show Quiz Average only in Needs Attention.
+			row.call(
+				"setup",
+				student_row_data,
+				displayed_count,
+				true
+			)
 
 			if row.has_signal("student_clicked"):
 				var callback := _on_student_clicked

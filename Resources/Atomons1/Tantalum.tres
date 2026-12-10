@@ -1,21 +1,118 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://csrtg3oqkqnxg"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0731" path="res://Resources/Moves1/Ta_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0732" path="res://Resources/Moves1/Ta_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0733" path="res://Resources/Moves1/Ta_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0734" path="res://Resources/Moves1/Ta_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://kx3u1ep3sqa7" path="res://Assets/Pets/all/Tantalum (1)/Tantalum_Idle_80x80 (1).png" id="7_s0dlq"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jsl1"]
+atlas = ExtResource("7_s0dlq")
+region = Rect2(0, 0, 80, 80)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Ta_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Ta_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Ta_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Ta_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ml3ws"]
+atlas = ExtResource("7_s0dlq")
+region = Rect2(80, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hgsv"]
+atlas = ExtResource("7_s0dlq")
+region = Rect2(160, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppdy7"]
+atlas = ExtResource("7_s0dlq")
+region = Rect2(240, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rb5e"]
+atlas = ExtResource("7_s0dlq")
+region = Rect2(320, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y17dj"]
+atlas = ExtResource("7_s0dlq")
+region = Rect2(400, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aubnl"]
+atlas = ExtResource("7_s0dlq")
+region = Rect2(480, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnamq"]
+atlas = ExtResource("7_s0dlq")
+region = Rect2(560, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eiucf"]
+atlas = ExtResource("7_s0dlq")
+region = Rect2(640, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eoaeu"]
+atlas = ExtResource("7_s0dlq")
+region = Rect2(720, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wu0ak"]
+atlas = ExtResource("7_s0dlq")
+region = Rect2(800, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgb4b"]
+atlas = ExtResource("7_s0dlq")
+region = Rect2(880, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1seot"]
+atlas = ExtResource("7_s0dlq")
+region = Rect2(960, 0, 80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lm3ey"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5jsl1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ml3ws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hgsv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ppdy7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rb5e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y17dj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aubnl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnamq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eiucf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eoaeu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wu0ak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgb4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1seot")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Tantalum"
 chemical_symbol = "Ta"
 atomic_number = 73
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_lm3ey")
 atomic_mass = 180.94788
 density = 16.654
 ionization_energy = 7.5496
@@ -26,10 +123,5 @@ mass_number = 181
 element_type = "Transition Metal"
 state = "Solid"
 block = "d"
-radioactive = false
 period = 6
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

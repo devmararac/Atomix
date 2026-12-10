@@ -1,21 +1,62 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://bxv6kc1bbd4t1"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0481" path="res://Resources/Moves1/Cd_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0482" path="res://Resources/Moves1/Cd_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0483" path="res://Resources/Moves1/Cd_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0484" path="res://Resources/Moves1/Cd_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://cvqimqfh5rqgf" path="res://Assets/Pets/all/Cadmium (1).png" id="7_uuoda"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_nyd1l"]
+atlas = ExtResource("7_uuoda")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Cd_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Cd_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Cd_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Cd_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_or7jd"]
+atlas = ExtResource("7_uuoda")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o20w5"]
+atlas = ExtResource("7_uuoda")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4nso"]
+atlas = ExtResource("7_uuoda")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ktekd"]
+atlas = ExtResource("7_uuoda")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q12ql"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nyd1l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_or7jd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o20w5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4nso")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ktekd")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Cadmium"
 chemical_symbol = "Cd"
 atomic_number = 48
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_q12ql")
 atomic_mass = 112.414
 density = 8.69
 ionization_energy = 8.9938
@@ -26,10 +67,5 @@ mass_number = 112
 element_type = "Transition Metal"
 state = "Solid"
 block = "d"
-radioactive = false
 period = 5
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

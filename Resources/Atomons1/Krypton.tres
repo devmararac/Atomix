@@ -6,10 +6,39 @@
 [ext_resource type="Resource" uid="uid://tmx0362" path="res://Resources/Moves1/Kr_02.tres" id="4"]
 [ext_resource type="Resource" uid="uid://tmx0363" path="res://Resources/Moves1/Kr_03.tres" id="5"]
 [ext_resource type="Resource" uid="uid://tmx0364" path="res://Resources/Moves1/Kr_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://bxcurigdi1llg" path="res://Assets/Pets/all/Krypton.png" id="7_wj0mf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iwoh8"]
+atlas = ExtResource("7_wj0mf")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_irxxw"]
+atlas = ExtResource("7_wj0mf")
+region = Rect2(48, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0513"]
+atlas = ExtResource("7_wj0mf")
+region = Rect2(96, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0tfv"]
+atlas = ExtResource("7_wj0mf")
+region = Rect2(144, 0, 48, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_a6fcv"]
 animations = [{
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iwoh8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_irxxw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0513")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0tfv")
+}],
 "loop": true,
 "name": &"idle",
 "speed": 5.0

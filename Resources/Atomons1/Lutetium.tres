@@ -1,21 +1,76 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://bb1mi3k1un138"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0711" path="res://Resources/Moves1/Lu_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0712" path="res://Resources/Moves1/Lu_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0713" path="res://Resources/Moves1/Lu_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0714" path="res://Resources/Moves1/Lu_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://d386ghq5ekybc" path="res://Assets/Pets/all/Lutetium (1).png" id="7_bn5s3"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ys08w"]
+atlas = ExtResource("7_bn5s3")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Lu_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Lu_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Lu_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Lu_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_smhcq"]
+atlas = ExtResource("7_bn5s3")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fappy"]
+atlas = ExtResource("7_bn5s3")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8nyni"]
+atlas = ExtResource("7_bn5s3")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxb5l"]
+atlas = ExtResource("7_bn5s3")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsvyp"]
+atlas = ExtResource("7_bn5s3")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yekrc"]
+atlas = ExtResource("7_bn5s3")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_chd7q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ys08w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smhcq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fappy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8nyni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxb5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fsvyp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yekrc")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Lutetium"
 chemical_symbol = "Lu"
 atomic_number = 71
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_chd7q")
 atomic_mass = 174.9668
 density = 9.84
 ionization_energy = 5.4259
@@ -26,10 +81,5 @@ mass_number = 175
 element_type = "Lanthanide"
 state = "Solid"
 block = "d"
-radioactive = false
 period = 6
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

@@ -1,21 +1,76 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://bgsfiuflg8y3"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0821" path="res://Resources/Moves1/Pb_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0822" path="res://Resources/Moves1/Pb_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0823" path="res://Resources/Moves1/Pb_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0824" path="res://Resources/Moves1/Pb_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://d17rq82ijxloa" path="res://Assets/Pets/all/Lead.png" id="7_o0of4"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_tefha"]
+atlas = ExtResource("7_o0of4")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Pb_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Pb_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Pb_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Pb_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ph4n1"]
+atlas = ExtResource("7_o0of4")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejrko"]
+atlas = ExtResource("7_o0of4")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_318j0"]
+atlas = ExtResource("7_o0of4")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1mej"]
+atlas = ExtResource("7_o0of4")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqgfp"]
+atlas = ExtResource("7_o0of4")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56k3f"]
+atlas = ExtResource("7_o0of4")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oou61"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tefha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ph4n1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejrko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_318j0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1mej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqgfp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56k3f")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Lead"
 chemical_symbol = "Pb"
 atomic_number = 82
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_oou61")
 atomic_mass = 207.2
 density = 11.342
 ionization_energy = 7.41666
@@ -26,10 +81,5 @@ mass_number = 207
 element_type = "Post-transition Metal"
 state = "Solid"
 block = "p"
-radioactive = false
 period = 6
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

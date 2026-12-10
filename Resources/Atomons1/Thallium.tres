@@ -1,21 +1,83 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://di1ivry0iiyju"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0811" path="res://Resources/Moves1/Tl_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0812" path="res://Resources/Moves1/Tl_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0813" path="res://Resources/Moves1/Tl_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0814" path="res://Resources/Moves1/Tl_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://clq7adlha0vib" path="res://Assets/Pets/all/Thalium (1).png" id="7_0kf3h"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0glw"]
+atlas = ExtResource("7_0kf3h")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Tl_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Tl_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Tl_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Tl_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_yw482"]
+atlas = ExtResource("7_0kf3h")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dd128"]
+atlas = ExtResource("7_0kf3h")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqldd"]
+atlas = ExtResource("7_0kf3h")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlfdh"]
+atlas = ExtResource("7_0kf3h")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_byttd"]
+atlas = ExtResource("7_0kf3h")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6ld8"]
+atlas = ExtResource("7_0kf3h")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2u2ci"]
+atlas = ExtResource("7_0kf3h")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ipdc3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k0glw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yw482")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dd128")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqldd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlfdh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_byttd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6ld8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2u2ci")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Thallium"
 chemical_symbol = "Tl"
 atomic_number = 81
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_ipdc3")
 atomic_mass = 204.38
 density = 11.85
 ionization_energy = 6.1082
@@ -26,10 +88,5 @@ mass_number = 204
 element_type = "Post-transition Metal"
 state = "Solid"
 block = "p"
-radioactive = false
 period = 6
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

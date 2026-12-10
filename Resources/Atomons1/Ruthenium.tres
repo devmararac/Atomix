@@ -6,8 +6,43 @@
 [ext_resource type="Resource" uid="uid://tmx0442" path="res://Resources/Moves1/Ru_02.tres" id="4"]
 [ext_resource type="Resource" uid="uid://tmx0443" path="res://Resources/Moves1/Ru_03.tres" id="5"]
 [ext_resource type="Resource" uid="uid://tmx0444" path="res://Resources/Moves1/Ru_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://b0axa10dsgg7c" path="res://Assets/Pets/all/ruthenium_golem.png" id="7_aaufv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwxjd"]
+atlas = ExtResource("7_aaufv")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ag2ij"]
+atlas = ExtResource("7_aaufv")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2swi8"]
+atlas = ExtResource("7_aaufv")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flff5"]
+atlas = ExtResource("7_aaufv")
+region = Rect2(192, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qs7t8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwxjd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ag2ij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2swi8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flff5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")

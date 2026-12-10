@@ -15,5 +15,6 @@ script = ExtResource("1_quest")
 quest_id = "quest_chain_003_01"
 quest_name = "A Creation of Your Own"
 quest_description = "Learn how to craft your own Atomon using the materials needed to create it."
-objectives = Array[ExtResource("2_objective")]([ExtResource("3_talk"), ExtResource("3_1fcej"), ExtResource("4_c0gr3"), ExtResource("4_craft"), ExtResource("6_fmsyc"), ExtResource("5_return")])
+unlock_id = "quest_chain_003_02"
+objectives = Array[ExtResource("2_objective")]([ExtResource("6_fmsyc"), ExtResource("3_talk"), ExtResource("3_1fcej"), ExtResource("4_c0gr3"), ExtResource("4_craft"), ExtResource("6_fmsyc"), ExtResource("5_return")])
 metadata/_custom_type_script = "uid://7rrmrho1w3gn"

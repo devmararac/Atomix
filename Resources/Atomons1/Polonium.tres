@@ -1,21 +1,97 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://brexsy0br74ii"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0841" path="res://Resources/Moves1/Po_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0842" path="res://Resources/Moves1/Po_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0843" path="res://Resources/Moves1/Po_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0844" path="res://Resources/Moves1/Po_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://cv8ixcs2s0d7d" path="res://Assets/Pets/all/Polonium.png" id="7_47qio"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_evnjd"]
+atlas = ExtResource("7_47qio")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Po_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Po_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Po_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Po_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_voxep"]
+atlas = ExtResource("7_47qio")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oyysx"]
+atlas = ExtResource("7_47qio")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_046nw"]
+atlas = ExtResource("7_47qio")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6x0m1"]
+atlas = ExtResource("7_47qio")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vruvk"]
+atlas = ExtResource("7_47qio")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gh3po"]
+atlas = ExtResource("7_47qio")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uob1c"]
+atlas = ExtResource("7_47qio")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vatdx"]
+atlas = ExtResource("7_47qio")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0h5vv"]
+atlas = ExtResource("7_47qio")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bfwmx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_evnjd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_voxep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oyysx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_046nw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6x0m1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vruvk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gh3po")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uob1c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vatdx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0h5vv")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Polonium"
 chemical_symbol = "Po"
 atomic_number = 84
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_bfwmx")
 atomic_mass = 209.0
 density = 9.32
 ionization_energy = 8.417
@@ -28,8 +104,4 @@ state = "Solid"
 block = "p"
 radioactive = true
 period = 6
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

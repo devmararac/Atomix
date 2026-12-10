@@ -1,21 +1,62 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://dhn573pmyfoew"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx1051" path="res://Resources/Moves1/Db_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx1052" path="res://Resources/Moves1/Db_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx1053" path="res://Resources/Moves1/Db_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx1054" path="res://Resources/Moves1/Db_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://b5l5ud264ag4o" path="res://Assets/Pets/all/Dubnium.png" id="7_8e280"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkhwt"]
+atlas = ExtResource("7_8e280")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Db_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Db_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Db_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Db_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_icoxv"]
+atlas = ExtResource("7_8e280")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8jyd"]
+atlas = ExtResource("7_8e280")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8p3aj"]
+atlas = ExtResource("7_8e280")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8eqf"]
+atlas = ExtResource("7_8e280")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_27woa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bkhwt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_icoxv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8jyd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8p3aj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8eqf")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Dubnium"
 chemical_symbol = "Db"
 atomic_number = 105
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_27woa")
 atomic_mass = 270.0
 density = 29.3
 ionization_energy = 6.8
@@ -28,8 +69,4 @@ state = "Solid"
 block = "d"
 radioactive = true
 period = 7
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

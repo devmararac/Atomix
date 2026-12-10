@@ -1,21 +1,76 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://bcugvl01ohaiw"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx05a1" path="res://Resources/Moves1/In_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx05a2" path="res://Resources/Moves1/In_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx05a3" path="res://Resources/Moves1/In_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx05a4" path="res://Resources/Moves1/In_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://cltadvmjvh1xo" path="res://Assets/Pets/all/Indium (1).png" id="7_pkava"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_y72by"]
+atlas = ExtResource("7_pkava")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/In_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/In_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/In_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/In_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipc4e"]
+atlas = ExtResource("7_pkava")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ptll"]
+atlas = ExtResource("7_pkava")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5nk6"]
+atlas = ExtResource("7_pkava")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yw16u"]
+atlas = ExtResource("7_pkava")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l25rd"]
+atlas = ExtResource("7_pkava")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1j4r5"]
+atlas = ExtResource("7_pkava")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rfrvr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y72by")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipc4e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ptll")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5nk6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yw16u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l25rd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1j4r5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Indium"
 chemical_symbol = "In"
 atomic_number = 49
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_rfrvr")
 atomic_mass = 114.818
 density = 7.31
 ionization_energy = 5.78636
@@ -26,10 +81,5 @@ mass_number = 115
 element_type = "Post-transition Metal"
 state = "Solid"
 block = "p"
-radioactive = false
 period = 5
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

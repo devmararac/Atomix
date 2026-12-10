@@ -1,21 +1,55 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://bm652q114o8ef"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx1151" path="res://Resources/Moves1/Mc_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx1152" path="res://Resources/Moves1/Mc_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx1153" path="res://Resources/Moves1/Mc_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx1154" path="res://Resources/Moves1/Mc_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://do2b1cfxm866g" path="res://Assets/Pets/all/Moscovium/Moscovium/Idle.png" id="7_sqps7"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_pogc4"]
+atlas = ExtResource("7_sqps7")
+region = Rect2(0, 0, 96, 96)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Mc_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Mc_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Mc_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Mc_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytkvi"]
+atlas = ExtResource("7_sqps7")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ik0b"]
+atlas = ExtResource("7_sqps7")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rq2ti"]
+atlas = ExtResource("7_sqps7")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g818b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pogc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytkvi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ik0b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rq2ti")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Moscovium"
 chemical_symbol = "Mc"
 atomic_number = 115
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_g818b")
 atomic_mass = 289.0
 density = 13.5
 ionization_energy = 5.6
@@ -28,8 +62,4 @@ state = "Solid"
 block = "p"
 radioactive = true
 period = 7
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

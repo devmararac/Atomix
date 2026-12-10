@@ -1,21 +1,55 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://7mb8aldrxe22"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0771" path="res://Resources/Moves1/Ir_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0772" path="res://Resources/Moves1/Ir_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0773" path="res://Resources/Moves1/Ir_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0774" path="res://Resources/Moves1/Ir_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://dssp6c7mfcrkb" path="res://Assets/Pets/all/Iridium/Iridium_IdleA.png" id="7_oussl"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtgfh"]
+atlas = ExtResource("7_oussl")
+region = Rect2(0, 0, 64, 64)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Ir_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Ir_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Ir_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Ir_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_fyo2q"]
+atlas = ExtResource("7_oussl")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aabbh"]
+atlas = ExtResource("7_oussl")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hm8b"]
+atlas = ExtResource("7_oussl")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b44q8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rtgfh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fyo2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aabbh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hm8b")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Iridium"
 chemical_symbol = "Ir"
 atomic_number = 77
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_b44q8")
 atomic_mass = 192.217
 density = 22.56
 ionization_energy = 8.967
@@ -26,10 +60,5 @@ mass_number = 192
 element_type = "Transition Metal"
 state = "Solid"
 block = "d"
-radioactive = false
 period = 6
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

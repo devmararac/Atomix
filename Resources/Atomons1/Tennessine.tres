@@ -1,21 +1,97 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://dp38s5hkp8kvn"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx1171" path="res://Resources/Moves1/Ts_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx1172" path="res://Resources/Moves1/Ts_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx1173" path="res://Resources/Moves1/Ts_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx1174" path="res://Resources/Moves1/Ts_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://kaf26yh7se1t" path="res://Assets/Pets/all/tennessine.png" id="7_ronmu"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_gr8nb"]
+atlas = ExtResource("7_ronmu")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Ts_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Ts_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Ts_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Ts_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxgoc"]
+atlas = ExtResource("7_ronmu")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a57sp"]
+atlas = ExtResource("7_ronmu")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20wp3"]
+atlas = ExtResource("7_ronmu")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itg1f"]
+atlas = ExtResource("7_ronmu")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4elaq"]
+atlas = ExtResource("7_ronmu")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40213"]
+atlas = ExtResource("7_ronmu")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2mgb"]
+atlas = ExtResource("7_ronmu")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8li4s"]
+atlas = ExtResource("7_ronmu")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7f427"]
+atlas = ExtResource("7_ronmu")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t2au3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gr8nb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxgoc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a57sp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20wp3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_itg1f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4elaq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40213")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2mgb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8li4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7f427")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Tennessine"
 chemical_symbol = "Ts"
 atomic_number = 117
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_t2au3")
 atomic_mass = 293.0
 density = 7.2
 ionization_energy = 7.7
@@ -28,8 +104,4 @@ state = "Solid"
 block = "p"
 radioactive = true
 period = 7
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

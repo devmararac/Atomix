@@ -1,21 +1,48 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://rogovluj33n5"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0831" path="res://Resources/Moves1/Bi_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0832" path="res://Resources/Moves1/Bi_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0833" path="res://Resources/Moves1/Bi_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0834" path="res://Resources/Moves1/Bi_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://1hs75cje5xgl" path="res://Assets/Pets/all/Bismuth.png" id="7_pi6eu"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7y50"]
+atlas = ExtResource("7_pi6eu")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Bi_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Bi_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Bi_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Bi_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_55glt"]
+atlas = ExtResource("7_pi6eu")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4x35q"]
+atlas = ExtResource("7_pi6eu")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ttr34"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7y50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_55glt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4x35q")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Bismuth"
 chemical_symbol = "Bi"
 atomic_number = 83
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_ttr34")
 atomic_mass = 208.9804
 density = 9.807
 ionization_energy = 7.2856
@@ -26,10 +53,5 @@ mass_number = 209
 element_type = "Post-transition Metal"
 state = "Solid"
 block = "p"
-radioactive = false
 period = 6
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

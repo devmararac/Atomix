@@ -1,21 +1,83 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://bywnvmtaq7ihf"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx1a21" path="res://Resources/Moves1/U_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx1a22" path="res://Resources/Moves1/U_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx1a23" path="res://Resources/Moves1/U_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx1a24" path="res://Resources/Moves1/U_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://c7p0whgc3ogao" path="res://Assets/Pets/all/Uranium.png" id="7_rkbib"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_3f7j6"]
+atlas = ExtResource("7_rkbib")
+region = Rect2(0, 0, 32, 32)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/U_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/U_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/U_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/U_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_lg05y"]
+atlas = ExtResource("7_rkbib")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7aui"]
+atlas = ExtResource("7_rkbib")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dytu1"]
+atlas = ExtResource("7_rkbib")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3o7b"]
+atlas = ExtResource("7_rkbib")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itdif"]
+atlas = ExtResource("7_rkbib")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11hvh"]
+atlas = ExtResource("7_rkbib")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vn703"]
+atlas = ExtResource("7_rkbib")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3houu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3f7j6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lg05y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7aui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dytu1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3o7b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_itdif")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11hvh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vn703")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Uranium"
 chemical_symbol = "U"
 atomic_number = 92
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_3houu")
 atomic_mass = 238.02891
 density = 18.95
 ionization_energy = 6.19405
@@ -28,8 +90,4 @@ state = "Solid"
 block = "f"
 radioactive = true
 period = 7
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

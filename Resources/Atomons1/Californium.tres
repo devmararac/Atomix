@@ -1,21 +1,132 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://dyhv65aa5v4fh"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx1a81" path="res://Resources/Moves1/Cf_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx1a82" path="res://Resources/Moves1/Cf_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx1a83" path="res://Resources/Moves1/Cf_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx1a84" path="res://Resources/Moves1/Cf_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://doqlenxnvp3in" path="res://Assets/Pets/all/Californium.png" id="7_byboh"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_j02pg"]
+atlas = ExtResource("7_byboh")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Cf_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Cf_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Cf_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Cf_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_goey3"]
+atlas = ExtResource("7_byboh")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20i3l"]
+atlas = ExtResource("7_byboh")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fv5ro"]
+atlas = ExtResource("7_byboh")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5yjw"]
+atlas = ExtResource("7_byboh")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_beugl"]
+atlas = ExtResource("7_byboh")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ifx3"]
+atlas = ExtResource("7_byboh")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6eoqq"]
+atlas = ExtResource("7_byboh")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67tp4"]
+atlas = ExtResource("7_byboh")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_okvso"]
+atlas = ExtResource("7_byboh")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vmtb"]
+atlas = ExtResource("7_byboh")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yu4rs"]
+atlas = ExtResource("7_byboh")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mio5o"]
+atlas = ExtResource("7_byboh")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_js2y8"]
+atlas = ExtResource("7_byboh")
+region = Rect2(208, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_die77"]
+atlas = ExtResource("7_byboh")
+region = Rect2(224, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_obxh7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j02pg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_goey3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20i3l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fv5ro")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o5yjw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_beugl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ifx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6eoqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67tp4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_okvso")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vmtb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yu4rs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mio5o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_js2y8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_die77")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Californium"
 chemical_symbol = "Cf"
 atomic_number = 98
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_obxh7")
 atomic_mass = 251.0
 density = 15.1
 ionization_energy = 6.2817
@@ -28,8 +139,4 @@ state = "Solid"
 block = "f"
 radioactive = true
 period = 7
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

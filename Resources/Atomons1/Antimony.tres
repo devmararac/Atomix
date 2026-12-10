@@ -1,21 +1,83 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://dvbi4dy4chxwg"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0511" path="res://Resources/Moves1/Sb_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0512" path="res://Resources/Moves1/Sb_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0513" path="res://Resources/Moves1/Sb_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0514" path="res://Resources/Moves1/Sb_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://p2bh377rxhjk" path="res://Assets/Pets/all/Antimony.png" id="7_hulxs"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_msmxa"]
+atlas = ExtResource("7_hulxs")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Sb_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Sb_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Sb_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Sb_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_jq7e7"]
+atlas = ExtResource("7_hulxs")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2upbp"]
+atlas = ExtResource("7_hulxs")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmk5l"]
+atlas = ExtResource("7_hulxs")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5fgtw"]
+atlas = ExtResource("7_hulxs")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nr1lh"]
+atlas = ExtResource("7_hulxs")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ea30"]
+atlas = ExtResource("7_hulxs")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kijh"]
+atlas = ExtResource("7_hulxs")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o3po4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_msmxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jq7e7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2upbp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmk5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5fgtw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nr1lh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ea30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kijh")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Antimony"
 chemical_symbol = "Sb"
 atomic_number = 51
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_o3po4")
 atomic_mass = 121.76
 density = 6.685
 ionization_energy = 8.6084
@@ -26,10 +88,5 @@ mass_number = 122
 element_type = "Metalloid"
 state = "Solid"
 block = "p"
-radioactive = false
 period = 5
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

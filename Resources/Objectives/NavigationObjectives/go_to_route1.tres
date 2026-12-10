@@ -7,5 +7,5 @@ script = ExtResource("1_siwdg")
 id = "go_to_route1"
 description = "Go to Route 1"
 type = 9
-target_id = "alchemy_house"
+target_id = "route1"
 metadata/_custom_type_script = "uid://crxv4gs8ypfdt"

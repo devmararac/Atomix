@@ -435,17 +435,14 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_w867e")
 [node name="HBoxContainer" type="HBoxContainer" parent="PageBackground/MarginContainer/VBoxContainer/TeacherTable/TableHeader" unique_id=947310984]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.024
-anchor_right = 0.98700005
-anchor_bottom = 1.0
-offset_left = -0.73600006
+anchor_right = 0.9990001
+anchor_bottom = 1.0170001
 offset_top = -0.7714958
-offset_right = 0.2319336
-offset_bottom = 0.7714958
+offset_right = 0.8638916
+offset_bottom = 0.015724182
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 55
-alignment = 1
 
 [node name="Number" type="Label" parent="PageBackground/MarginContainer/VBoxContainer/TeacherTable/TableHeader/HBoxContainer" unique_id=272874276]
 layout_mode = 2

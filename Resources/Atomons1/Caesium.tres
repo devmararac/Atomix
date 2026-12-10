@@ -1,0 +1,105 @@
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://d15a6qsnyqjh3"]
+
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="1_ak251"]
+[ext_resource type="Resource" uid="uid://tmx0551" path="res://Resources/Moves1/Cs_01.tres" id="2_87023"]
+[ext_resource type="Resource" uid="uid://tmx0552" path="res://Resources/Moves1/Cs_02.tres" id="3_lrq7e"]
+[ext_resource type="Resource" uid="uid://tmx0553" path="res://Resources/Moves1/Cs_03.tres" id="4_21i71"]
+[ext_resource type="Resource" uid="uid://tmx0554" path="res://Resources/Moves1/Cs_04.tres" id="5_7fuq7"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="6_abwkh"]
+[ext_resource type="Texture2D" uid="uid://bgbi5r5vb7iov" path="res://Assets/Pets/all/Cesium (1).png" id="7_4g5wg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6l5bm"]
+atlas = ExtResource("7_4g5wg")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvuxd"]
+atlas = ExtResource("7_4g5wg")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwrrs"]
+atlas = ExtResource("7_4g5wg")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_802so"]
+atlas = ExtResource("7_4g5wg")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txj8i"]
+atlas = ExtResource("7_4g5wg")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yj4w7"]
+atlas = ExtResource("7_4g5wg")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_88pjv"]
+atlas = ExtResource("7_4g5wg")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvhot"]
+atlas = ExtResource("7_4g5wg")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0nms"]
+atlas = ExtResource("7_4g5wg")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdcn8"]
+atlas = ExtResource("7_4g5wg")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_01dr3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6l5bm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jvuxd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwrrs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_802so")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txj8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yj4w7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_88pjv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvhot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0nms")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kdcn8")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("6_abwkh")
+atom_name = "Caesium"
+chemical_symbol = "Cs"
+atomic_number = 55
+sprite_frames = SubResource("SpriteFrames_01dr3")
+atomic_mass = 132.90545196
+density = 1.873
+ionization_energy = 3.8939
+electronegativity = 0.659
+electron_affinity = 45.5
+valence_electrons = 1
+mass_number = 133
+element_type = "Alkali Metal"
+state = "Solid"
+period = 6
+moves = Array[ExtResource("1_ak251")]([ExtResource("2_87023"), ExtResource("3_lrq7e"), ExtResource("4_21i71"), ExtResource("5_7fuq7")])

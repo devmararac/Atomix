@@ -6,8 +6,57 @@
 [ext_resource type="Resource" uid="uid://tmx0412" path="res://Resources/Moves1/Nb_02.tres" id="4"]
 [ext_resource type="Resource" uid="uid://tmx0413" path="res://Resources/Moves1/Nb_03.tres" id="5"]
 [ext_resource type="Resource" uid="uid://tmx0414" path="res://Resources/Moves1/Nb_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://b3wt6r2hif2xt" path="res://Assets/Pets/all/Niobium.png" id="7_gyybj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlk7p"]
+atlas = ExtResource("7_gyybj")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3m2j0"]
+atlas = ExtResource("7_gyybj")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exv3p"]
+atlas = ExtResource("7_gyybj")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rcu55"]
+atlas = ExtResource("7_gyybj")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cyeaj"]
+atlas = ExtResource("7_gyybj")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1q4ik"]
+atlas = ExtResource("7_gyybj")
+region = Rect2(500, 0, 100, 100)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_007y2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mlk7p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3m2j0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_exv3p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rcu55")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cyeaj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1q4ik")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")

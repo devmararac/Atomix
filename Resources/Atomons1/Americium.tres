@@ -1,21 +1,97 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://djc6k0nh2gfvk"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx1a51" path="res://Resources/Moves1/Am_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx1a52" path="res://Resources/Moves1/Am_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx1a53" path="res://Resources/Moves1/Am_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx1a54" path="res://Resources/Moves1/Am_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://dgbsb8rghkmr8" path="res://Assets/Pets/all/Americium.png" id="7_d0ejh"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_s31qo"]
+atlas = ExtResource("7_d0ejh")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Am_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Am_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Am_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Am_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_rylep"]
+atlas = ExtResource("7_d0ejh")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5nxlv"]
+atlas = ExtResource("7_d0ejh")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ghn4"]
+atlas = ExtResource("7_d0ejh")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iupyx"]
+atlas = ExtResource("7_d0ejh")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5i1x"]
+atlas = ExtResource("7_d0ejh")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5i62"]
+atlas = ExtResource("7_d0ejh")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rcpw"]
+atlas = ExtResource("7_d0ejh")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_womd4"]
+atlas = ExtResource("7_d0ejh")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyenh"]
+atlas = ExtResource("7_d0ejh")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ckw8r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s31qo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rylep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5nxlv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ghn4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iupyx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s5i1x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5i62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rcpw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_womd4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qyenh")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Americium"
 chemical_symbol = "Am"
 atomic_number = 95
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_ckw8r")
 atomic_mass = 243.0
 density = 13.69
 ionization_energy = 5.9738
@@ -28,8 +104,4 @@ state = "Solid"
 block = "f"
 radioactive = true
 period = 7
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

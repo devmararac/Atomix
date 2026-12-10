@@ -1,21 +1,62 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://cmair88m5fm3o"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0761" path="res://Resources/Moves1/Os_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0762" path="res://Resources/Moves1/Os_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0763" path="res://Resources/Moves1/Os_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0764" path="res://Resources/Moves1/Os_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://dy2lqvpwo6dva" path="res://Assets/Pets/all/Osmium (1).png" id="7_x2gc8"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_rupiq"]
+atlas = ExtResource("7_x2gc8")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Os_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Os_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Os_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Os_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pjuy"]
+atlas = ExtResource("7_x2gc8")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5j5d"]
+atlas = ExtResource("7_x2gc8")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pl8wo"]
+atlas = ExtResource("7_x2gc8")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0klf6"]
+atlas = ExtResource("7_x2gc8")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tqbxr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rupiq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6pjuy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5j5d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pl8wo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0klf6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Osmium"
 chemical_symbol = "Os"
 atomic_number = 76
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_tqbxr")
 atomic_mass = 190.23
 density = 22.61
 ionization_energy = 8.4382
@@ -26,10 +67,5 @@ mass_number = 190
 element_type = "Transition Metal"
 state = "Solid"
 block = "d"
-radioactive = false
 period = 6
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

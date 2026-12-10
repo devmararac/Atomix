@@ -1,21 +1,55 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://deyrrm58wh2gg"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0721" path="res://Resources/Moves1/Hf_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0722" path="res://Resources/Moves1/Hf_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0723" path="res://Resources/Moves1/Hf_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0724" path="res://Resources/Moves1/Hf_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://dumd8tq2qdw46" path="res://Assets/Pets/all/Hafnium (1).png" id="7_uqde7"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpfyv"]
+atlas = ExtResource("7_uqde7")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Hf_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Hf_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Hf_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Hf_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hsae"]
+atlas = ExtResource("7_uqde7")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpx6h"]
+atlas = ExtResource("7_uqde7")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63jr5"]
+atlas = ExtResource("7_uqde7")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_equ4g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hsae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpx6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_63jr5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Hafnium"
 chemical_symbol = "Hf"
 atomic_number = 72
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_equ4g")
 atomic_mass = 178.49
 density = 13.31
 ionization_energy = 6.82507
@@ -26,10 +60,5 @@ mass_number = 178
 element_type = "Transition Metal"
 state = "Solid"
 block = "d"
-radioactive = false
 period = 6
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

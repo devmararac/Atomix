@@ -6,19 +6,35 @@
 [ext_resource type="Resource" uid="uid://tmx04a2" path="res://Resources/Moves1/Y_02.tres" id="4"]
 [ext_resource type="Resource" uid="uid://tmx04a3" path="res://Resources/Moves1/Y_03.tres" id="5"]
 [ext_resource type="Resource" uid="uid://tmx04a4" path="res://Resources/Moves1/Y_04.tres" id="6"]
-[ext_resource type="Texture2D" uid="uid://bakeryrdkh5cs" path="res://Assets/Pets/all/Ytterbium (1).png" id="7_m6bc7"]
+[ext_resource type="Texture2D" uid="uid://diqqs7qyofn2r" path="res://Assets/Pets/all/Character_sheet_yttrium.png" id="7_m6bc7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8t4pn"]
 atlas = ExtResource("7_m6bc7")
-region = Rect2(0, 0, 16, 16)
+region = Rect2(0, 500, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6dd8t"]
 atlas = ExtResource("7_m6bc7")
-region = Rect2(16, 0, 16, 16)
+region = Rect2(100, 500, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jshwo"]
 atlas = ExtResource("7_m6bc7")
-region = Rect2(32, 0, 16, 16)
+region = Rect2(200, 500, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17ta3"]
+atlas = ExtResource("7_m6bc7")
+region = Rect2(300, 500, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsnj8"]
+atlas = ExtResource("7_m6bc7")
+region = Rect2(400, 500, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80p08"]
+atlas = ExtResource("7_m6bc7")
+region = Rect2(500, 500, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7w5oi"]
+atlas = ExtResource("7_m6bc7")
+region = Rect2(600, 500, 100, 100)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_17ta3"]
 animations = [{
@@ -31,6 +47,18 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jshwo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17ta3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsnj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_80p08")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7w5oi")
 }],
 "loop": true,
 "name": &"idle",

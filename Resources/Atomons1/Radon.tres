@@ -1,21 +1,90 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://blv7fxapqe5j5"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0861" path="res://Resources/Moves1/Rn_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0862" path="res://Resources/Moves1/Rn_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0863" path="res://Resources/Moves1/Rn_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0864" path="res://Resources/Moves1/Rn_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://c8qa5alln0yqf" path="res://Assets/Pets/all/Radon.png" id="7_3jujr"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_dnwlr"]
+atlas = ExtResource("7_3jujr")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Rn_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Rn_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Rn_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Rn_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohyr4"]
+atlas = ExtResource("7_3jujr")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5q34"]
+atlas = ExtResource("7_3jujr")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_27qmu"]
+atlas = ExtResource("7_3jujr")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mgdn2"]
+atlas = ExtResource("7_3jujr")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_03q7n"]
+atlas = ExtResource("7_3jujr")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jnpd"]
+atlas = ExtResource("7_3jujr")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_35f8q"]
+atlas = ExtResource("7_3jujr")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yn4cu"]
+atlas = ExtResource("7_3jujr")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vtbek"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dnwlr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohyr4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5q34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_27qmu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mgdn2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_03q7n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jnpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_35f8q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yn4cu")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Radon"
 chemical_symbol = "Rn"
 atomic_number = 86
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_vtbek")
 atomic_mass = 222.0
 density = 0.00973
 ionization_energy = 10.7485
@@ -24,12 +93,7 @@ electron_affinity = -68.0
 valence_electrons = 8
 mass_number = 222
 element_type = "Noble Gas"
-state = "Gas"
 block = "p"
 radioactive = true
 period = 6
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

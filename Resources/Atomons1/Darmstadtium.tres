@@ -1,21 +1,55 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://bnbh4p6732ilq"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx1101" path="res://Resources/Moves1/Ds_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx1102" path="res://Resources/Moves1/Ds_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx1103" path="res://Resources/Moves1/Ds_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx1104" path="res://Resources/Moves1/Ds_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://damickvh3iyvf" path="res://Assets/Pets/all/Darmstadtium/Idle.png" id="7_bjcvk"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfx4e"]
+atlas = ExtResource("7_bjcvk")
+region = Rect2(0, 0, 96, 96)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Ds_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Ds_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Ds_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Ds_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_782xy"]
+atlas = ExtResource("7_bjcvk")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mieil"]
+atlas = ExtResource("7_bjcvk")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntesj"]
+atlas = ExtResource("7_bjcvk")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wd74n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jfx4e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_782xy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mieil")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntesj")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Darmstadtium"
 chemical_symbol = "Ds"
 atomic_number = 110
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_wd74n")
 atomic_mass = 281.0
 density = 34.8
 ionization_energy = 9.0
@@ -28,8 +62,4 @@ state = "Solid"
 block = "d"
 radioactive = true
 period = 7
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

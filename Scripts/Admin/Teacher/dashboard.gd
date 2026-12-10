@@ -41,6 +41,7 @@ var dashboard_quizzes: Array[Dictionary] = []
 var selected_section_id: String = ""
 var selected_section_name: String = ""
 
+
 func _ready() -> void:
 	_setup_graphs()
 
@@ -54,6 +55,7 @@ func _ready() -> void:
 		_show_error_state()
 		return
 
+	# 1. Determine the account role and access scope.
 	await _get_account_scope()
 
 	if dashboard_role.is_empty():
@@ -61,67 +63,58 @@ func _ready() -> void:
 		_show_error_state()
 		return
 
+	# 2. Connect signals before loading data.
 	_connect_data_signals()
 
-	if dashboard_role == "teacher" and assigned_sections.is_empty():
-		scoped_students.clear()
-		_update_dashboard(scoped_students)
-		return
+	# 3. Teacher access.
+	if dashboard_role == "teacher":
 
-		# =========================================================
-		# LOAD DASHBOARD DATA IN THE CORRECT ORDER
-		# =========================================================
+		if assigned_sections.is_empty():
+			push_warning("[Teacher Dashboard] No assigned sections.")
 
-		if _is_headteacher():
-			# 1. Load school years first.
-			await TeacherDataManager.load_school_years()
+			scoped_students.clear()
+			_update_dashboard(scoped_students)
+			return
 
-			# 2. Always use the ACTIVE school year.
-			var year_id: String = TeacherDataManager.get_active_school_year_id()
+		await TeacherDataManager.load_students()
 
-			if year_id.is_empty():
-				push_error("[HeadTeacher Dashboard] No active school year found.")
+	# 4. Headteacher access.
+	elif _is_headteacher():
 
-				sections_value.text = "—"
-				dashboard_sections.clear()
-				scoped_students.clear()
-
-				_update_dashboard([])
-				return
-
-			print("[HeadTeacher Dashboard] Active school year: ", year_id)
-
-			# 3. Load sections belonging to the active school year.
-			await TeacherDataManager.load_sections(year_id)
-
-			# 4. Load students after the year is established.
-			await TeacherDataManager.load_students()
-
-		else:
-			# Teacher dashboard: retain the existing access restrictions.
-			await TeacherDataManager.load_students()
-
-		# 5. Load other dashboard data.
-		TeacherDataManager.load_teachers()
-		TeacherDataManager.load_users()
-		TeacherDataManager.load_quizzes()
-
-	if _is_headteacher():
+		# Load school years first.
 		await TeacherDataManager.load_school_years()
 
-		var year_id: String = TeacherDataManager.get_selected_school_year_id()
+		# Get the active school year.
+		var year_id: String = (
+			TeacherDataManager.get_active_school_year_id()
+		)
 
-		if not year_id.is_empty():
-			await TeacherDataManager.load_sections(year_id)
-		else:
-			sections_value.text = "—"
+		if year_id.is_empty():
+			push_error(
+				"[HeadTeacher Dashboard] No active school year found."
+			)
+
 			dashboard_sections.clear()
-			_update_section_graph([])
-			_rebuild_section_quiz_rows()
+			scoped_students.clear()
 
+			_update_dashboard(scoped_students)
+			_show_error_state()
+			return
+
+		print("[HeadTeacher Dashboard] Active school year: ", year_id)
+
+		# Load sections belonging to that school year.
+		await TeacherDataManager.load_sections(year_id)
+
+		# IMPORTANT: Load students after sections.
+		await TeacherDataManager.load_students()
+
+	# 5. Load the remaining dashboard data.
+	if _is_headteacher():
 		TeacherDataManager.load_teachers()
 		TeacherDataManager.load_users()
 		TeacherDataManager.load_quizzes()
+
 		
 
 

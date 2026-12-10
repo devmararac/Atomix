@@ -2453,7 +2453,10 @@ func mark_chest_opened(chest_id: String) -> void:
 func is_chest_opened(chest_id: String) -> bool:
 	return opened_chests.has(chest_id)
 
-
+func clear_chest_opened(chest_id: String) -> void:
+	if opened_chests.has(chest_id):
+		opened_chests.erase(chest_id)
+		print("[SaveManager] Chest is available again: ", chest_id)
 
 
 func _apply_local_save_data(data: Dictionary) -> void:

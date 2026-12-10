@@ -1,21 +1,90 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://jskmitwuxiie"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx0871" path="res://Resources/Moves1/Fr_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx0872" path="res://Resources/Moves1/Fr_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx0873" path="res://Resources/Moves1/Fr_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx0874" path="res://Resources/Moves1/Fr_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://bkauttoffwm14" path="res://Assets/Pets/all/Francium.png" id="7_rloi7"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhdji"]
+atlas = ExtResource("7_rloi7")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Fr_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Fr_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Fr_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Fr_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ieft"]
+atlas = ExtResource("7_rloi7")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qrdv"]
+atlas = ExtResource("7_rloi7")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxuvl"]
+atlas = ExtResource("7_rloi7")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvrwc"]
+atlas = ExtResource("7_rloi7")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sa23s"]
+atlas = ExtResource("7_rloi7")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fbuyv"]
+atlas = ExtResource("7_rloi7")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vr810"]
+atlas = ExtResource("7_rloi7")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkqt3"]
+atlas = ExtResource("7_rloi7")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ab6n6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhdji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ieft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qrdv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxuvl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qvrwc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sa23s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fbuyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vr810")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bkqt3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Francium"
 chemical_symbol = "Fr"
 atomic_number = 87
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_ab6n6")
 atomic_mass = 223.0
 density = 1.87
 ionization_energy = 4.0727
@@ -25,11 +94,6 @@ valence_electrons = 1
 mass_number = 223
 element_type = "Alkali Metal"
 state = "Solid"
-block = "s"
 radioactive = true
 period = 7
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

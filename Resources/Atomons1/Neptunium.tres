@@ -1,21 +1,69 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://dfcprprodlt0v"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx1a31" path="res://Resources/Moves1/Np_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx1a32" path="res://Resources/Moves1/Np_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx1a33" path="res://Resources/Moves1/Np_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx1a34" path="res://Resources/Moves1/Np_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://2jf4xcpediad" path="res://Assets/Pets/all/Neptunium.png" id="7_ovya4"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_bst3x"]
+atlas = ExtResource("7_ovya4")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Np_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Np_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Np_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Np_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssvnt"]
+atlas = ExtResource("7_ovya4")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rovcx"]
+atlas = ExtResource("7_ovya4")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_peg8q"]
+atlas = ExtResource("7_ovya4")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54jwt"]
+atlas = ExtResource("7_ovya4")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mi7j3"]
+atlas = ExtResource("7_ovya4")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_klvir"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bst3x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ssvnt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rovcx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_peg8q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54jwt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mi7j3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Neptunium"
 chemical_symbol = "Np"
 atomic_number = 93
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_klvir")
 atomic_mass = 237.0
 density = 20.45
 ionization_energy = 6.2657
@@ -28,8 +76,4 @@ state = "Solid"
 block = "f"
 radioactive = true
 period = 7
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

@@ -1,21 +1,83 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://bdgjcahwkt6l2"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx1071" path="res://Resources/Moves1/Bh_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx1072" path="res://Resources/Moves1/Bh_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx1073" path="res://Resources/Moves1/Bh_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx1074" path="res://Resources/Moves1/Bh_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://j45ysegdjvd5" path="res://Assets/Pets/all/bohrium.png" id="7_4frjo"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6stf"]
+atlas = ExtResource("7_4frjo")
+region = Rect2(128, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Bh_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Bh_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Bh_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Bh_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5ixr"]
+atlas = ExtResource("7_4frjo")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fu1o"]
+atlas = ExtResource("7_4frjo")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7wu10"]
+atlas = ExtResource("7_4frjo")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1wc5o"]
+atlas = ExtResource("7_4frjo")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6q0wt"]
+atlas = ExtResource("7_4frjo")
+region = Rect2(208, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smgf3"]
+atlas = ExtResource("7_4frjo")
+region = Rect2(224, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_psncm"]
+atlas = ExtResource("7_4frjo")
+region = Rect2(240, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_usaan"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6stf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5ixr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fu1o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7wu10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1wc5o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6q0wt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smgf3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_psncm")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Bohrium"
 chemical_symbol = "Bh"
 atomic_number = 107
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_usaan")
 atomic_mass = 270.0
 density = 37.1
 ionization_energy = 7.7
@@ -28,8 +90,4 @@ state = "Solid"
 block = "d"
 radioactive = true
 period = 7
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

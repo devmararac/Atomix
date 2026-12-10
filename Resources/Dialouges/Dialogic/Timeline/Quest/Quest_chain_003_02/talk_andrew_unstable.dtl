@@ -1,0 +1,25 @@
+Andrew: I've been hearing some unusual reports from Ironia lately.
+
+Player: What kind of reports?
+
+Andrew: Several Atomons have been behaving strangely. Some appear restless, while others seem to be searching for something.
+
+Player: Are they sick?
+
+Andrew: That's what we're trying to understand. Our observations suggest that something about their atomic structure might be influencing their behavior.
+
+Player: Their atomic structure?
+
+Andrew: Yes. Remember what we've learned about atoms? Their properties and the way they interact with other atoms may explain what's happening.
+
+Player: So, what should I do?
+
+Andrew: I need you to investigate the research site in Ironia. There are reports of an unusual Atomon there.
+
+Andrew: Observe its behavior carefully and examine the research notes left by the researchers.
+
+Player: I'll investigate the site and see what I can find.
+
+Andrew: Excellent. Once you've gathered enough evidence, return here and tell me what you've discovered.
+
+[signal arg="quest_notify:quest_chain_003_02:talk_andrew_unstable"]

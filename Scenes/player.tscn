@@ -350,7 +350,7 @@ shape = SubResource("CircleShape2D_cvnsp")
 zoom = Vector2(7, 7)
 limit_left = 0
 limit_top = 0
-limit_right = 1152
+limit_right = 1154
 limit_bottom = 657
 editor_draw_limits = true
 

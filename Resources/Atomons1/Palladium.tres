@@ -6,8 +6,43 @@
 [ext_resource type="Resource" uid="uid://tmx0462" path="res://Resources/Moves1/Pd_02.tres" id="4"]
 [ext_resource type="Resource" uid="uid://tmx0463" path="res://Resources/Moves1/Pd_03.tres" id="5"]
 [ext_resource type="Resource" uid="uid://tmx0464" path="res://Resources/Moves1/Pd_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://c7r32m0jwo005" path="res://Assets/Pets/all/Crab_Idle_PALLADIUM.png" id="7_t3t0q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_byhqv"]
+atlas = ExtResource("7_t3t0q")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_myyhp"]
+atlas = ExtResource("7_t3t0q")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2avr6"]
+atlas = ExtResource("7_t3t0q")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xxma"]
+atlas = ExtResource("7_t3t0q")
+region = Rect2(192, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_j66u8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_byhqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_myyhp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2avr6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0xxma")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")

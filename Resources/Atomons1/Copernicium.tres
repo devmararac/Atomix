@@ -1,21 +1,132 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://l50kol203vpk"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx1121" path="res://Resources/Moves1/Cn_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx1122" path="res://Resources/Moves1/Cn_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx1123" path="res://Resources/Moves1/Cn_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx1124" path="res://Resources/Moves1/Cn_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://bb4ohukoa281q" path="res://Assets/Pets/all/Copernicium.png" id="7_jjwxt"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_2nr1t"]
+atlas = ExtResource("7_jjwxt")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/Cn_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Cn_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Cn_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/Cn_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq6yq"]
+atlas = ExtResource("7_jjwxt")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odi51"]
+atlas = ExtResource("7_jjwxt")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4fft5"]
+atlas = ExtResource("7_jjwxt")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2m52t"]
+atlas = ExtResource("7_jjwxt")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6dqt"]
+atlas = ExtResource("7_jjwxt")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0ycw"]
+atlas = ExtResource("7_jjwxt")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dp12r"]
+atlas = ExtResource("7_jjwxt")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ecnn"]
+atlas = ExtResource("7_jjwxt")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7o8xe"]
+atlas = ExtResource("7_jjwxt")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fksgw"]
+atlas = ExtResource("7_jjwxt")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fj1ev"]
+atlas = ExtResource("7_jjwxt")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sbgwi"]
+atlas = ExtResource("7_jjwxt")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17itf"]
+atlas = ExtResource("7_jjwxt")
+region = Rect2(208, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmf0h"]
+atlas = ExtResource("7_jjwxt")
+region = Rect2(224, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pcxqg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2nr1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq6yq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odi51")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4fft5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2m52t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k6dqt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0ycw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dp12r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ecnn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7o8xe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fksgw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fj1ev")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sbgwi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17itf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmf0h")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Copernicium"
 chemical_symbol = "Cn"
 atomic_number = 112
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_pcxqg")
 atomic_mass = 285.0
 density = 23.7
 ionization_energy = 7.4
@@ -28,8 +139,4 @@ state = "Solid"
 block = "d"
 radioactive = true
 period = 7
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

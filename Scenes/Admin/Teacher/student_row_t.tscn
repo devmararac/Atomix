@@ -30,12 +30,14 @@ corner_radius_bottom_left = 8
 content_margin_left = 30.0
 
 [node name="StudentRowT" type="Panel" unique_id=209700403]
-custom_minimum_size = Vector2(1650, 100)
+custom_minimum_size = Vector2(1600, 100)
 anchors_preset = -1
-anchor_right = 1.0
+anchor_right = 0.994
 anchor_bottom = 0.13900001
-offset_bottom = -100.08001
+offset_right = 0.8800049
+offset_bottom = -0.08000946
 grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_r3lib")
 script = ExtResource("1_ycqbg")

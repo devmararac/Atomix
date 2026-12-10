@@ -6,8 +6,71 @@
 [ext_resource type="Resource" uid="uid://tmx0452" path="res://Resources/Moves1/Rh_02.tres" id="4"]
 [ext_resource type="Resource" uid="uid://tmx0453" path="res://Resources/Moves1/Rh_03.tres" id="5"]
 [ext_resource type="Resource" uid="uid://tmx0454" path="res://Resources/Moves1/Rh_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://dwsvxpfp7qbji" path="res://Assets/Pets/all/WALK_RHODIUM.png" id="7_anr27"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4m3p0"]
+atlas = ExtResource("7_anr27")
+region = Rect2(0, 0, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6i4t0"]
+atlas = ExtResource("7_anr27")
+region = Rect2(96, 0, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xyxpa"]
+atlas = ExtResource("7_anr27")
+region = Rect2(192, 0, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0w8wt"]
+atlas = ExtResource("7_anr27")
+region = Rect2(288, 0, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k3sao"]
+atlas = ExtResource("7_anr27")
+region = Rect2(384, 0, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2i8nm"]
+atlas = ExtResource("7_anr27")
+region = Rect2(480, 0, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_spdt3"]
+atlas = ExtResource("7_anr27")
+region = Rect2(576, 0, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25hyh"]
+atlas = ExtResource("7_anr27")
+region = Rect2(672, 0, 96, 84)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xkdxw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4m3p0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6i4t0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xyxpa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0w8wt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k3sao")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2i8nm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_spdt3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25hyh")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")

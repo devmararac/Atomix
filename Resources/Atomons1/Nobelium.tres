@@ -1,21 +1,55 @@
-[gd_resource type="Resource" script_class="AtomonData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AtomonData" format=3 uid="uid://dl8fhitql3wxi"]
 
-[ext_resource type="Script" path="res://Resources/Scripts/AtomonData.gd" id="1"]
-[ext_resource type="Script" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Script" uid="uid://dvv118enrwub6" path="res://Resources/Scripts/AtomonData.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3r52ktnjg7y" path="res://Resources/Scripts/MoveData.gd" id="2"]
+[ext_resource type="Resource" uid="uid://tmx1021" path="res://Resources/Moves1/No_01.tres" id="3"]
+[ext_resource type="Resource" uid="uid://tmx1022" path="res://Resources/Moves1/No_02.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tmx1023" path="res://Resources/Moves1/No_03.tres" id="5"]
+[ext_resource type="Resource" uid="uid://tmx1024" path="res://Resources/Moves1/No_04.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://cjdwcrcmxsi80" path="res://Assets/Pets/all/nobelium.png" id="7_m0rjq"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5u22"]
+atlas = ExtResource("7_m0rjq")
+region = Rect2(0, 0, 16, 16)
 
-[ext_resource type="Resource" path="res://Resources/Moves1/No_01.tres" id="3"]
-[ext_resource type="Resource" path="res://Resources/Moves1/No_02.tres" id="4"]
-[ext_resource type="Resource" path="res://Resources/Moves1/No_03.tres" id="5"]
-[ext_resource type="Resource" path="res://Resources/Moves1/No_04.tres" id="6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7bg6"]
+atlas = ExtResource("7_m0rjq")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ilq7i"]
+atlas = ExtResource("7_m0rjq")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_64nc6"]
+atlas = ExtResource("7_m0rjq")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_58c4l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c5u22")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7bg6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ilq7i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_64nc6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1")
 atom_name = "Nobelium"
 chemical_symbol = "No"
 atomic_number = 102
-alias = ""
-move_speed = 20.0
+sprite_frames = SubResource("SpriteFrames_58c4l")
 atomic_mass = 259.0
 density = 9.9
 ionization_energy = 6.65
@@ -28,8 +62,4 @@ state = "Solid"
 block = "f"
 radioactive = true
 period = 7
-catch_rate = 100
-sell_price = 50
-rarity = 1
-description = ""
 moves = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])
