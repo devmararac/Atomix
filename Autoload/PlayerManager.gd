@@ -11,8 +11,7 @@ func set_player_data(data: Dictionary) -> void:
 
 	if not character_id.is_empty():
 		set_character_by_id(character_id)
-	else:
-		print("[PlayerManager] No character_id found in loaded player profile.")
+	
 
 
 func set_character(character: CharacterData) -> void:
@@ -30,7 +29,6 @@ func set_character_by_id(character_id: String) -> void:
 	for character in characters:
 		if character.character_id == character_id:
 			selected_character = character
-			print("[PlayerManager] Character restored: ", character.character_name)
 			return
 
 	push_warning("[PlayerManager] Character ID not found: " + character_id)

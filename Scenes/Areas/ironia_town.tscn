@@ -30,6 +30,10 @@
 [ext_resource type="PackedScene" uid="uid://c4kb7j4v20s3b" path="res://Scenes/Objects/Structures/store.tscn" id="21_gena2"]
 [ext_resource type="PackedScene" uid="uid://t8wudrnfvec0" path="res://Scenes/scene_trigger.tscn" id="21_srbqj"]
 [ext_resource type="PackedScene" uid="uid://bdviw66vr5ryd" path="res://Scenes/Objects/Structures/bahay.tscn" id="22_i03mn"]
+[ext_resource type="Script" uid="uid://bosj78v3gq1xy" path="res://Scripts/research_area.gd" id="31_d7oy0"]
+[ext_resource type="PackedScene" uid="uid://lkfqodjuo8r1" path="res://Scenes/Atomons/unstable_element.tscn" id="31_gena2"]
+[ext_resource type="PackedScene" uid="uid://dmqd2wojxfyoi" path="res://Scenes/Pickables/PickItem.tscn" id="32_md8bi"]
+[ext_resource type="Resource" uid="uid://ddida7vudoc06" path="res://Resources/Items/QuestItems/ResearchersNote.tres" id="33_d7oy0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i4whc"]
 texture = ExtResource("1_net87")
@@ -5999,6 +6003,9 @@ sources/0 = SubResource("TileSetAtlasSource_uo3un")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8o583"]
 size = Vector2(12, 128)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6qntu"]
+size = Vector2(32, 16)
+
 [node name="Ironia Town" type="Node2D" unique_id=1693980496]
 script = ExtResource("1_uo3un")
 
@@ -6605,3 +6612,17 @@ shape = SubResource("RectangleShape2D_8o583")
 
 [node name="NpcBase2" parent="." unique_id=531369690 instance=ExtResource("16_qi3oy")]
 position = Vector2(537, 259)
+
+[node name="ResearchArea" type="Area2D" parent="." unique_id=1920717165 groups=["QuestAreas"]]
+position = Vector2(906, 409)
+script = ExtResource("31_d7oy0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ResearchArea" unique_id=663890632]
+shape = SubResource("RectangleShape2D_6qntu")
+
+[node name="UnstableElement" parent="." unique_id=1925031784 instance=ExtResource("31_gena2")]
+position = Vector2(1014, 321)
+
+[node name="ItemPickUp" parent="." unique_id=1939754100 instance=ExtResource("32_md8bi")]
+position = Vector2(982, 217)
+data = ExtResource("33_d7oy0")

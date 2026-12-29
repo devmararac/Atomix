@@ -32,6 +32,13 @@
 [ext_resource type="Resource" uid="uid://cokj3d2sma55c" path="res://Resources/Objectives/Unit_1/Quest_chain_001_02/return_to_starter_map.tres" id="17_tljd8"]
 [ext_resource type="Resource" uid="uid://b5k2sltattgcx" path="res://Resources/Objectives/Unit_1/Quest_chain_001_02/return_to_andrew_scientist.tres" id="22_pv80f"]
 [ext_resource type="Resource" uid="uid://y016bdh6vwgg" path="res://Resources/Objectives/Unit_1/Quest_chain_001_02/interpret_evidence.tres" id="23_luh38"]
+[ext_resource type="Resource" uid="uid://bdgau4ekj7hf8" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/talk_andrew_unstable.tres" id="31_f63ou"]
+[ext_resource type="Resource" uid="uid://t7kpplngugk7" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/003_02_go_to_route1.tres" id="32_a86ux"]
+[ext_resource type="Resource" uid="uid://bhbvb1molw7fd" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/003_02_go_to_ironia.tres" id="33_2kvqp"]
+[ext_resource type="Resource" uid="uid://b8c0vtbe6asp1" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/investigate_research_site.tres" id="34_c0vp0"]
+[ext_resource type="Resource" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/examine_research_notes.tres" id="35_q27hy"]
+[ext_resource type="Resource" uid="uid://rdlhk3ir4xkj" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/003_02_go_to_start_map.tres" id="36_hgaq3"]
+[ext_resource type="Resource" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/return_to_andrew_unstable.tres" id="37_vptys"]
 
 [sub_resource type="Resource" id="Resource_mprig"]
 script = ExtResource("2_5062h")
@@ -126,6 +133,20 @@ quest_name = "Think Like a Scientist"
 quest_description = "Learn how scientists use questions, hypotheses, observations, and evidence to investigate the world."
 unlock_id = "quest_chain_002_01"
 objectives = Array[ExtResource("9_xokm8")]([ExtResource("16_yklo7"), ExtResource("13_d56dw"), ExtResource("14_c5wpc"), ExtResource("15_degdh"), ExtResource("16_xu2jv"), ExtResource("17_tljd8"), ExtResource("22_pv80f"), ExtResource("23_luh38")])
+
+[sub_resource type="Resource" id="Resource_iqrg5"]
+script = ExtResource("9_xokm8")
+id = "observe_unusual_atomon"
+description = "Observe the unusual behavior of the Atomon at the Ironia Town."
+type = 4
+target_id = "unstable_atomon"
+
+[sub_resource type="Resource" id="Resource_sy0xy"]
+script = ExtResource("1_np64e")
+quest_id = "quest_chain_003_02"
+quest_name = "An Unstable Situation"
+quest_description = "Investigate the strange behavior of Atomons and uncover clues about what causes them to interact."
+objectives = Array[ExtResource("9_xokm8")]([ExtResource("31_f63ou"), ExtResource("32_a86ux"), ExtResource("33_2kvqp"), ExtResource("34_c0vp0"), SubResource("Resource_iqrg5"), ExtResource("35_q27hy"), ExtResource("32_a86ux"), ExtResource("36_hgaq3"), ExtResource("37_vptys")])
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c7ksj"]
 atlas = ExtResource("4_ufuj8")
@@ -252,6 +273,6 @@ display_name = "Andrew"
 sprite_frames = SubResource("SpriteFrames_degdh")
 dialogic_character = ExtResource("1_8cbfp")
 dialogue_data = SubResource("Resource_b8tho")
-quests = Array[ExtResource("1_np64e")]([SubResource("Resource_qahe8"), SubResource("Resource_tljd8"), ExtResource("9_ral6i"), ExtResource("10_quest_crafting"), ExtResource("14_qahe8")])
+quests = Array[ExtResource("1_np64e")]([SubResource("Resource_qahe8"), SubResource("Resource_tljd8"), ExtResource("9_ral6i"), ExtResource("10_quest_crafting"), SubResource("Resource_sy0xy")])
 can_wander = true
 metadata/_custom_type_script = "uid://cn6cd03e4ht1w"

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://lkfqodjuo8r1"]
+
+[ext_resource type="Texture2D" uid="uid://uwxtb45hxwdl" path="res://Assets/UX/Icons/indicator_box.png" id="1_c7xiq"]
+[ext_resource type="Script" uid="uid://n2dxfg70cwic" path="res://Scenes/Atomons/unstable_element.gd" id="1_cw27j"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cw27j"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gmryx"]
+radius = 13.0
+height = 32.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ktyap"]
+atlas = ExtResource("1_c7xiq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gsueq"]
+atlas = ExtResource("1_c7xiq")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4723l"]
+atlas = ExtResource("1_c7xiq")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8d07v"]
+atlas = ExtResource("1_c7xiq")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iyadn"]
+atlas = ExtResource("1_c7xiq")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gj36v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ktyap")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gsueq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4723l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8d07v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iyadn")
+}],
+"loop": true,
+"name": &"highlight",
+"speed": 9.0
+}]
+
+[node name="UnstableElement" type="StaticBody2D" unique_id=1925031784 groups=["QuestObjects"]]
+script = ExtResource("1_cw27j")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1092109275]
+sprite_frames = SubResource("SpriteFrames_cw27j")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2081445840]
+position = Vector2(1, 0)
+shape = SubResource("CapsuleShape2D_gmryx")
+
+[node name="Highlight" type="AnimatedSprite2D" parent="." unique_id=89175588]
+self_modulate = Color(1.353256, 1.353256, 1.353256, 0.7921569)
+scale = Vector2(1.0625, 1.09375)
+sprite_frames = SubResource("SpriteFrames_gj36v")
+animation = &"highlight"
+autoplay = "highlight"
+
+[node name="BubbleMarker" type="Marker2D" parent="." unique_id=1088446683]

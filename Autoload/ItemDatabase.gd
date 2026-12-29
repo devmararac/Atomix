@@ -22,13 +22,6 @@ var item_resources: Array[ItemData] = [
 func _ready():
 	load_items()
 
-	print("[ItemDatabase] Total items loaded: ", items.size())
-
-	if items.has("item_004"):
-		print("[ItemDatabase] item_004 FOUND")
-	else:
-		print("[ItemDatabase] item_004 NOT FOUND")
-
 
 func load_items() -> void:
 	items.clear()
@@ -53,14 +46,6 @@ func load_items() -> void:
 			continue
 
 		items[item.item_id] = item
-
-		print(
-			"[ItemDatabase] Loaded: ",
-			item.item_id,
-			" -> ",
-			item.item_name
-		)
-
 
 func get_item(item_id: String) -> ItemData:
 	return items.get(item_id, null)

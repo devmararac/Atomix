@@ -2,14 +2,16 @@
 
 [ext_resource type="Script" uid="uid://7rrmrho1w3gn" path="res://Resources/Quest/Quest.gd" id="1_quest"]
 [ext_resource type="Script" uid="uid://crxv4gs8ypfdt" path="res://Resources/Quest/Objective.gd" id="2_objective"]
-[ext_resource type="Resource" uid="uid://bhjgjlj7vt8f3" path="res://Resources/Objectives/NavigationObjectives/go_to_route1.tres" id="3_iqrg5"]
+[ext_resource type="Resource" uid="uid://t7kpplngugk7" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/003_02_go_to_route1.tres" id="3_dctum"]
 [ext_resource type="Resource" uid="uid://bdgau4ekj7hf8" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/talk_andrew_unstable.tres" id="3_talk"]
 [ext_resource type="Resource" uid="uid://b8c0vtbe6asp1" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/investigate_research_site.tres" id="4_area"]
-[ext_resource type="Resource" uid="uid://bpwp4fa6c7a0d" path="res://Resources/Objectives/NavigationObjectives/go_to_ironia.tres" id="4_q8v8m"]
-[ext_resource type="Resource" uid="uid://dns2x4snk1qfd" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/observe_unusual_atomon.tres" id="5_observe"]
+[ext_resource type="Resource" uid="uid://bhbvb1molw7fd" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/003_02_go_to_ironia.tres" id="4_q8v8m"]
+[ext_resource type="Resource" uid="uid://dns2x4snk1qfd" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/observe_unusual_atomon.tres" id="6_inls1"]
 [ext_resource type="Resource" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/examine_research_notes.tres" id="6_interact"]
+[ext_resource type="Resource" uid="uid://d30g78g3dglkf" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/collect_research_letter.tres" id="7_j8vit"]
+[ext_resource type="Resource" uid="uid://dwgb5wqhm70q1" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/003_02_go_to_route1_2.tres" id="7_q8v8m"]
 [ext_resource type="Resource" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/return_to_andrew_unstable.tres" id="7_return"]
-[ext_resource type="Resource" uid="uid://b076dte7juwmg" path="res://Resources/Objectives/NavigationObjectives/go_starter_map.tres" id="8_q8v8m"]
+[ext_resource type="Resource" uid="uid://rdlhk3ir4xkj" path="res://Resources/Objectives/Unit_3/Quest_chain_003_02/003_02_go_to_start_map.tres" id="8_dctum"]
 [ext_resource type="Script" uid="uid://s0771j4ovmsh" path="res://Resources/Quest/Reward.gd" id="9_dctum"]
 
 [resource]
@@ -17,4 +19,4 @@ script = ExtResource("1_quest")
 quest_id = "quest_chain_003_02"
 quest_name = "An Unstable Situation"
 quest_description = "Investigate the strange behavior of Atomons and uncover clues about what causes them to interact."
-objectives = Array[ExtResource("2_objective")]([ExtResource("3_talk"), ExtResource("3_iqrg5"), ExtResource("4_q8v8m"), ExtResource("4_area"), ExtResource("5_observe"), ExtResource("6_interact"), ExtResource("3_iqrg5"), ExtResource("8_q8v8m"), ExtResource("7_return")])
+objectives = Array[ExtResource("2_objective")]([ExtResource("3_talk"), ExtResource("3_dctum"), ExtResource("4_q8v8m"), ExtResource("4_area"), ExtResource("6_inls1"), ExtResource("7_j8vit"), ExtResource("6_interact"), ExtResource("7_q8v8m"), ExtResource("8_dctum"), ExtResource("7_return")])

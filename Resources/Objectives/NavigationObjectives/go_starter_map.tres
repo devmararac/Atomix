@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_qw6x6")
-id = "go_to_atomonia"
+id = "go_to_atomonia2"
 description = "Go to the Atomonia Area"
 type = 9
 target_id = "start_map"

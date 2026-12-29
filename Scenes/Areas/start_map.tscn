@@ -2249,7 +2249,7 @@ size = Vector2(80, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ntkdk"]
 size = Vector2(28, 11)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pc3gm"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v5csn"]
 size = Vector2(10, 8)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kjb13"]
@@ -2852,15 +2852,15 @@ shape = SubResource("RectangleShape2D_ntkdk")
 [node name="Spawn(CaveEntrance)" type="Marker2D" parent="." unique_id=1848200582]
 position = Vector2(984, 443)
 
-[node name="Scene_Trigger5" parent="." unique_id=1465765618 groups=["QuestAreas"] instance=ExtResource("12_3kusq")]
+[node name="Scene_Trigger5" parent="." unique_id=2080155266 groups=["QuestAreas"] instance=ExtResource("12_3kusq")]
 position = Vector2(1040, 253)
 target_scene = "res://Scenes/Areas/alchemy_house.tscn"
 target_spawn = "Spawn(InsideAlchemy)"
 target_id = "alchemy_house"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Scene_Trigger5" unique_id=2035536415]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scene_Trigger5" unique_id=1292718822]
 position = Vector2(0, -1)
-shape = SubResource("RectangleShape2D_pc3gm")
+shape = SubResource("RectangleShape2D_v5csn")
 
 [node name="Spawn(OutSideAlchemy)" type="Marker2D" parent="." unique_id=1604780614]
 position = Vector2(1040, 268)

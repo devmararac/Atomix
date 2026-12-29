@@ -67,11 +67,6 @@ func check_student_learning_access(student_uid: String) -> Dictionary:
 		and student_year_id == active_year_id
 	)
 
-	print("[SchoolYearAccess] Student UID: ", student_uid)
-	print("[SchoolYearAccess] Student year: ", student_year_id)
-	print("[SchoolYearAccess] Active year: ", active_year_id)
-	print("[SchoolYearAccess] Learning access: ", allowed)
-
 	return {
 		"success": true,
 		"allowed": allowed,

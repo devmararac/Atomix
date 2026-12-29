@@ -55,7 +55,7 @@ func save_student_session(
 		push_error("[OfflineSessionManager] Failed to write session.")
 		return false
 
-	print("[OfflineSessionManager] Student session saved.")
+
 	return true
 
 
@@ -132,5 +132,3 @@ func clear_offline_session() -> void:
 		if error != OK:
 			push_error("[OfflineSessionManager] Could not remove session file.")
 			return
-
-	print("[OfflineSessionManager] Offline session cleared.")

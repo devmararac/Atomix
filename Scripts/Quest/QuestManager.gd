@@ -25,9 +25,11 @@ var quest_database := {
 	"quest_chain_002_01": preload("res://Resources/Quest/Unit_2/quest_chain_002_01.tres"),
 	"quest_chain_002_02": preload("res://Resources/Quest/Unit_2/quest_chain_002_02.tres"),
 	"quest_chain_003_01": preload("res://Resources/Quest/Unit_3/quest_chain_003_01.tres"),
+	"quest_chain_003_02": preload("res://Resources/Quest/Unit_3/quest_chain_003_02.tres"),
 	"quest_iron_core": preload("res://Resources/Quest/TRES_FOR_QUEST/quest_iron_core.tres")
 }
 
+#"quest_chain_003_": preload(),
 var quest_popup_scene = preload("res://Scenes/UI/QuestPopup.tscn")
 var active_popup = null
 

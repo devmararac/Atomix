@@ -6,6 +6,6 @@
 script = ExtResource("1_vsc0q")
 id = "go_to_alchemy_house2"
 description = "Meet Dr. Mundo at the Alchemy House."
-type = 3
+type = 9
 target_id = "alchemy_house"
 metadata/_custom_type_script = "uid://crxv4gs8ypfdt"

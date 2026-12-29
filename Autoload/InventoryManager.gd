@@ -110,7 +110,6 @@ func use_healing_item(
 	var max_hp := StatCalculator.get_hp(atomon.data)
 
 	if atomon.current_hp >= max_hp:
-		print("[InventoryManager] Atomon already has full HP.")
 		return false
 
 	# Apply healing.
@@ -128,13 +127,5 @@ func use_healing_item(
 
 	# Notify inventory UI to refresh.
 	inventory_changed.emit()
-
-	print(
-		"[InventoryManager] Used ",
-		item.data.item_name,
-		". Restored ",
-		healed_amount,
-		" HP."
-	)
 
 	return true

@@ -140,10 +140,6 @@ func set_training_enemy_hp(hp: int) -> void:
 
 	hp_changed.emit()
 
-	print(
-		"[BattleController] Training enemy HP set to: ",
-		hp
-	)
 
 # ============================================================
 # PLAYER HP
@@ -347,21 +343,11 @@ func execute_move(move: MoveData, user_is_player: bool) -> void:
 
 func get_player_pp(move_index: int) -> int:
 	if player_instance == null:
-		print("[PP DEBUG] player_instance is NULL")
 		return 0
 
-	print("========== GET PLAYER PP ==========")
-	print("Player: ", player_instance.data.atom_name)
-	print("Move index: ", move_index)
-	print("Moves count: ", player_instance.data.moves.size())
-	print("Current PP: ", player_instance.current_pp)
 
 	if move_index < 0 or move_index >= player_instance.current_pp.size():
-		print("[PP DEBUG] INVALID INDEX -> returning 0")
 		return 0
-
-	print("[PP DEBUG] RETURNING PP: ", player_instance.current_pp[move_index])
-	print("===================================")
 
 	return player_instance.current_pp[move_index]
 
@@ -469,42 +455,34 @@ func gain_electron_energy(amount: int) -> void:
 
 	if player_instance.excited_state < 1 and player_instance.electron_energy >= thresholds[0]:
 		player_instance.excited_state = 1
-		print(player_instance.data.atom_name + " unlocked EX-I!")
+
 
 	elif player_instance.excited_state < 2 and player_instance.electron_energy >= thresholds[1]:
 		player_instance.excited_state = 2
-		print(player_instance.data.atom_name + " unlocked EX-II!")
+
 
 	elif player_instance.excited_state < 3 and player_instance.electron_energy >= thresholds[2]:
 		player_instance.excited_state = 3
-		print(player_instance.data.atom_name + " unlocked EX-III!")
+
 
 	stats_changed.emit()
 
 func activate_excited_state() -> bool:
 
-	print("-----------------------------")
-	print("Trying to activate EX")
-	print("player_instance: ", player_instance)
-	print("Unlocked EX: ", player_instance.excited_state)
-	print("Active EX: ", player_instance.active_excited_state)
-	print("Electron Energy: ", player_instance.electron_energy)
-
 	if player_instance == null:
-		print("FAILED -> player_instance is null")
+
 		return false
 
 	if player_instance.excited_state == 0:
-		print("FAILED -> No EX unlocked")
+
 		return false
 
 	if player_instance.active_excited_state != 0:
-		print("FAILED -> Already active")
+
 		return false
 
 	player_instance.active_excited_state = player_instance.excited_state
 
-	print("SUCCESS -> Activated EX ", player_instance.active_excited_state)
 
 	refresh_player_stats()
 	stats_changed.emit()
@@ -532,19 +510,6 @@ func apply_effect_to_player(effect: MoveEffect) -> void:
 	var special_defense_after: int = status_effect_manager.get_player_special_defense()
 	var speed_after: int = status_effect_manager.get_player_speed()
 
-	print("========== PLAYER STATUS EFFECT ==========")
-	print("Effect: ", effect.effect_name)
-	print("Duration: ", effect.duration)
-	print("Value: ", effect.value)
-
-	print("Attack: ", attack_before, " -> ", attack_after)
-	print("Defense: ", defense_before, " -> ", defense_after)
-	print("Special Attack: ", special_attack_before, " -> ", special_attack_after)
-	print("Special Defense: ", special_defense_before, " -> ", special_defense_after)
-	print("Speed: ", speed_before, " -> ", speed_after)
-
-	print("==========================================")
-
 	status_effect_applied.emit("player", effect)
 	stats_changed.emit()
 	
@@ -568,19 +533,6 @@ func apply_effect_to_enemy(effect: MoveEffect) -> void:
 	var special_attack_after: int = status_effect_manager.get_enemy_special_attack()
 	var special_defense_after: int = status_effect_manager.get_enemy_special_defense()
 	var speed_after: int = status_effect_manager.get_enemy_speed()
-
-	print("========== ENEMY STATUS EFFECT ==========")
-	print("Effect: ", effect.effect_name)
-	print("Duration: ", effect.duration)
-	print("Value: ", effect.value)
-
-	print("Attack: ", attack_before, " -> ", attack_after)
-	print("Defense: ", defense_before, " -> ", defense_after)
-	print("Special Attack: ", special_attack_before, " -> ", special_attack_after)
-	print("Special Defense: ", special_defense_before, " -> ", special_defense_after)
-	print("Speed: ", speed_before, " -> ", speed_after)
-
-	print("==========================================")
 
 	status_effect_applied.emit("enemy", effect)
 	stats_changed.emit()
@@ -770,17 +722,5 @@ func reset_battle() -> void:
 
 func on_excitement_button_pressed() -> void:
 
-	print("Button reached BattleController")
-
 	if player_instance == null:
-		print("player_instance is NULL")
 		return
-
-	print("Unlocked State =", player_instance.excited_state)
-	print("Active State =", player_instance.active_excited_state)
-	print("Electron Energy =", player_instance.electron_energy)
-
-	if activate_excited_state():
-		print("Activated!")
-	else:
-		print("Activation Failed!")

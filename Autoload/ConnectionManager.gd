@@ -19,10 +19,6 @@ func _ready() -> void:
 
 	is_connected_to_internet = await _check_connection()
 
-	print(
-		"[ConnectionManager] Initial connection: ",
-		"ONLINE" if is_connected_to_internet else "OFFLINE"
-	)
 
 	connection_changed.emit(is_connected_to_internet)
 
@@ -43,7 +39,7 @@ func _monitor_connection() -> void:
 
 			if not is_connected_to_internet:
 				is_connected_to_internet = true
-				print("[ConnectionManager] Connection changed: ONLINE")
+			
 				connection_changed.emit(true)
 
 		else:
@@ -54,7 +50,6 @@ func _monitor_connection() -> void:
 				and consecutive_failures >= FAILURE_THRESHOLD
 			):
 				is_connected_to_internet = false
-				print("[ConnectionManager] Connection changed: OFFLINE")
 				connection_changed.emit(false)
 
 

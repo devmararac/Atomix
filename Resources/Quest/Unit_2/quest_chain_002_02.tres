@@ -3,12 +3,13 @@
 [ext_resource type="Script" uid="uid://crxv4gs8ypfdt" path="res://Resources/Quest/Objective.gd" id="1_objective"]
 [ext_resource type="Script" uid="uid://s0771j4ovmsh" path="res://Resources/Quest/Reward.gd" id="2_reward"]
 [ext_resource type="Resource" uid="uid://dagw7flgfrysd" path="res://Resources/Objectives/Unit_2/Quest_chain_002_02/talk_dr_mundo_composition.tres" id="2_tjcul"]
-[ext_resource type="Resource" uid="uid://dlhw6xho6cg23" path="res://Resources/Objectives/Unit_2/Quest_chain_002_02/return_to_starter_map5.tres" id="3_47xin"]
+[ext_resource type="Resource" uid="uid://u4kw1thsakld" path="res://Resources/Objectives/Unit_2/Quest_chain_002_02/002_02_go_to_start_map.tres" id="3_7advi"]
 [ext_resource type="Script" uid="uid://7rrmrho1w3gn" path="res://Resources/Quest/Quest.gd" id="3_quest"]
 [ext_resource type="Resource" uid="uid://cau1kpoeddhst" path="res://Resources/Objectives/Unit_2/Quest_chain_002_02/talk_andrew_composition.tres" id="4_47xin"]
 [ext_resource type="Resource" uid="uid://vd7uoo6afufn" path="res://Resources/Objectives/Unit_2/Quest_chain_002_02/start_fusion_training.tres" id="4_tjcul"]
 [ext_resource type="Resource" uid="uid://dd1s72beec06" path="res://Resources/Objectives/Unit_2/Quest_chain_002_02/use_fusion.tres" id="6_7advi"]
 [ext_resource type="Resource" uid="uid://75gym2c753ne" path="res://Resources/Objectives/Unit_2/Quest_chain_002_02/return_to_dr_mundo_composition.tres" id="6_g7fdb"]
+[ext_resource type="Resource" uid="uid://p11l3nx6sm47" path="res://Resources/Objectives/NavigationObjectives/go_to_alchemy_house.tres" id="7_7advi"]
 
 [sub_resource type="Resource" id="Resource_pxogr"]
 script = ExtResource("2_reward")
@@ -20,6 +21,6 @@ quest_id = "quest_chain_002_02"
 quest_name = "The Path to Stability"
 quest_description = "Learn electron gain, loss, and sharing for stability, then use them in Fusion training."
 unlock_id = "quest_chain_003_01"
-objectives = Array[ExtResource("1_objective")]([ExtResource("2_tjcul"), ExtResource("3_47xin"), ExtResource("4_47xin"), ExtResource("4_tjcul"), ExtResource("6_7advi"), ExtResource("6_g7fdb")])
+objectives = Array[ExtResource("1_objective")]([ExtResource("2_tjcul"), ExtResource("3_7advi"), ExtResource("4_47xin"), ExtResource("4_tjcul"), ExtResource("6_7advi"), ExtResource("7_7advi"), ExtResource("6_g7fdb")])
 rewards = Array[ExtResource("2_reward")]([SubResource("Resource_pxogr")])
 metadata/_custom_type_script = "uid://7rrmrho1w3gn"

@@ -80,7 +80,6 @@ func ensure_due_student_archives() -> bool:
 
 	var auth_data: Dictionary = Firebase.Firestore.auth
 	if auth_data.is_empty() or not auth_data.has("idtoken"):
-		print("[SchoolYearManager] Missing Firebase authentication token.")
 		archive_in_progress = false
 		return false
 
@@ -96,7 +95,6 @@ func ensure_due_student_archives() -> bool:
 	)
 
 	if documents.is_empty():
-		print("[SchoolYearManager] No student documents found.")
 		archive_in_progress = false
 		return true
 
@@ -127,8 +125,6 @@ func ensure_due_student_archives() -> bool:
 
 		if await archive_student(uid, student):
 			archived_count += 1
-
-	print("[SchoolYearManager] Students archived this check: ", archived_count)
 
 	archive_in_progress = false
 	return true
@@ -268,7 +264,6 @@ func fetch_collection_documents(collection_name: String, project_id: String, id_
 		http.queue_free()
 
 		if code != 200:
-			print("[SchoolYearManager] REST fetch failed: ", code)
 			return []
 
 		var json := JSON.new()

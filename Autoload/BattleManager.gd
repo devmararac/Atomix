@@ -63,10 +63,7 @@ func start_battle(
 		push_error("No healthy Atomons available for battle.")
 		return
 
-	print(
-		"BATTLE STARTING WITH: ",
-		player_instance.data.atom_name
-	)
+
 
 	if enemy == null:
 
@@ -84,16 +81,6 @@ func start_battle(
 	previous_position = player_position
 	
 
-	print(
-		"RETURN SCENE: ",
-		previous_scene
-	)
-
-	print(
-		"RETURN POSITION: ",
-		previous_position
-	)
-
 	get_tree().change_scene_to_file(
 		"res://Battle/BattleUI.tscn"
 	)
@@ -105,9 +92,6 @@ func start_battle(
 
 func start_fusion_training_battle() -> void:
 
-	print("========================================")
-	print("[BattleManager] STARTING FUSION TRAINING")
-	print("========================================")
 
 	var current_scene := get_tree().current_scene
 
@@ -196,37 +180,6 @@ func start_fusion_training_battle() -> void:
 	# --------------------------------------------------------
 
 	enemy_data = hydrogen_data
-
-
-	# --------------------------------------------------------
-	# Debug information
-	# --------------------------------------------------------
-
-	print(
-		"[BattleManager] Training party created: ",
-		training_party.size(),
-		" Atomons"
-	)
-
-	for atomon in training_party:
-
-		print(
-			"[BattleManager] Training Atomon: ",
-			atomon.data.atom_name,
-			" (",
-			atomon.data.chemical_symbol,
-			")"
-		)
-
-	print(
-		"[BattleManager] Return scene: ",
-		previous_scene
-	)
-
-	print(
-		"[BattleManager] Return position: ",
-		previous_position
-	)
 
 
 	# --------------------------------------------------------

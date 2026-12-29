@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dujx2134yn7f2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m8nro"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fr4bt"]
+size = Vector2(74, 70)
+
+[node name="ReseachSite" type="Node2D" unique_id=1632899605]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1654526623]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1874186876]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1019272358]
+shape = SubResource("RectangleShape2D_m8nro")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1873398634]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1874617387]
+shape = SubResource("RectangleShape2D_fr4bt")

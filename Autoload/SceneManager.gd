@@ -19,6 +19,4 @@ func _on_scene_changed() -> void:
 
 	var scene_id := scene_path.get_file().get_basename()
 
-	print("[SceneManager] Scene entered: ", scene_id)
-
 	await QuestManager.notify_navigation(scene_id)

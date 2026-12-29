@@ -22,25 +22,18 @@ func auto_save(reason: String = "") -> void:
 
 	if auto_save_in_progress:
 		auto_save_queued = true
-		print("[SaveManager] Auto-save already in progress. Queuing another save.")
 		return
 
 	auto_save_in_progress = true
-
-	if not reason.is_empty():
-		print("[SaveManager] Auto-save started. Reason: ", reason)
-	else:
-		print("[SaveManager] Auto-save started.")
 
 	await save_game()
 
 	auto_save_in_progress = false
 
-	print("[SaveManager] Auto-save finished.")
 
 	if auto_save_queued:
 		auto_save_queued = false
-		print("[SaveManager] Running queued auto-save.")
+
 		await auto_save("Queued auto-save")
 
 
@@ -400,7 +393,7 @@ func auto_save_battle_state(
 
 	# Preserve pending status if local progress changed.
 	if latest_game_data != uploaded_game_data:
-		print("[SaveManager] Local save changed during battle upload. Sync remains pending.")
+	
 		return false
 
 	if not OfflineSaveManager.set_pending_sync(uid, false):
@@ -665,18 +658,13 @@ func _save_currency_only() -> bool:
 
 func start_new_game() -> bool:
 
-	print("[SaveManager] ========================================")
-	print("[SaveManager] STARTING NEW GAME")
-	print("[SaveManager] ========================================")
 
 	if not StudentDataManager.is_student_logged_in():
-		print("[SaveManager] New Game cancelled: student is not logged in.")
 		return false
 
 	var uid: String = StudentDataManager.get_student_uid()
 
 	if uid.is_empty():
-		print("[SaveManager] New Game cancelled: student UID is empty.")
 		return false
 
 	# ========================================================
@@ -736,7 +724,6 @@ func start_new_game() -> bool:
 	}
 
 	if not OfflineSaveManager.save_local_game(uid, new_local_game_data):
-		print("[SaveManager] Failed to save new-game reset locally.")
 		return false
 
 	# ========================================================
@@ -814,8 +801,6 @@ func start_new_game() -> bool:
 	# Do not clear OfflineSaveManager account statistics.
 	# Lifetime battle statistics must survive a new game.
 
-	print("[SaveManager] New-game reset saved locally.")
-	print("[SaveManager] Lifetime battle statistics preserved.")
 
 	# ========================================================
 	# ATTEMPT CLOUD RESET IF ONLINE
@@ -824,15 +809,6 @@ func start_new_game() -> bool:
 	if not StudentDataManager.is_offline_student():
 
 		var sync_success: bool = await sync_local_save_to_firebase(uid)
-
-		if sync_success:
-			print("[SaveManager] New-game reset synchronized with Firebase.")
-		else:
-			print("[SaveManager] New-game reset remains pending synchronization.")
-
-	print("[SaveManager] ========================================")
-	print("[SaveManager] NEW GAME READY")
-	print("[SaveManager] ========================================")
 
 	return true
 
@@ -843,20 +819,15 @@ func start_new_game() -> bool:
 
 func save_game() -> void:
 
-	print("[SaveManager] Starting full game save...")
-
 	if not StudentDataManager.is_student_logged_in():
-		print("[SaveManager] Save cancelled: student not logged in.")
 		return
 
 	if global.player == null:
-		print("[SaveManager] Save cancelled: global.player is null.")
 		return
 
 	var uid: String = StudentDataManager.get_student_uid()
 
 	if uid.is_empty():
-		print("[SaveManager] Save cancelled: student UID is empty.")
 		return
 
 	save_data = SaveData.new()
@@ -870,8 +841,6 @@ func save_game() -> void:
 	save_data.current_scene = get_tree().current_scene.scene_file_path
 	save_data.player_position = global.player.global_position
 
-	print("[SaveManager] Saving scene: ", save_data.current_scene)
-	print("[SaveManager] Saving player position: ", save_data.player_position)
 
 	# ========================================================
 	# PARTY
@@ -880,8 +849,6 @@ func save_game() -> void:
 	save_data.party = PartyManager.party.duplicate(true)
 	save_data.active_index = PartyManager.active_index
 
-	print("[SaveManager] Saving party count: ", save_data.party.size())
-	print("[SaveManager] Active Atomon index: ", save_data.active_index)
 
 	# ========================================================
 	# COLLECTED ELEMENTS
@@ -895,7 +862,6 @@ func save_game() -> void:
 
 	save_data.inventory = InventoryManager.inventory.duplicate(true)
 
-	print("[SaveManager] Saving inventory count: ", save_data.inventory.size())
 
 	# ========================================================
 	# QUESTS
@@ -927,8 +893,6 @@ func save_game() -> void:
 			"data": quest.to_save_dict()
 		}
 
-	
-	print("[SaveManager] Saving quest count: ", save_data.quest_data.size())
 
 	# ========================================================
 	# PREPARE LOCAL SAVE DATA
@@ -1028,7 +992,6 @@ func save_game() -> void:
 		push_error("[SaveManager] Local save failed. Cloud upload cancelled.")
 		return
 
-	print("[SaveManager] Local gameplay save completed.")
 
 
 	# ========================================================
@@ -1041,14 +1004,6 @@ func save_game() -> void:
 
 		var cloud_saved: bool = await sync_local_save_to_firebase(uid)
 
-		if cloud_saved:
-			print("[SaveManager] Cloud sync successful.")
-		else:
-			print("[SaveManager] Cloud sync failed. Local save remains pending.")
-
-	else:
-		print("[SaveManager] Offline session or no internet connection.")
-		print("[SaveManager] Local save remains pending sync.")
 
 
 
@@ -1287,7 +1242,6 @@ func load_game() -> void:
 
 	apply_saved_quest_state()
 
-	print("[SaveManager] Game restore complete.")
 
 
 # ============================================================
@@ -1299,7 +1253,6 @@ func _restore_saved_party() -> void:
 	var firebase_party: Array = save_data.firebase_party_data
 
 	if firebase_party.is_empty():
-		print("[SaveManager] No saved Atomon collection to restore.")
 		return
 
 	PartyManager.party.clear()
@@ -1318,12 +1271,6 @@ func _restore_saved_party() -> void:
 			PartyManager.party.size() - 1
 		)
 
-	print(
-		"[SaveManager] Collection restored: ",
-		PartyManager.party.size(),
-		" Atomons."
-	)
-
 
 # ============================================================
 # FIREBASE UPLOAD
@@ -1332,13 +1279,12 @@ func _restore_saved_party() -> void:
 func upload_to_firebase() -> bool:
 
 	if save_data == null:
-		print("[SaveManager] Firebase upload cancelled: save_data is null.")
 		return false
 
 	var uid: String = StudentDataManager.get_student_uid()
 
 	if uid.is_empty():
-		print("[SaveManager] Firebase upload cancelled: UID is empty.")
+	
 		return false
 
 	var students: FirestoreCollection = (
@@ -1348,7 +1294,6 @@ func upload_to_firebase() -> bool:
 	var document: FirestoreDocument = await students.get_doc(uid)
 
 	if document == null:
-		print("[SaveManager] Firebase upload failed: student document not found.")
 		return false
 
 	# ========================================================
@@ -1538,23 +1483,16 @@ func upload_to_firebase() -> bool:
 			battle_stats
 		)
 
-	print("[SaveManager] Uploading game state to Firebase...")
-	print("[SaveManager] Scene: ", save_data.current_scene)
-	print("[SaveManager] Party: ", firebase_party.size())
-	print("[SaveManager] Carried party: ", carried_party_ids.size())
-	print("[SaveManager] Inventory: ", firebase_inventory.size())
 
 	var result: FirestoreDocument = await students.update(document)
 
 	if result == null:
-		print("[SaveManager] ERROR: Firebase game save failed.")
 		return false
 
 	StudentDataManager.student_data["progress"] = progress
 
 	StudentDataManager.progress_updated.emit(progress)
 
-	print("[SaveManager] Firebase game save successful.")
 
 	# Update public leaderboard data.
 	await update_leaderboard_data()
@@ -1569,13 +1507,11 @@ func upload_to_firebase() -> bool:
 func update_leaderboard_data() -> bool:
 
 	if not StudentDataManager.is_student_logged_in():
-		print("[SaveManager] Leaderboard update cancelled: student not logged in.")
 		return false
 
 	var uid: String = StudentDataManager.get_student_uid()
 
 	if uid.is_empty():
-		print("[SaveManager] Leaderboard update cancelled: UID is empty.")
 		return false
 
 	# ========================================================
@@ -1591,10 +1527,6 @@ func update_leaderboard_data() -> bool:
 	)
 
 	if student_document == null:
-		print(
-			"[SaveManager] Leaderboard update failed: ",
-			"student document not found."
-		)
 		return false
 
 	var student_data: Dictionary = (
@@ -1827,9 +1759,6 @@ func update_leaderboard_data() -> bool:
 		)
 
 		if created_document == null:
-			print(
-				"[SaveManager] Leaderboard creation failed."
-			)
 			return false
 
 	# ========================================================
@@ -1852,15 +1781,9 @@ func update_leaderboard_data() -> bool:
 		)
 
 		if updated_document == null:
-			print(
-				"[SaveManager] Leaderboard update failed."
-			)
 			return false
 
-	print(
-		"[SaveManager] Leaderboard updated successfully. UID: ",
-		uid
-	)
+
 
 	return true
 
@@ -2176,7 +2099,6 @@ func download_from_firebase() -> bool:
 	if not OfflineSaveManager.set_pending_sync(uid, false):
 		push_warning("[SaveManager] Could not mark downloaded save as synchronized.")
 
-	print("[SaveManager] Cloud save downloaded and cached locally.")
 
 	return true
 
@@ -2244,7 +2166,6 @@ func apply_saved_party_state() -> void:
 func _restore_carried_party() -> void:
 
 	if saved_carried_party_ids.is_empty():
-		print("[SaveManager] No saved carried party to restore.")
 		return
 
 	var restored_carried_party: Array[AtomonInstance] = []
@@ -2272,17 +2193,12 @@ func _restore_carried_party() -> void:
 		)
 
 	if restored_carried_party.is_empty():
-		print("[SaveManager] WARNING: Could not restore carried party.")
 		return
 
 	PartyManager.set_carried_party(
 		restored_carried_party
 	)
 
-	print(
-		"[SaveManager] Carried party successfully restored: ",
-		restored_carried_party.size()
-	)
 
 
 # ============================================================
@@ -2448,7 +2364,6 @@ func apply_game_data() -> void:
 func mark_chest_opened(chest_id: String) -> void:
 	if not opened_chests.has(chest_id):
 		opened_chests.append(chest_id)
-		print("[SaveManager] Chest marked opened: ", chest_id)
 
 func is_chest_opened(chest_id: String) -> bool:
 	return opened_chests.has(chest_id)
@@ -2456,7 +2371,6 @@ func is_chest_opened(chest_id: String) -> bool:
 func clear_chest_opened(chest_id: String) -> void:
 	if opened_chests.has(chest_id):
 		opened_chests.erase(chest_id)
-		print("[SaveManager] Chest is available again: ", chest_id)
 
 
 func _apply_local_save_data(data: Dictionary) -> void:
@@ -2782,7 +2696,5 @@ func sync_local_save_to_firebase(uid: String) -> bool:
 	StudentDataManager.progress_updated.emit(progress)
 
 	await update_leaderboard_data()
-
-	print("[SaveManager] Local game state synchronized.")
 
 	return true

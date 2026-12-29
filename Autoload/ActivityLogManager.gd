@@ -18,7 +18,7 @@ func initialize(uid: String, role: String, token: String) -> void:
 	current_role = role
 	auth_token = token
 
-	print("[ActivityLogManager] Initialized for: ", current_uid)
+
 
 
 # Call this after an action succeeds.
@@ -117,11 +117,6 @@ func _on_log_request_completed(
 				response_code,
 				body.get_string_from_utf8()
 			]
-		)
-	else:
-		print(
-			"[ActivityLogManager] Recorded activity: ",
-			action
 		)
 
 	request.queue_free()

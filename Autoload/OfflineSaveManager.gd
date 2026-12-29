@@ -52,7 +52,7 @@ func save_local_game(uid: String, game_data: Dictionary) -> bool:
 		push_error("[OfflineSaveManager] Failed to write local save.")
 		return false
 
-	print("[OfflineSaveManager] Local save completed for UID: ", uid)
+
 	return true
 
 
@@ -72,7 +72,6 @@ func load_local_game(uid: String) -> Dictionary:
 		push_error("[OfflineSaveManager] Invalid game data.")
 		return {}
 
-	print("[OfflineSaveManager] Local save loaded for UID: ", uid)
 
 	return game_data
 

@@ -23,13 +23,6 @@ func register_respawn(spawn_id: String, cooldown: float) -> void:
 
 	respawn_data[spawn_id] = respawn_time
 
-	print(
-		"[RespawnManager] Registered: ",
-		spawn_id,
-		" | Respawn in ",
-		cooldown,
-		" seconds."
-	)
 
 
 # ---------------------------------------------------------
@@ -51,11 +44,6 @@ func can_spawn(spawn_id: String) -> bool:
 	if current_time >= respawn_time:
 
 		respawn_data.erase(spawn_id)
-
-		print(
-			"[RespawnManager] Respawn available: ",
-			spawn_id
-		)
 
 		return true
 

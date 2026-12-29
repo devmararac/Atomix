@@ -84,7 +84,6 @@ func initialize(atomon_data: AtomonData) -> void:
 func to_save_dict() -> Dictionary:
 
 	if data == null:
-		print("[AtomonInstance] Cannot save Atomon without data.")
 		return {}
 
 	return {
@@ -231,16 +230,5 @@ func heal(amount: int) -> int:
 
 	var healed_amount := current_hp - old_hp
 
-	print(
-		"[AtomonInstance] ",
-		data.atom_name,
-		" healed for ",
-		healed_amount,
-		" HP. (",
-		current_hp,
-		"/",
-		max_hp,
-		")"
-	)
 
 	return healed_amount

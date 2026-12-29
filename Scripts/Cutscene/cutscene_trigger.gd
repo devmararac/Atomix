@@ -52,7 +52,6 @@ func _on_body_entered(body):
 	triggered = true
 
 	if cutscene_timeline == "":
-		push_warning("CutsceneTrigger has no timeline assigned.")
 		return
 
 	if global.player != null:
@@ -84,7 +83,6 @@ func pan_to_cutscene_camera():
 	var player_camera: Camera2D = global.player.get_node("Camera2D")
 
 	if npc == null:
-		push_warning("CutsceneTrigger has no NPC assigned.")
 		return
 
 	var target_position := npc.global_position
@@ -110,12 +108,10 @@ func pan_to_cutscene_camera():
 
 
 func _on_dialogic_signal(arg: String) -> void:
-	print("=== DIALOGIC SIGNAL ===")
-	print("Received signal: ", arg)
+
 
 	# NPC EMOTE
 	if arg.begins_with("emote:"):
-		print("Emote signal detected!")
 
 		var parts := arg.split(":")
 
@@ -123,16 +119,9 @@ func _on_dialogic_signal(arg: String) -> void:
 			var npc_name := parts[1]
 			var emote_name := parts[2]
 
-			print("NPC name: ", npc_name)
-			print("Emote name: ", emote_name)
-
 			# Use the NPC assigned to this CutsceneTrigger
 			if npc == null:
-				print("ERROR: No NPC assigned to CutsceneTrigger.")
 				return
-
-			print("NPC assigned: ", npc.name)
-			print("Playing emote: ", emote_name)
 
 			npc.play_emote(emote_name)
 

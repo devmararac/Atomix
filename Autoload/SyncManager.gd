@@ -36,8 +36,6 @@ func sync_pending_save() -> bool:
 	# An offline student session is not Firebase authentication.
 	# Never attempt cloud synchronization without real Firebase authentication.
 	if not FirebaseManager.is_authenticated():
-		print("[SyncManager] Waiting for Firebase authentication.")
-		print("[SyncManager] Local changes remain pending.")
 		return false
 
 	var uid: String = StudentDataManager.get_student_uid()
@@ -55,11 +53,6 @@ func sync_pending_save() -> bool:
 		StudentDataManager.sync_pending_player_profile()
 	)
 
-	if profile_success:
-		print("[SyncManager] Player profile synchronization complete.")
-	else:
-		print("[SyncManager] Player profile synchronization failed.")
-
 	# ========================================================
 	# SYNC PENDING GAME SAVE
 	# ========================================================
@@ -69,11 +62,6 @@ func sync_pending_save() -> bool:
 	if OfflineSaveManager.has_pending_sync(uid):
 
 		save_success = await SaveManager.sync_local_save_to_firebase(uid)
-
-		if save_success:
-			print("[SyncManager] Pending game save synchronized.")
-		else:
-			print("[SyncManager] Pending game save synchronization failed.")
 
 	is_syncing = false
 

@@ -1187,9 +1187,6 @@ func _answer_pressed(
 			+ current_correct_feedback
 		)
 
-		print(
-			"[BattleLearning] Octet Rule challenge passed."
-		)
 
 	else:
 
@@ -1198,10 +1195,6 @@ func _answer_pressed(
 		feedback_label.text = (
 			"Not quite.\n\n"
 			+ current_wrong_feedback
-		)
-
-		print(
-			"[BattleLearning] Octet Rule challenge failed."
 		)
 
 	continue_button.disabled = false
@@ -1222,18 +1215,9 @@ func _on_continue_pressed() -> void:
 
 	if challenge_success:
 
-		print(
-			"[BattleLearning] Fusion challenge completed successfully."
-		)
-
 		emit_challenge_result(true)
 
 	else:
-
-		print(
-			"[BattleLearning] Fusion challenge failed."
-		)
-
 		emit_challenge_result(false)
 
 
@@ -1244,18 +1228,6 @@ func _on_continue_pressed() -> void:
 func emit_challenge_result(
 	success: bool
 ) -> void:
-
-	print(
-		"[BattleLearning] Final challenge result: ",
-		success
-	)
-
-	if fusion_recipe != null:
-
-		print(
-			"[BattleLearning] Recipe: ",
-			fusion_recipe.chemical_formula
-		)
 
 	fusion_challenge_finished.emit(
 		success,

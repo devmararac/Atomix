@@ -28,7 +28,6 @@ func can_craft(recipe: CraftingRecipe) -> bool:
 
 func craft(recipe: CraftingRecipe) -> bool:
 	if !can_craft(recipe):
-		print("Cannot craft ", recipe.result.atom_name)
 		return false
 
 	# Remove crafting materials.
@@ -41,13 +40,10 @@ func craft(recipe: CraftingRecipe) -> bool:
 	var atomon: AtomonInstance = PartyManager.add_species(recipe.result)
 
 	if atomon == null:
-		print("Failed to add Atomon to party.")
 
 		# IMPORTANT:
 		# For now, materials have already been removed.
 		# We'll improve this later so a full party doesn't consume materials.
 		return false
-
-	print("Successfully crafted: ", recipe.result.atom_name)
 
 	return true

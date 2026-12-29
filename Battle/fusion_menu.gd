@@ -118,10 +118,7 @@ func populate_fusion_recipes() -> void:
 	var available_recipes: Array[FusionRecipe] = \
 		FusionManager.get_available_fusion_recipes()
 
-	print(
-		"[FusionMenu] Recipes available: ",
-		available_recipes.size()
-	)
+
 
 	for child in recipe_grid.get_children():
 		child.queue_free()
@@ -197,10 +194,7 @@ func _on_recipe_selected(
 
 	selection_mode = true
 
-	print(
-		"[FusionMenu] Selected: ",
-		recipe.chemical_formula
-	)
+
 
 	open_atomon_selection()
 
@@ -485,12 +479,7 @@ func setup_party_slots() -> void:
 	var party: Array[AtomonInstance] = \
 		get_available_fusion_atomons()
 
-	if BattleManager.is_fusion_training_battle:
 
-		print(
-			"[FusionMenu] Training Atomons loaded: ",
-			party.size()
-		)
 
 	var slots := party_list.get_children()
 
@@ -718,14 +707,7 @@ func _on_confirm_pressed() -> void:
 	var selected_counts := \
 		get_selected_counts()
 
-	print(
-		"[FusionMenu] Checking Fusion: ",
-		selected_recipe.chemical_formula,
-		" | Required: ",
-		required_counts,
-		" | Selected: ",
-		selected_counts
-	)
+
 
 	if not selection_matches_recipe():
 
@@ -826,10 +808,7 @@ func handle_correct_selection() -> void:
 	if selected_recipe == null:
 		return
 
-	print(
-		"[FusionMenu] Correct Fusion: ",
-		selected_recipe.chemical_formula
-	)
+
 
 	selection_status.text = \
 		"Correct combination!"

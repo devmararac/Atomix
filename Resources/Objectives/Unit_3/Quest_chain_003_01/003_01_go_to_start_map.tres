@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Objective" format=3 uid="uid://djvnmakadkecj"]
+
+[ext_resource type="Script" uid="uid://crxv4gs8ypfdt" path="res://Resources/Quest/Objective.gd" id="1_pvbo5"]
+
+[resource]
+script = ExtResource("1_pvbo5")
+id = "003_01_go_to_start_map"
+description = "Go to Atomania"
+type = 9
+target_id = "start_map"
+metadata/_custom_type_script = "uid://crxv4gs8ypfdt"

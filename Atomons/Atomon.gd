@@ -291,12 +291,7 @@ func start_cutscene_mode() -> void:
 
 func move_to_cutscene_target(target: Marker2D) -> void:
 	if target == null:
-		print("ERROR: Atomon target is NULL")
 		return
-
-	print("=== ATOMON CUTSCENE MOVEMENT ===")
-	print("Starting position: ", global_position)
-	print("Target position: ", target.global_position)
 
 	start_cutscene_mode()
 
@@ -312,16 +307,10 @@ func move_to_cutscene_target(target: Marker2D) -> void:
 			velocity * get_physics_process_delta_time()
 		)
 
-		if collision:
-			print("ATOMON COLLISION: ", collision.get_collider())
-
 		await get_tree().physics_frame
 
 	velocity = Vector2.ZERO
 	play_anim("idle")
-
-	print("Atomon reached target!")
-	print("Final position: ", global_position)
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	if cry_player.playing:

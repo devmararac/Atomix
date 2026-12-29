@@ -102,8 +102,7 @@ var answers: Dictionary = {}
 # ============================================================
 
 func _ready() -> void:
-
-	print("[GroupQuizManager] Initialized.")
+	return
 
 
 # ============================================================
@@ -144,13 +143,6 @@ func create_session(
 
 	var session_data := get_session_data()
 
-	print("========================================")
-	print("[GroupQuizManager] Session Created")
-	print("[GroupQuizManager] Session ID: ", session_id)
-	print("[GroupQuizManager] Host UID: ", host_uid)
-	print("[GroupQuizManager] Quiz: ", quiz_name)
-	print("[GroupQuizManager] Required Score: ", required_score)
-	print("========================================")
 
 	session_created.emit(session_data)
 
@@ -177,11 +169,6 @@ func set_students(new_students: Array[Dictionary]) -> void:
 
 	students_updated.emit(students)
 
-	print(
-		"[GroupQuizManager] Students updated: ",
-		students.size()
-	)
-
 
 func add_student(
 	uid: String,
@@ -203,11 +190,6 @@ func add_student(
 
 	students_updated.emit(students)
 
-	print(
-		"[GroupQuizManager] Student joined: ",
-		display_name
-	)
-
 
 func remove_student(uid: String) -> void:
 
@@ -215,10 +197,6 @@ func remove_student(uid: String) -> void:
 
 		if students[i].get("uid") == uid:
 
-			print(
-				"[GroupQuizManager] Student removed: ",
-				students[i].get("display_name", "Unknown")
-			)
 
 			students.remove_at(i)
 
@@ -285,19 +263,6 @@ func randomize_teams() -> void:
 
 	phase = "team_assignment"
 
-	print("========================================")
-	print("[GroupQuizManager] Teams Randomized")
-	print("[GroupQuizManager] Group A: ", group_a)
-	print("[GroupQuizManager] Group B: ", group_b)
-	print(
-		"[GroupQuizManager] Leader A: ",
-		leader_a
-	)
-	print(
-		"[GroupQuizManager] Leader B: ",
-		leader_b
-	)
-	print("========================================")
 
 	teams_randomized.emit(
 		group_a,
@@ -343,11 +308,6 @@ func start_quiz() -> void:
 
 	answers.clear()
 
-	print("========================================")
-	print("[GroupQuizManager] Quiz Started")
-	print("[GroupQuizManager] Quiz: ", quiz_name)
-	print("[GroupQuizManager] Required Score: ", required_score)
-	print("========================================")
 
 	quiz_started.emit(
 		get_session_data()
@@ -380,10 +340,7 @@ func start_question(question_index: int) -> void:
 
 	phase = "question"
 
-	print(
-		"[GroupQuizManager] Question started: ",
-		current_question
-	)
+
 
 	question_started.emit(current_question)
 
@@ -420,12 +377,7 @@ func submit_answer(
 
 	answers[uid] = answer
 
-	print(
-		"[GroupQuizManager] Answer submitted: ",
-		uid,
-		" = ",
-		answer
-	)
+
 
 	answer_submitted.emit(
 		uid,
@@ -485,12 +437,7 @@ func add_score(
 
 			return
 
-	print(
-		"[GroupQuizManager] Score updated - A: ",
-		score_a,
-		" | B: ",
-		score_b
-	)
+
 
 	scores_updated.emit(
 		score_a,
@@ -529,9 +476,7 @@ func end_quiz() -> void:
 	status = "ended"
 	phase = "finished"
 
-	print(
-		"[GroupQuizManager] Quiz ended."
-	)
+
 
 	quiz_ended.emit()
 
@@ -571,9 +516,6 @@ func reset_session() -> void:
 
 	answers.clear()
 
-	print(
-		"[GroupQuizManager] Session reset."
-	)
 
 
 # ============================================================

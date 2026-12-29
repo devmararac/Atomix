@@ -1,6 +1,14 @@
 extends Resource
 class_name Quest
 
+enum QuestType {
+	STORY,
+	DAILY,
+	REPEATABLE
+}
+
+@export var quest_type: QuestType = QuestType.STORY
+
 @export var quest_id: String
 @export var quest_name: String
 @export_multiline var quest_description: String

@@ -3,12 +3,13 @@
 [ext_resource type="Script" uid="uid://7rrmrho1w3gn" path="res://Resources/Quest/Quest.gd" id="1_quest"]
 [ext_resource type="Script" uid="uid://s0771j4ovmsh" path="res://Resources/Quest/Reward.gd" id="2_1gbn7"]
 [ext_resource type="Script" uid="uid://crxv4gs8ypfdt" path="res://Resources/Quest/Objective.gd" id="2_objective"]
-[ext_resource type="Resource" uid="uid://p11l3nx6sm47" path="res://Resources/Objectives/NavigationObjectives/go_to_alchemy_house.tres" id="3_1fcej"]
+[ext_resource type="Resource" uid="uid://djvnmakadkecj" path="res://Resources/Objectives/Unit_3/Quest_chain_003_01/003_01_go_to_start_map.tres" id="2_qt4ol"]
 [ext_resource type="Resource" uid="uid://btuyryy4v3yol" path="res://Resources/Objectives/Unit_3/Quest_chain_003_01/talk_andrew_crafting.tres" id="3_talk"]
+[ext_resource type="Resource" uid="uid://4q43t8b4uv5f" path="res://Resources/Objectives/Unit_3/Quest_chain_003_01/003_01_go_to_alchemy_house.tres" id="4_baskl"]
 [ext_resource type="Resource" uid="uid://b3s4r03jrwcvj" path="res://Resources/Objectives/Unit_3/Quest_chain_003_01/go_to_crafting_table.tres" id="4_c0gr3"]
 [ext_resource type="Resource" uid="uid://dsn0sa8ibhx87" path="res://Resources/Objectives/Unit_3/Quest_chain_003_01/craft_first_atomon.tres" id="4_craft"]
 [ext_resource type="Resource" uid="uid://2s66lwgiyj5t" path="res://Resources/Objectives/Unit_3/Quest_chain_003_01/return_to_andrew_crafting.tres" id="5_return"]
-[ext_resource type="Resource" uid="uid://b076dte7juwmg" path="res://Resources/Objectives/NavigationObjectives/go_starter_map.tres" id="6_fmsyc"]
+[ext_resource type="Resource" uid="uid://hnfso0hygng1" path="res://Resources/Objectives/Unit_3/Quest_chain_003_01/003_01_go_to_start_map_2.tres" id="7_jwsr1"]
 
 [resource]
 script = ExtResource("1_quest")
@@ -16,5 +17,5 @@ quest_id = "quest_chain_003_01"
 quest_name = "A Creation of Your Own"
 quest_description = "Learn how to craft your own Atomon using the materials needed to create it."
 unlock_id = "quest_chain_003_02"
-objectives = Array[ExtResource("2_objective")]([ExtResource("6_fmsyc"), ExtResource("3_talk"), ExtResource("3_1fcej"), ExtResource("4_c0gr3"), ExtResource("4_craft"), ExtResource("6_fmsyc"), ExtResource("5_return")])
+objectives = Array[ExtResource("2_objective")]([ExtResource("2_qt4ol"), ExtResource("3_talk"), ExtResource("4_baskl"), ExtResource("4_c0gr3"), ExtResource("4_craft"), ExtResource("7_jwsr1"), ExtResource("5_return")])
 metadata/_custom_type_script = "uid://7rrmrho1w3gn"
